@@ -1,0 +1,26 @@
+{
+  "name": "si-guru-ai-mobile",
+  "version": "1.0.0",
+  "description": "Aplikasi Administrasi Guru & Sekolah (Android APK, iOS & PWA)",
+  "private": true,
+  "scripts": {
+    "mobile:icons": "node scripts/generate-mobile-icons.mjs",
+    "mobile:prepare": "node scripts/prepare-mobile-www.mjs",
+    "mobile:patch": "node scripts/patch-mobile-permissions.mjs",
+    "mobile:sync": "npm run mobile:prepare && npm run mobile:patch && npx cap sync",
+    "mobile:android": "npm run mobile:prepare && npx cap sync android && node scripts/patch-mobile-permissions.mjs",
+    "mobile:ios": "npm run mobile:prepare && npx cap sync ios && node scripts/patch-mobile-permissions.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/ios": "^6.2.0",
+    "@capacitor/share": "^6.0.3",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

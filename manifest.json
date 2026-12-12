@@ -1,0 +1,82 @@
+{
+  "id": "./",
+  "name": "SI-GURU AI — Aplikasi Administrasi Guru & Sekolah",
+  "short_name": "SI-GURU AI",
+  "description": "Aplikasi Administrasi Guru Kelas & Guru Mapel (Kelas 1–6), Absensi QR Kamera, Daftar Nilai, Buku Klaper A–Z, Buku Induk, dan Modul Ajar AI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait-primary",
+  "lang": "id-ID",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan Absensi QR",
+      "short_name": "Absen QR",
+      "description": "Buka langsung pemindai QR Code kehadiran siswa",
+      "url": "./index.html#absensi",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Daftar Nilai & Rapor",
+      "short_name": "Daftar Nilai",
+      "description": "Input nilai harian, STS, SAS dan capaian kelas",
+      "url": "./index.html#nilai",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Data Siswa",
+      "short_name": "Data Siswa",
+      "description": "Lihat daftar peserta didik dan kartu QR siswa",
+      "url": "./index.html#siswa",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

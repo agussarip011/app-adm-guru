@@ -1,0 +1,53 @@
+# Lapis 4: Jangan pernah push file API Key rahasia atau konfigurasi pribadi ke GitHub / Git
+env.config.js
+android-app/env.config.js
+.env
+.env.local
+.env.production
+*.local.json
+
+# Kredensial Google Apps Script & Clasp pribadi (tidak ikut di-upload ke GitHub)
+apps-script/.clasp.json
+.clasprc.json
+**/.clasprc.json
+
+# Konfigurasi Dapodik lokal (Web Token) & data siswa/guru pribadi
+dapodik.local.json
+DATA-DAPODIK-SIGURU.json
+daftar_pd*
+*.xlsx
+*.xls
+*.csv
+
+# Artefak build Android, arsip paket & cadangan lokal
+*.apk
+*.aab
+*.zip
+*.rar
+*.bak
+*.log
+backup_*/
+
+# Dependensi & proyek build Capacitor (otomatis dibuat saat build di GitHub Actions / lokal)
+node_modules/
+android-app/node_modules/
+android-app/www/
+android-app/android/
+android-app/ios/
+
+# Duplikat file mobile versi lama di folder utama (sudah dipindahkan ke android-app/)
+/package.json
+/package-lock.json
+/capacitor.config.json
+/env.config.example.js
+/BUILD-ANDROID-APK.bat
+/SIAPKAN-MOBILE-APP.bat
+/PANDUAN-APLIKASI-ANDROID-IOS.md
+/scripts/generate-mobile-icons.mjs
+/scripts/prepare-mobile-www.mjs
+/scripts/patch-mobile-permissions.mjs
+
+# File sementara pengecekan sintaks & runtime
+_chk_*.js
+_chk_*.mjs
+inbox-kanal.json
