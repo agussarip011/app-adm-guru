@@ -1,9 +1,10 @@
 // LAPIS 5: SERVICE WORKER (OFFLINE-FIRST & MOBILE PWA CACHE)
-const CACHE_NAME = 'siguru-ai-v36-mobile-cache-v1';
+const CACHE_NAME = 'siguru-ai-v36-mobile-cache-v2';
 const CORE_ASSETS = [
     './',
     './index.html',
     './manifest.json',
+    './env.config.js',
     './icons/icon.svg',
     './icons/icon-192.png',
     './icons/icon-512.png',

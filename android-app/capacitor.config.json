@@ -4,6 +4,8 @@
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
+    "url": "https://agussarip011.github.io/app-adm-guru/",
+    "allowNavigation": ["agussarip011.github.io"],
     "androidScheme": "https",
     "cleartext": false
   },
