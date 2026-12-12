@@ -150,37 +150,17 @@
         }
         @media (max-width: 767px) {
             #mainContentInner {
-                padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+                padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)) !important;
             }
         }
-        #mobileBottomNav {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid #e2e8f0;
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            box-shadow: 0 -6px 24px -8px rgba(15, 23, 42, 0.12);
+        html,
+        body {
+            overflow-x: hidden;
         }
-        .mobile-bnav-item {
-            position: relative;
-            min-height: 54px;
-            -webkit-tap-highlight-color: transparent;
-            color: #64748b;
-            transition: color 0.16s ease, background-color 0.16s ease;
-        }
-        .mobile-bnav-item.mobile-bnav-active {
-            color: #1d4ed8;
-            font-weight: 800;
-        }
-        .mobile-bnav-item.mobile-bnav-active::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 22%;
-            right: 22%;
-            height: 3px;
-            border-radius: 0 0 9999px 9999px;
-            background: #1d4ed8;
+        #loginScreenOverlay {
+            min-height: 100dvh;
+            padding-top: max(0.85rem, env(safe-area-inset-top, 0px));
+            padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
         }
         .nav-pill-active {
             background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(186, 230, 253, 0.14) 100%);
@@ -1197,7 +1177,7 @@
 <!-- ========================================================================= -->
 <!-- FULLSCREEN LOGIN OVERLAY (ANIMATED & CLEAN AESTHETIC REPLICA)             -->
 <!-- ========================================================================= -->
-<div id="loginScreenOverlay" class="fixed inset-0 z-[60] flex flex-col items-center justify-start sm:justify-center p-3 py-5 sm:p-6 overflow-y-auto no-print" style="background: radial-gradient(circle at 12% 18%, rgba(251, 191, 36, 0.42) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.34) 0%, transparent 44%), radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22) 0%, transparent 40%), linear-gradient(135deg, #1b4965 0%, #0d3b4c 48%, #0f2c3f 100%);">
+<div id="loginScreenOverlay" class="fixed inset-0 z-[85] flex flex-col items-center justify-start md:justify-center px-3 sm:px-6 overflow-y-auto overscroll-y-contain no-print" style="background: radial-gradient(circle at 12% 18%, rgba(251, 191, 36, 0.42) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.34) 0%, transparent 44%), radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22) 0%, transparent 40%), linear-gradient(135deg, #1b4965 0%, #0d3b4c 48%, #0f2c3f 100%);">
     <!-- Lapisan Grid Halus & Gambar Background Kustom dari Admin -->
     <div id="loginBgCustomImgLayer" class="fixed inset-0 bg-cover bg-center pointer-events-none opacity-0 transition-opacity duration-300 z-0"></div>
     <div id="loginBgGridLayer" class="fixed inset-0 pointer-events-none z-0" style="background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 32px 32px;"></div>
@@ -1285,19 +1265,33 @@
         </svg>
     </div>
 
-    <div class="login-card-enter relative z-10 w-full max-w-[940px] my-auto min-h-0 md:min-h-[520px] bg-white rounded-3xl shadow-[0_24px_60px_-15px_rgba(15,23,42,0.32)] overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-white/80">
+    <div class="login-card-enter relative z-10 w-full max-w-[440px] md:max-w-[940px] my-auto min-h-0 md:min-h-[520px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_24px_60px_-15px_rgba(15,23,42,0.32)] overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-white/80">
 
-        <!-- LEFT COLUMN: FORM MASUK AKUN GURU (BERSIH, KONTRAS, & INTERAKTIF) -->
-        <div class="md:col-span-6 relative z-10 px-6 sm:px-10 py-7 sm:py-9 flex flex-col justify-center bg-white">
-            <div class="max-w-[360px] w-full mx-auto space-y-5">
+        <!-- HEADER RINGKAS KHUSUS HP (< 768px) -->
+        <div class="md:hidden px-4 py-3.5 text-white flex items-center justify-between gap-3" style="background: linear-gradient(135deg, #0b2545 0%, #0f4c5c 62%, #134e4a 100%);">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm font-black tracking-tight text-white truncate">SI-GURU AI</p>
+                    <p class="text-[11px] text-teal-100/90 truncate">Ruang Kerja Guru • Kurikulum Merdeka</p>
+                </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold text-teal-100 shrink-0">Mobile</span>
+        </div>
+
+        <!-- LEFT COLUMN: FORM MASUK AKUN GURU (BERSIH, KONTRAS, & RESPONSIF) -->
+        <div id="loginLeftFormCol" class="md:col-span-6 relative z-10 px-4 sm:px-7 md:px-10 py-5 sm:py-7 md:py-9 flex flex-col justify-center bg-white">
+            <div class="max-w-[380px] w-full mx-auto space-y-4 sm:space-y-5">
                 <!-- Brand Sekolah & Guru -->
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f4c81] to-[#0d9488] text-white flex items-center justify-center shadow-md shrink-0">
+                    <div class="hidden md:flex w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f4c81] to-[#0d9488] text-white items-center justify-center shadow-md shrink-0">
                         <i data-lucide="graduation-cap" class="w-6 h-6"></i>
                     </div>
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">SI-GURU • Administrasi Sekolah</span>
-                        <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">Selamat Mengajar, Bapak/Ibu Guru</h1>
+                    <div class="min-w-0">
+                        <span class="hidden md:inline-block text-[10px] font-extrabold uppercase tracking-widest text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">SI-GURU • Administrasi Sekolah</span>
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-black text-slate-900 tracking-tight leading-snug md:mt-0.5">Selamat Mengajar, Bapak/Ibu Guru</h1>
                     </div>
                 </div>
 
@@ -1309,7 +1303,7 @@
                     <!-- User Name Field -->
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Username Akun</label>
-                        <div class="bg-slate-50 focus-within:bg-white rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 border border-slate-300 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 transition">
+                        <div class="min-h-[44px] bg-slate-50 focus-within:bg-white rounded-xl px-3.5 py-2 flex items-center gap-2.5 border border-slate-300 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 transition">
                             <i data-lucide="user" class="w-4 h-4 text-blue-700 shrink-0"></i>
                             <input
                                 type="text"
@@ -1317,7 +1311,7 @@
                                 autocomplete="username"
                                 required
                                 placeholder="Contoh: pjok / admin / kelas1"
-                                class="w-full text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
+                                class="w-full text-[15px] md:text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
                             >
                         </div>
                     </div>
@@ -1326,11 +1320,11 @@
                     <div>
                         <div class="flex items-center justify-between mb-1">
                             <label class="block text-[11px] font-bold text-slate-700">Password / PIN</label>
-                            <button type="button" onclick="handleForgotPasswordInfo()" class="text-[10.5px] font-semibold text-blue-600 hover:underline cursor-pointer">
+                            <button type="button" onclick="handleForgotPasswordInfo()" class="text-[11px] font-semibold text-blue-600 hover:underline cursor-pointer py-0.5">
                                 Lupa Password?
                             </button>
                         </div>
-                        <div class="bg-slate-50 focus-within:bg-white rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 border border-slate-300 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 transition">
+                        <div class="min-h-[44px] bg-slate-50 focus-within:bg-white rounded-xl px-3.5 py-2 flex items-center gap-2 border border-slate-300 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 transition">
                             <i data-lucide="lock" class="w-4 h-4 text-blue-700 shrink-0"></i>
                             <input
                                 type="password"
@@ -1338,20 +1332,20 @@
                                 autocomplete="current-password"
                                 required
                                 placeholder="Masukkan Password / PIN"
-                                class="w-full text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
+                                class="w-full text-[15px] md:text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent"
                             >
                             <button
                                 type="button"
                                 id="btnToggleShowPwd"
                                 onclick="toggleLoginPasswordVisibility()"
-                                class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 hover:text-blue-900 cursor-pointer shrink-0"
+                                class="px-2 py-1 rounded-md text-[10.5px] font-extrabold uppercase tracking-wider text-blue-700 hover:text-blue-900 hover:bg-blue-50 cursor-pointer shrink-0"
                             >SHOW</button>
                         </div>
                     </div>
 
                     <label class="flex items-center gap-2 text-[11px] text-slate-600 font-medium cursor-pointer select-none pt-0.5">
-                        <input type="checkbox" id="loginRememberMeCheckbox" checked class="w-3.5 h-3.5 rounded accent-blue-600 cursor-pointer">
-                        <span>Tetap masuk di perangkat ini <span class="text-slate-400">(lepas jika di PC bersama)</span></span>
+                        <input type="checkbox" id="loginRememberMeCheckbox" checked class="w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0">
+                        <span>Tetap masuk di perangkat ini <span class="text-slate-400 hidden sm:inline">(lepas jika di PC bersama)</span></span>
                     </label>
 
                     <div id="loginInfoAlert" class="hidden text-[11px] font-bold bg-sky-50 border border-sky-200 text-sky-900 px-3 py-2 rounded-lg text-center"></div>
@@ -1360,7 +1354,7 @@
                     <button
                         type="submit"
                         id="btnAuthLoginSubmit"
-                        class="w-full py-3 rounded-xl bg-gradient-to-r from-[#0f4c81] via-[#1d4ed8] to-[#0d9488] hover:brightness-110 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+                        class="w-full min-h-[46px] py-3 rounded-xl bg-gradient-to-r from-[#0f4c81] via-[#1d4ed8] to-[#0d9488] hover:brightness-110 active:scale-[0.99] text-white font-extrabold text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2"
                     >
                         <i data-lucide="log-in" class="w-4 h-4"></i>
                         <span>Masuk ke Ruang Kerja Guru</span>
@@ -1369,15 +1363,15 @@
 
                 <!-- Akses Cepat Akun -->
                 <div class="pt-3 border-t border-slate-200/80 space-y-2">
-                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pilih Cepat Akun Sekolah (Verifikasi Password)</p>
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pilih Cepat Akun Sekolah</p>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="quickLoginWithAccount('admin')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-amber-950 text-[11px] font-bold flex items-center justify-between cursor-pointer transition">
-                            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-600"></i> Admin</span>
-                            <span class="font-mono text-[10px] bg-white px-1.5 py-0.5 rounded border border-amber-200">admin</span>
+                        <button type="button" onclick="quickLoginWithAccount('admin')" class="min-h-[42px] px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-amber-950 text-[11px] font-bold flex items-center justify-between gap-1.5 cursor-pointer transition min-w-0">
+                            <span class="flex items-center gap-1.5 min-w-0 truncate"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i> <span class="truncate">Admin</span></span>
+                            <span class="font-mono text-[10px] bg-white px-1.5 py-0.5 rounded border border-amber-200 shrink-0">admin</span>
                         </button>
-                        <button type="button" onclick="quickLoginWithAccount('pjok')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-emerald-950 text-[11px] font-bold flex items-center justify-between cursor-pointer transition">
-                            <span class="flex items-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600"></i> Guru PJOK</span>
-                            <span class="font-mono text-[10px] bg-white px-1.5 py-0.5 rounded border border-emerald-200">pjok</span>
+                        <button type="button" onclick="quickLoginWithAccount('pjok')" class="min-h-[42px] px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-emerald-950 text-[11px] font-bold flex items-center justify-between gap-1.5 cursor-pointer transition min-w-0">
+                            <span class="flex items-center gap-1.5 min-w-0 truncate"><i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i> <span class="truncate">Guru PJOK</span></span>
+                            <span class="font-mono text-[10px] bg-white px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">pjok</span>
                         </button>
                     </div>
                     <p class="text-[10.5px] text-slate-400">
@@ -1387,12 +1381,12 @@
             </div>
         </div>
 
-        <!-- RIGHT COLUMN: PANEL IDENTITAS GURU & PAPAN TULIS SEKOLAH YANG HIDUP -->
-        <div class="md:col-span-6 relative z-10 px-6 sm:px-9 py-8 sm:py-10 flex flex-col justify-between text-white overflow-hidden" style="background: linear-gradient(155deg, #0b2545 0%, #0f4c5c 52%, #134e4a 100%); background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(155deg, #0b2545 0%, #0f4c5c 52%, #134e4a 100%); background-size: 28px 28px, 28px 28px, 100% 100%;">
+        <!-- RIGHT COLUMN: PANEL IDENTITAS GURU & DAFTAR AKUN (SHOWCASE LENGKAP KHUSUS DESKTOP/TABLET) -->
+        <div class="md:col-span-6 relative z-10 px-4 sm:px-7 md:px-9 py-4 sm:py-5 md:py-10 flex flex-col justify-between text-white overflow-hidden" style="background: linear-gradient(155deg, #0b2545 0%, #0f4c5c 52%, #134e4a 100%); background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(155deg, #0b2545 0%, #0f4c5c 52%, #134e4a 100%); background-size: 28px 28px, 28px 28px, 100% 100%;">
             <!-- PANEL MODE 1: SHOWCASE GURU + TOMBOL DAFTAR -->
-            <div id="loginRightInfoPanel" class="relative z-10 w-full flex-1 flex flex-col justify-between space-y-6">
-                <!-- Ilustrasi Papan Tulis & Kartu Fitur Mengajar -->
-                <div class="space-y-4">
+            <div id="loginRightInfoPanel" class="relative z-10 w-full flex-1 flex flex-col justify-between gap-3 md:gap-6">
+                <!-- Ilustrasi Papan Tulis & Kartu Fitur Mengajar (Hanya di Layar Tablet/Desktop md+) -->
+                <div class="hidden md:block space-y-4">
                     <div class="flex items-center justify-between">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10.5px] font-extrabold uppercase tracking-wider">
                             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ruang Guru Digital
@@ -5608,54 +5602,6 @@
         </div>
         </main>
     </div>
-
-    <!-- BOTTOM NAVIGATION BAR KHUSUS MOBILE (< 768px) -->
-    <nav id="mobileBottomNav" aria-label="Navigasi Cepat Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-[70] no-print">
-        <div id="mobileBottomNavTeacher" class="grid grid-cols-5 items-stretch">
-            <button type="button" onclick="switchTab('dashboard')" data-mobile-tab="dashboard" class="mobile-bnav-item mobile-bnav-active flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                <span>Beranda</span>
-            </button>
-            <button type="button" onclick="switchTab('absensi')" data-mobile-tab="absensi" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="qr-code" class="w-4 h-4"></i>
-                <span>Absen QR</span>
-            </button>
-            <button type="button" onclick="switchTab('nilai')" data-mobile-tab="nilai" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-                <span>Nilai</span>
-            </button>
-            <button type="button" onclick="switchTab('siswa')" data-mobile-tab="siswa" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="users" class="w-4 h-4"></i>
-                <span>Siswa</span>
-            </button>
-            <button type="button" onclick="toggleSidebar()" data-mobile-tab="menu" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="menu" class="w-4 h-4"></i>
-                <span>Menu</span>
-            </button>
-        </div>
-        <div id="mobileBottomNavAdmin" class="hidden grid grid-cols-5 items-stretch">
-            <button type="button" onclick="switchTab('admin-overview')" data-mobile-tab="admin-overview" class="mobile-bnav-item mobile-bnav-active flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                <span>Ringkasan</span>
-            </button>
-            <button type="button" onclick="switchTab('admin-master-guru')" data-mobile-tab="admin-master-guru" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="user-cog" class="w-4 h-4"></i>
-                <span>Guru</span>
-            </button>
-            <button type="button" onclick="switchTab('admin-dapodik')" data-mobile-tab="admin-dapodik" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="database" class="w-4 h-4"></i>
-                <span>Dapodik</span>
-            </button>
-            <button type="button" onclick="switchTab('admin-sistem')" data-mobile-tab="admin-sistem" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-                <span>Sistem</span>
-            </button>
-            <button type="button" onclick="toggleSidebar()" data-mobile-tab="menu" class="mobile-bnav-item flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold cursor-pointer">
-                <i data-lucide="menu" class="w-4 h-4"></i>
-                <span>Menu</span>
-            </button>
-        </div>
-    </nav>
 </div>
 
 <!-- MODAL PANDUAN PASANG APLIKASI KHUSUS iOS (iPhone / iPad Safari) -->
@@ -8464,6 +8410,16 @@
     function toggleSignUpFormPanel(show) {
         document.getElementById('loginRightInfoPanel').classList.toggle('hidden', show);
         document.getElementById('loginRightSignUpPanel').classList.toggle('hidden', !show);
+        const leftCol = document.getElementById('loginLeftFormCol');
+        if (leftCol) {
+            if (show) {
+                leftCol.classList.remove('flex');
+                leftCol.classList.add('hidden', 'md:flex');
+            } else {
+                leftCol.classList.remove('hidden', 'md:flex');
+                leftCol.classList.add('flex');
+            }
+        }
         if (show) toggleRegClassField();
     }
 
@@ -8663,7 +8619,6 @@
         document.getElementById('sidebarNavTeacher')?.classList.toggle('hidden', isAdmin);
         document.getElementById('headerBtnAdminAccounts')?.classList.toggle('hidden', !isAdmin);
         document.getElementById('v35HeaderDualNav')?.classList.toggle('hidden', isAdmin);
-        if (typeof syncMobileBottomNavRole === 'function') syncMobileBottomNavRole(isAdmin);
 
         // Pengumuman Broadcast dari Admin di Dashboard Guru
         const bBanner = document.getElementById('teacherBroadcastBanner');
@@ -9295,7 +9250,6 @@
         }
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
-        if (typeof syncMobileBottomNavActive === 'function') syncMobileBottomNavActive(tabId);
         if (tabId === 'admin-sistem') {
             if (typeof renderAdminLoginBgSettings === 'function') renderAdminLoginBgSettings();
             if (typeof renderAdminMobileCloudSyncCard === 'function') renderAdminMobileCloudSyncCard();
@@ -25126,19 +25080,6 @@ ${preparedBodyHtml}
         } else {
             prompt('Salin Link Pairing Guru berikut:', pairingUrl);
         }
-    }
-
-    function syncMobileBottomNavRole(isAdmin) {
-        document.getElementById('mobileBottomNavTeacher')?.classList.toggle('hidden', Boolean(isAdmin));
-        document.getElementById('mobileBottomNavAdmin')?.classList.toggle('hidden', !Boolean(isAdmin));
-    }
-
-    function syncMobileBottomNavActive(tabId) {
-        const items = document.querySelectorAll('#mobileBottomNav .mobile-bnav-item');
-        items.forEach((btn) => {
-            const target = btn.getAttribute('data-mobile-tab');
-            btn.classList.toggle('mobile-bnav-active', target === tabId);
-        });
     }
 
     function isIosSafariDevice() {
