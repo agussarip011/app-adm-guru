@@ -6,7 +6,8 @@ android-app/env.config.js
 .env.production
 *.local.json
 
-# Kredensial Google Apps Script & Clasp pribadi (tidak ikut di-upload ke GitHub)
+# Kredensial Google Apps Script, alat generator lisensi & Clasp pribadi (tidak ikut di-upload ke GitHub)
+GENERATOR-LISENSI-SEKOLAH.html
 apps-script/.clasp.json
 .clasprc.json
 **/.clasprc.json

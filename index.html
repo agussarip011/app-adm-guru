@@ -1468,6 +1468,12 @@
                         <span>Unduh APK</span>
                     </button>
                 </div>
+
+                <!-- Tautan Aktivasi Sekolah Pembeli Baru -->
+                <button type="button" onclick="openSchoolOnboardingWizardFromLogin()" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-teal-100 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Sekolah Baru? Aktifkan &amp; Hubungkan Google Drive</span>
+                </button>
             </div>
 
             <!-- PANEL MODE 2: SIGN UP FORM (REGISTER NEW TEACHER ACCOUNT) -->
@@ -1972,7 +1978,7 @@
             <div id="printHeaderKop">
                 <div class="border-b-4 border-double border-slate-900 pb-3 text-center">
                     <p class="text-xs font-bold uppercase tracking-widest text-slate-600">PEMERINTAH KABUPATEN / KOTA • DINAS PENDIDIKAN</p>
-                    <h1 id="printSchoolName" class="text-xl font-extrabold uppercase text-slate-900 mt-0.5">SD NEGERI CIPTAGUMATI</h1>
+                    <h1 id="printSchoolName" class="text-xl font-extrabold uppercase text-slate-900 mt-0.5">SD NEGERI CONTOH NUSANTARA</h1>
                 </div>
             </div>
             <p id="printHeaderMeta" class="text-xs text-slate-700 mt-1.5 text-center">Laporan Administrasi Guru, Daftar Nilai &amp; Kehadiran Siswa</p>
@@ -5393,6 +5399,7 @@
                             <p class="text-[11px] text-slate-500">Hubungkan aplikasi Android/iPhone dengan Google Drive sekolah lewat Google Apps Script API agar data PC &amp; HP selalu sama.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <span id="admLicenseStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10.5px] font-bold text-slate-700">Belum Aktivasi</span>
                             <span id="admCloudSafetyBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">Anti-Timpa Aktif</span>
                             <span id="admMobileRuntimeBadge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10.5px] font-bold text-slate-700">Mode Browser Web</span>
                         </div>
@@ -5431,6 +5438,14 @@
                                 <button type="button" onclick="copyTeacherCloudPairingLink()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer transition">
                                     <i data-lucide="link" class="w-3.5 h-3.5"></i>
                                     <span>Salin Link Pairing Guru</span>
+                                </button>
+                                <button type="button" onclick="openSchoolQrPairingModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                                    <span>QR Pairing Guru</span>
+                                </button>
+                                <button type="button" onclick="openSchoolOnboardingWizard()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    <span>Wizard Aktivasi Sekolah</span>
                                 </button>
                             </div>
                             <div id="admCloudApiStatusBox" class="hidden px-3 py-2 rounded-xl text-[11px] font-semibold border"></div>
@@ -5640,6 +5655,123 @@
             <li>Pilih menu <b>Tambah ke Layar Utama (Add to Home Screen)</b> lalu ketuk <b>Tambah</b> di pojok kanan atas.</li>
         </ol>
         <button type="button" onclick="closeIosInstallModal()" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer transition">Mengerti</button>
+    </div>
+</div>
+
+<!-- MODAL WIZARD AKTIVASI SEKOLAH BARU & HUBUNGKAN GOOGLE DRIVE SENDIRI -->
+<div id="schoolOnboardingWizardModal" class="fixed inset-0 z-[115] hidden bg-slate-900/70 flex items-center justify-center p-3 sm:p-5 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92dvh] overflow-y-auto text-xs">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900">Wizard Aktivasi Sekolah Baru (Multi-Sekolah)</h3>
+                    <p class="text-[11px] text-slate-500">Hubungkan aplikasi ke Google Drive &amp; Gmail sekolah Anda sendiri agar data 100% terpisah dan aman.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeSchoolOnboardingWizard()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Langkah 1: Identitas & Kode Lisensi -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-slate-900 text-[13px]">1. Identitas &amp; Kode Lisensi Sekolah</span>
+                <button type="button" onclick="requestLicenseViaWhatsapp()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10.5px] inline-flex items-center gap-1 cursor-pointer transition">
+                    <i data-lucide="message-circle" class="w-3 h-3"></i>
+                    <span>Minta Kode Lisensi via WA</span>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="wizSchoolNameInput" class="block font-bold text-slate-700 mb-1">Nama Sekolah</label>
+                    <input id="wizSchoolNameInput" type="text" placeholder="Contoh: SDN 01 Sukamaju" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="wizSchoolNpsnInput" class="block font-bold text-slate-700 mb-1">NPSN Sekolah (8 Digit)</label>
+                    <input id="wizSchoolNpsnInput" type="text" inputmode="numeric" placeholder="Contoh: 20201234" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div>
+                <label for="wizSchoolLicenseInput" class="block font-bold text-slate-700 mb-1">Kode Lisensi Aktivasi (Dari Pembuat Aplikasi)</label>
+                <input id="wizSchoolLicenseInput" type="text" placeholder="Contoh: SG-PERM-XXXX-XXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+        </div>
+
+        <!-- Langkah 2: Salin Server Code.gs ke Gmail Sekolah -->
+        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2.5">
+            <p class="font-extrabold text-blue-950 text-[13px]">2. Buat Database Google Drive Sekolah (Gratis, 1x Saja)</p>
+            <ol class="space-y-1 text-[11px] text-slate-700 list-decimal pl-4 leading-relaxed">
+                <li>Klik tombol <b>Salin Kode Server (Code.gs)</b> di bawah ini.</li>
+                <li>Buka <b>Google Apps Script</b> menggunakan akun <b>Gmail Sekolah</b> Anda, klik <b>+ Proyek baru</b>, hapus semua isi bawaan, lalu tempel kode tadi dan simpan.</li>
+                <li>Klik <b>Terapkan (Deploy) → Deployment baru → Jenis: Aplikasi web</b>, atur <i>Jalankan sebagai: Saya</i> dan <i>Yang memiliki akses: Siapa saja</i>, lalu salin URL Web App (<code class="font-mono">/exec</code>).</li>
+            </ol>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" onclick="copyMasterCodeGsTemplate()" class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>1-Klik Salin Kode Server (Code.gs)</span>
+                </button>
+                <a href="https://script.google.com/home/start" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-blue-200 text-blue-900 font-bold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Buka Google Apps Script</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Langkah 3: Hubungkan URL Web App & Mulai -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-extrabold text-slate-900 text-[13px]">3. Tempel URL Web App Google Drive Sekolah</p>
+            <div>
+                <label for="wizCloudApiUrlInput" class="block font-bold text-slate-700 mb-1">URL Web App Google Apps Script (`/exec`)</label>
+                <input id="wizCloudApiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer select-none">
+                <input id="wizResetDemoDataCheckbox" type="checkbox" checked class="w-4 h-4 accent-blue-600 cursor-pointer shrink-0">
+                <span class="text-[11px] font-semibold text-slate-700">Kosongkan 5 siswa contoh &amp; catatan contoh agar mulai bersih dengan data sekolah baru</span>
+            </label>
+        </div>
+
+        <div id="wizOnboardingStatusBox" class="hidden px-3.5 py-2.5 rounded-xl text-[11.5px] font-semibold border"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" onclick="closeSchoolOnboardingWizard()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer transition">Tutup</button>
+            <button type="button" onclick="submitSchoolOnboardingWizard()" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Aktifkan Sekolah &amp; Uji Koneksi</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL QR PAIRING GURU (SAMBUNGKAN HP GURU KE GOOGLE DRIVE SEKOLAH) -->
+<div id="schoolQrPairingModal" class="fixed inset-0 z-[118] hidden bg-slate-900/70 flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-slate-200 text-xs text-center">
+        <div class="flex items-start justify-between gap-2 text-left">
+            <div>
+                <h3 class="text-sm font-extrabold text-slate-900">QR Pairing Guru Sekolah</h3>
+                <p id="qrPairSchoolTitle" class="text-[11px] text-slate-500 mt-0.5">Scan QR atau bagikan link ke grup WA guru</p>
+            </div>
+            <button type="button" onclick="closeSchoolQrPairingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center">
+            <div id="qrPairCodeCanvasBox" class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs inline-flex items-center justify-center min-h-[210px] min-w-[210px]"></div>
+        </div>
+        <input id="qrPairUrlPreview" type="text" readonly class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[10.5px]">
+        <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyTeacherCloudPairingLink()" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin Link</span>
+            </button>
+            <button type="button" onclick="sharePairingLinkToWhatsapp()" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>Kirim ke WA</span>
+            </button>
+        </div>
     </div>
 </div>
 
@@ -7421,10 +7553,10 @@
         teacherRole: 'Guru Mapel (Kelas 1–6)',
         subjectName: 'PJOK (Pendidikan Jasmani, Olahraga & Kesehatan)',
         shortSubject: 'PJOK',
-        teacherName: 'Agus Santoso, S.Pd., Gr.',
-        teacherNip: '19880512 201903 1 005',
-        schoolName: 'SD Negeri Ciptagumati',
-        principalName: 'TINI RUKMINI, S.Pd',
+        teacherName: 'Guru Sekolah, S.Pd.',
+        teacherNip: '-',
+        schoolName: 'SD Negeri Contoh Nusantara',
+        principalName: 'Kepala Sekolah, S.Pd.',
         principalNip: '-',
         academicYear: '2026/2027 • Semester Ganjil',
         kktp: 75,
@@ -7434,18 +7566,18 @@
 
     const defaultAdminData = {
         schoolMeta: {
-            npsn: '20207517',
-            district: 'PEMERINTAH KABUPATEN BANDUNG BARAT',
-            kecamatanHeader: 'KECAMATAN CIKALONGWETAN',
-            address: 'Kp. Warungjati RT. 004 RW. 006 Desa Ciptagumati, Kec. Cikalongwetan, Kab. Bandung Barat',
-            postalCode: '40556',
-            phone: '085155252380',
-            email: 'sdn.Ciptagumati133.1@gmail.com',
-            signCity: 'Cikalongwetan',
+            npsn: '',
+            district: 'PEMERINTAH KABUPATEN / KOTA',
+            kecamatanHeader: 'DINAS PENDIDIKAN',
+            address: 'Jl. Pendidikan No. 1, Kecamatan, Kabupaten/Kota',
+            postalCode: '-',
+            phone: '-',
+            email: 'sekolah@contoh.sch.id',
+            signCity: 'Kota/Kabupaten',
             brandSubtitle: 'DASHBOARD',
             wakaEnabled: false,
-            wakaName: 'Sri Wahyuni, M.Pd.',
-            wakaNip: '19810912 200801 2 011',
+            wakaName: 'Wakil Kurikulum, S.Pd.',
+            wakaNip: '-',
             logoLeft: '',
             logoRight: '',
             principalSignatureUrl: '',
@@ -7604,7 +7736,8 @@
         ],
         meetingSchedules: [],
         mobileApkUrl: '',
-        schoolTenantId: ''
+        schoolTenantId: '',
+        licenseInfo: null
     };
 
     const defaultStudentsByClass = {
@@ -7962,6 +8095,7 @@
         if (typeof applyLoginBackgroundTheme === 'function') applyLoginBackgroundTheme();
         if (typeof updateAndroidApkDownloadButtons === 'function') updateAndroidApkDownloadButtons();
         if (typeof updateCloudSafetyBadgeUI === 'function') updateCloudSafetyBadgeUI();
+        if (typeof updateLicenseBadgeUI === 'function') updateLicenseBadgeUI();
     }
 
     function normalizeLoadedStudentsSchema() {
@@ -25302,6 +25436,7 @@ ${preparedBodyHtml}
         if (enaInp) enaInp.checked = cfg.enabled !== false;
         updateAndroidApkDownloadButtons();
         updateCloudSafetyBadgeUI();
+        if (typeof updateLicenseBadgeUI === 'function') updateLicenseBadgeUI();
     }
 
     function setAdmCloudStatusMsg(msg, tone = 'info') {
@@ -25467,19 +25602,523 @@ ${preparedBodyHtml}
         showToast(`Database bersih untuk ${cleanSchool} berhasil disiapkan!`);
     }
 
-    function copyTeacherCloudPairingLink() {
+    const SIGURU_LICENSE_SALT = 'SIGURU-AI-MASTER-KEY-2026-ID';
+    const SIGURU_LICENSE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const SIGURU_MASTER_NPSN_WHITELIST = ['20207517'];
+
+    function computeLicenseSignaturePart(npsnClean, planCode) {
+        const input = `${SIGURU_LICENSE_SALT}|${String(npsnClean || '').trim()}|${String(planCode || '').toUpperCase().trim()}`;
+        let h1 = 0x811c9dc5;
+        let h2 = 0x9e3779b9;
+        for (let i = 0; i < input.length; i++) {
+            const ch = input.charCodeAt(i);
+            h1 ^= ch;
+            h1 = Math.imul(h1, 0x01000193) >>> 0;
+            h2 ^= ((ch << 5) ^ (i * 131)) >>> 0;
+            h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+        }
+        for (let r = 0; r < 4; r++) {
+            h1 ^= (h2 >>> 13);
+            h1 = Math.imul(h1, 0xc2b2ae35) >>> 0;
+            h2 ^= (h1 >>> 15);
+            h2 = Math.imul(h2, 0x27d4eb2f) >>> 0;
+        }
+        const encode4 = (val) => {
+            let v = val >>> 0;
+            let out = '';
+            for (let k = 0; k < 4; k++) {
+                out += SIGURU_LICENSE_ALPHABET[v & 31];
+                v = (v >>> 5) ^ (v << 3);
+            }
+            return out;
+        };
+        return encode4(h1) + '-' + encode4(h2);
+    }
+
+    function verifySchoolLicenseKey(npsnRaw, keyRaw) {
+        const npsnClean = String(npsnRaw || '').replace(/\D/g, '');
+        if (SIGURU_MASTER_NPSN_WHITELIST.includes(npsnClean)) {
+            return { ok: true, isMaster: true, plan: 'MASTER', npsn: npsnClean, label: 'Lisensi Master (Pemilik)' };
+        }
+        if (npsnClean.length < 6) {
+            return { ok: false, error: 'NPSN sekolah minimal 6-8 digit angka.' };
+        }
+        const cleanKey = String(keyRaw || '').trim().toUpperCase().replace(/\s+/g, '');
+        const match = cleanKey.match(/^SG-(PERM|20\d\d)-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
+        if (!match) {
+            return { ok: false, error: 'Format kode lisensi tidak valid (contoh: SG-PERM-XXXX-XXXX).' };
+        }
+        const plan = match[1];
+        const sigPart = match[2] + '-' + match[3];
+        if (plan !== 'PERM') {
+            const expYear = Number(plan);
+            const curYear = new Date().getFullYear();
+            if (expYear < curYear) {
+                return { ok: false, error: `Masa berlaku lisensi (${plan}) sudah berakhir.` };
+            }
+        }
+        const expectedSig = computeLicenseSignaturePart(npsnClean, plan);
+        if (sigPart !== expectedSig) {
+            return { ok: false, error: 'Kode lisensi tidak cocok dengan NPSN sekolah tersebut.' };
+        }
+        return {
+            ok: true,
+            isMaster: false,
+            plan,
+            npsn: npsnClean,
+            code: cleanKey,
+            label: plan === 'PERM' ? `Lisensi Permanen (${npsnClean})` : `Lisensi Aktif s.d. ${plan} (${npsnClean})`
+        };
+    }
+
+    function getActiveSchoolLicenseStatus() {
+        const curNpsn = String((adminData && adminData.schoolMeta && adminData.schoolMeta.npsn) || '').replace(/\D/g, '');
+        if (SIGURU_MASTER_NPSN_WHITELIST.includes(curNpsn)) {
+            return { ok: true, isMaster: true, plan: 'MASTER', npsn: curNpsn, label: 'Lisensi Master (Pemilik)' };
+        }
+        const savedLic = adminData && adminData.licenseInfo ? adminData.licenseInfo : null;
+        if (savedLic && savedLic.code && (savedLic.npsn || curNpsn)) {
+            return verifySchoolLicenseKey(savedLic.npsn || curNpsn, savedLic.code);
+        }
+        return { ok: false, label: 'Belum Aktivasi Lisensi' };
+    }
+
+    function updateLicenseBadgeUI() {
+        const el = document.getElementById('admLicenseStatusBadge');
+        if (!el) return;
+        const st = getActiveSchoolLicenseStatus();
+        if (st.ok) {
+            el.textContent = st.label;
+            el.className = st.isMaster
+                ? 'px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[10.5px] font-bold text-indigo-800'
+                : 'px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[10.5px] font-bold text-blue-800';
+        } else {
+            el.textContent = 'Mode Uji Coba / Belum Aktivasi';
+            el.className = 'px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[10.5px] font-bold text-amber-800';
+        }
+    }
+
+    function resetLocalCacheForSchoolSwitch() {
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(BACKUP_GOOD_KEY);
+            localStorage.removeItem(ACCOUNTS_KEY);
+            localStorage.removeItem(ACCOUNTS_META_KEY);
+            localStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem(SIGURU_CLOUD_PENDING_KEY);
+            localStorage.removeItem(LAST_ROUTE_KEY);
+        } catch (e) {}
+        try {
+            if (typeof SiGuruIndexedDB !== 'undefined' && typeof SiGuruIndexedDB.setItem === 'function') {
+                SiGuruIndexedDB.setItem(STORAGE_KEY, null);
+                SiGuruIndexedDB.setItem(ACCOUNTS_KEY, null);
+            }
+        } catch (eIdb) {}
+        _hadLocalStateOnBoot = false;
+        _hadLocalAccountsOnBoot = false;
+        _accountsDirtyInSession = false;
+        _knownCloudRevision = 0;
+        _cloudHydrationDone = false;
+        _isDefaultSeedState = true;
+        _activeSchoolTenantId = '';
+    }
+
+    function getMasterCodeGsTemplateText() {
+        return [
+            '/**',
+            ' * SI-GURU AI — SERVER GOOGLE APPS SCRIPT (Code.gs) PER SEKOLAH',
+            ' * Mendukung: Google Drive DB, Auto-Backup, LockService, Anti-Timpa, Mobile API & Gemini Proxy',
+            ' */',
+            "const DB_DRIVE_FILENAME = 'SI_GURU_AI_DATABASE.json';",
+            "const DB_DRIVE_BACKUP_FILENAME = 'SI_GURU_AI_DATABASE_BACKUP.json';",
+            "const ACCOUNTS_DRIVE_FILENAME = 'SI_GURU_AI_ACCOUNTS.json';",
+            '',
+            'function jsonResponse_(obj) {',
+            '  return ContentService.createTextOutput(JSON.stringify(obj || {})).setMimeType(ContentService.MimeType.JSON);',
+            '}',
+            '',
+            'function verifyCloudApiToken_(incomingToken) {',
+            "  var expected = String(PropertiesService.getScriptProperties().getProperty('CLOUD_API_TOKEN') || '').trim();",
+            '  if (!expected) return true;',
+            "  return String(incomingToken || '').trim() === expected;",
+            '}',
+            '',
+            'function doGet(e) {',
+            '  if (e && e.parameter && e.parameter.api) {',
+            '    try {',
+            "      var apiName = String(e.parameter.api || '').trim();",
+            "      if (!verifyCloudApiToken_(e.parameter.token)) return jsonResponse_({ ok: false, error: 'Token Cloud tidak valid.' });",
+            "      if (apiName === 'ping') return jsonResponse_({ ok: true, service: 'SI-GURU-AI-CLOUD', version: 'v36-multi-school', timestamp: Date.now() });",
+            "      if (apiName === 'loadDatabase') return jsonResponse_(loadAppDatabaseFromDrive());",
+            "      if (apiName === 'loadAccounts') return jsonResponse_(loadTeacherAccountsFromDrive());",
+            "      return jsonResponse_({ ok: false, error: 'Endpoint GET tidak dikenal: ' + apiName });",
+            '    } catch (err) {',
+            '      return jsonResponse_({ ok: false, error: err && err.message ? err.message : String(err) });',
+            '    }',
+            '  }',
+            "  return HtmlService.createHtmlOutput('<h3>SI-GURU AI Server Aktif</h3><p>Gunakan URL Web App (/exec) ini di aplikasi SI-GURU AI sekolah Anda.</p>').setTitle('SI-GURU AI Cloud Server');",
+            '}',
+            '',
+            'function doPost(e) {',
+            '  try {',
+            "    var rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';",
+            '    var body = JSON.parse(rawBody);',
+            "    var action = String((body && body.action) || '').trim();",
+            "    if (!verifyCloudApiToken_(body && body.token)) return jsonResponse_({ ok: false, error: 'Token Cloud tidak valid.' });",
+            "    if (action === 'ping') return jsonResponse_({ ok: true, service: 'SI-GURU-AI-CLOUD', version: 'v36-multi-school', timestamp: Date.now() });",
+            "    if (action === 'loadDatabase') return jsonResponse_(loadAppDatabaseFromDrive());",
+            "    if (action === 'saveDatabase') return jsonResponse_(saveAppDatabaseToDrive(body.data, Boolean(body.forceOverwrite)));",
+            "    if (action === 'restoreBackup') return jsonResponse_(restoreAppDatabaseBackupFromDrive());",
+            "    if (action === 'loadAccounts') return jsonResponse_(loadTeacherAccountsFromDrive());",
+            "    if (action === 'saveAccounts') return jsonResponse_(saveTeacherAccountsToDrive(body.data));",
+            "    if (action === 'geminiProxy') return jsonResponse_(callGeminiServerProxy(body.reqBody));",
+            "    return jsonResponse_({ ok: false, error: 'Aksi POST tidak dikenal: ' + action });",
+            '  } catch (err) {',
+            '    return jsonResponse_({ ok: false, error: err && err.message ? err.message : String(err) });',
+            '  }',
+            '}',
+            '',
+            'function getOrCreateDriveJsonFile_(filename, defaultContent) {',
+            '  var files = DriveApp.getFilesByName(filename);',
+            '  if (files.hasNext()) return files.next();',
+            "  return DriveApp.createFile(filename, defaultContent || '{}', MimeType.PLAIN_TEXT);",
+            '}',
+            '',
+            'function saveAppDatabaseToDrive(jsonString, forceOverwrite) {',
+            '  var lock = LockService.getScriptLock();',
+            '  var lockAcquired = false;',
+            '  try {',
+            '    lockAcquired = lock.tryLock(10000);',
+            "    if (!jsonString || typeof jsonString !== 'string') return { ok: false, error: 'Payload kosong' };",
+            '    var parsed = JSON.parse(jsonString);',
+            "    if (!parsed || !parsed.studentsByClass) return { ok: false, error: 'Struktur data tidak valid' };",
+            "    var file = getOrCreateDriveJsonFile_(DB_DRIVE_FILENAME, '{}');",
+            "    var existingContent = String(file.getBlob().getDataAsString('UTF-8') || '').trim();",
+            '    var existingRev = 0;',
+            "    if (existingContent && existingContent !== '{}') {",
+            '      try {',
+            '        var existing = JSON.parse(existingContent);',
+            '        if (existing && existing.studentsByClass) {',
+            '          existingRev = Number(existing._revision || 0);',
+            '          var incomingBaseRev = Number(parsed._baseRevision || 0);',
+            '          var existingIsSeed = Boolean(existing._isDefaultSeedData);',
+            '          var incomingIsSeed = Boolean(parsed._isDefaultSeedData);',
+            "          var existingTenant = String(existing._schoolTenantId || '').trim();",
+            "          var incomingTenant = String(parsed._schoolTenantId || '').trim();",
+            '          if (!forceOverwrite && !existingIsSeed && incomingIsSeed) {',
+            "            return { ok: false, conflict: true, reason: 'SEED_BLOCKED', serverRevision: existingRev, serverData: existingContent };",
+            '          }',
+            '          if (!forceOverwrite && !existingIsSeed && !incomingIsSeed && existingTenant && incomingTenant && existingTenant !== incomingTenant) {',
+            "            return { ok: false, conflict: true, reason: 'SCHOOL_MISMATCH', serverRevision: existingRev, error: 'Google Drive ini milik sekolah lain (' + existingTenant + ').' };",
+            '          }',
+            '          if (!forceOverwrite && existingRev > 0 && incomingBaseRev < existingRev) {',
+            "            return { ok: false, conflict: true, reason: 'NEWER_ON_SERVER', serverRevision: existingRev, serverData: existingContent };",
+            '          }',
+            '          if (!existingIsSeed) {',
+            "            getOrCreateDriveJsonFile_(DB_DRIVE_BACKUP_FILENAME, '{}').setContent(existingContent);",
+            '          }',
+            '        }',
+            '      } catch (eOld) {}',
+            '    }',
+            '    parsed._revision = existingRev + 1;',
+            '    parsed._savedAt = Date.now();',
+            '    file.setContent(JSON.stringify(parsed));',
+            '    return { ok: true, revision: parsed._revision, updatedAt: new Date().toISOString(), fileId: file.getId() };',
+            '  } catch (err) {',
+            '    return { ok: false, error: err && err.message ? err.message : String(err) };',
+            '  } finally {',
+            '    if (lockAcquired) { try { lock.releaseLock(); } catch (eR) {} }',
+            '  }',
+            '}',
+            '',
+            'function restoreAppDatabaseBackupFromDrive() {',
+            '  try {',
+            '    var files = DriveApp.getFilesByName(DB_DRIVE_BACKUP_FILENAME);',
+            '    if (!files.hasNext()) return { ok: true, found: false, data: null };',
+            "    var content = files.next().getBlob().getDataAsString('UTF-8');",
+            "    if (!content || content.trim() === '' || content.trim() === '{}') return { ok: true, found: false, data: null };",
+            '    return { ok: true, found: true, data: content };',
+            '  } catch (err) { return { ok: false, error: err.message }; }',
+            '}',
+            '',
+            'function loadAppDatabaseFromDrive() {',
+            '  try {',
+            '    var files = DriveApp.getFilesByName(DB_DRIVE_FILENAME);',
+            '    if (!files.hasNext()) return { ok: true, found: false, data: null };',
+            "    var content = files.next().getBlob().getDataAsString('UTF-8');",
+            "    if (!content || content.trim() === '' || content.trim() === '{}') return { ok: true, found: false, data: null };",
+            '    return { ok: true, found: true, data: content };',
+            '  } catch (err) { return { ok: false, error: err.message }; }',
+            '}',
+            '',
+            'function saveTeacherAccountsToDrive(jsonString) {',
+            '  var lock = LockService.getScriptLock();',
+            '  var lockAcquired = false;',
+            '  try {',
+            '    lockAcquired = lock.tryLock(10000);',
+            "    if (!jsonString || typeof jsonString !== 'string') return { ok: false, error: 'Payload akun kosong' };",
+            '    var parsed = JSON.parse(jsonString);',
+            "    if (!Array.isArray(parsed) || parsed.length === 0 || !parsed.some(function(a){ return a && a.username === 'admin'; })) {",
+            "      return { ok: false, error: 'Daftar akun tidak valid' };",
+            '    }',
+            "    getOrCreateDriveJsonFile_(ACCOUNTS_DRIVE_FILENAME, '[]').setContent(jsonString);",
+            '    return { ok: true, updatedAt: Date.now() };',
+            '  } catch (err) {',
+            '    return { ok: false, error: err && err.message ? err.message : String(err) };',
+            '  } finally {',
+            '    if (lockAcquired) { try { lock.releaseLock(); } catch (eR) {} }',
+            '  }',
+            '}',
+            '',
+            'function loadTeacherAccountsFromDrive() {',
+            '  try {',
+            '    var files = DriveApp.getFilesByName(ACCOUNTS_DRIVE_FILENAME);',
+            '    if (!files.hasNext()) return { ok: true, found: false, data: null, updatedAt: 0 };',
+            '    var file = files.next();',
+            "    var content = file.getBlob().getDataAsString('UTF-8');",
+            '    var updatedAt = file.getLastUpdated ? file.getLastUpdated().getTime() : 0;',
+            "    return { ok: true, found: Boolean(content && content.trim() !== '[]' && content.trim() !== ''), data: content, updatedAt: updatedAt };",
+            '  } catch (err) { return { ok: false, error: err.message }; }',
+            '}',
+            '',
+            'function callGeminiServerProxy(reqBodyJson) {',
+            '  try {',
+            '    var props = PropertiesService.getScriptProperties();',
+            "    var serverKey = (props.getProperty('GEMINI_API_KEY') || '').trim();",
+            "    var bodyObj = typeof reqBodyJson === 'string' ? JSON.parse(reqBodyJson) : reqBodyJson;",
+            "    var apiKey = serverKey || (bodyObj && bodyObj._fallbackKey ? String(bodyObj._fallbackKey).trim() : '');",
+            "    if (!apiKey) return { ok: false, error: 'GEMINI_API_KEY belum diatur di Script Properties atau Pengaturan.' };",
+            '    var cleanBody = Object.assign({}, bodyObj);',
+            '    delete cleanBody._fallbackKey;',
+            "    var resp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1/interactions', {",
+            "      method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': apiKey },",
+            '      payload: JSON.stringify(cleanBody), muteHttpExceptions: true',
+            '    });',
+            '    var status = resp.getResponseCode();',
+            '    var text = resp.getContentText();',
+            '    if (status < 200 || status >= 300) return { ok: false, status: status, error: text };',
+            '    return { ok: true, status: status, data: JSON.parse(text) };',
+            '  } catch (err) { return { ok: false, error: err.message }; }',
+            '}'
+        ].join('\n');
+    }
+
+    function copyMasterCodeGsTemplate() {
+        const codeStr = getMasterCodeGsTemplateText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeStr).then(() => {
+                setWizardStatusMsg('Kode Server (Code.gs) disalin! Tempel ke editor Google Apps Script milik Gmail sekolah Anda.', 'ok');
+                showToast('Kode Server Code.gs berhasil disalin!');
+            }).catch(() => {
+                prompt('Salin Kode Server Code.gs berikut:', codeStr);
+            });
+        } else {
+            prompt('Salin Kode Server Code.gs berikut:', codeStr);
+        }
+    }
+
+    function setWizardStatusMsg(msg, tone = 'info') {
+        const box = document.getElementById('wizOnboardingStatusBox');
+        if (!box) return;
+        if (!msg) { box.classList.add('hidden'); return; }
+        const clsMap = {
+            ok: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+            warn: 'bg-amber-50 text-amber-800 border-amber-200',
+            error: 'bg-rose-50 text-rose-800 border-rose-200',
+            info: 'bg-blue-50 text-blue-800 border-blue-200'
+        };
+        box.textContent = msg;
+        box.className = 'px-3.5 py-2.5 rounded-xl text-[11.5px] font-semibold border ' + (clsMap[tone] || clsMap.info);
+    }
+
+    function openSchoolOnboardingWizard() {
+        const modal = document.getElementById('schoolOnboardingWizardModal');
+        if (!modal) return;
+        const nameInp = document.getElementById('wizSchoolNameInput');
+        const npsnInp = document.getElementById('wizSchoolNpsnInput');
+        const licInp = document.getElementById('wizSchoolLicenseInput');
+        const urlInp = document.getElementById('wizCloudApiUrlInput');
         const cfg = getCloudApiConfig();
-        if (!cfg.url) {
-            setAdmCloudStatusMsg('Simpan URL Web App Google Apps Script dulu sebelum membuat Link Pairing Guru.', 'warn');
+        if (nameInp && !nameInp.value) nameInp.value = (teacherProfile && teacherProfile.schoolName && teacherProfile.schoolName !== 'SD Negeri Contoh Nusantara') ? teacherProfile.schoolName : '';
+        if (npsnInp && !npsnInp.value) npsnInp.value = (adminData && adminData.schoolMeta && adminData.schoolMeta.npsn) || '';
+        if (licInp && !licInp.value && adminData && adminData.licenseInfo && adminData.licenseInfo.code) licInp.value = adminData.licenseInfo.code;
+        if (urlInp && !urlInp.value) urlInp.value = cfg.url || '';
+        setWizardStatusMsg('', 'info');
+        modal.classList.remove('hidden');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeSchoolOnboardingWizard() {
+        document.getElementById('schoolOnboardingWizardModal')?.classList.add('hidden');
+    }
+
+    function openSchoolOnboardingWizardFromLogin() {
+        openSchoolOnboardingWizard();
+    }
+
+    function requestLicenseViaWhatsapp() {
+        const schoolName = String(document.getElementById('wizSchoolNameInput')?.value || '').trim() || '[Nama Sekolah]';
+        const npsn = String(document.getElementById('wizSchoolNpsnInput')?.value || '').replace(/\D/g, '') || '[NPSN Sekolah]';
+        const waNum = (window.SIGURU_ENV && window.SIGURU_ENV.ADMIN_NOTIFY_WHATSAPP) || '6285155252380';
+        const msg = `Halo Pak Agus, saya ingin aktivasi aplikasi SI-GURU AI untuk sekolah:\nNama Sekolah: ${schoolName}\nNPSN: ${npsn}`;
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    async function submitSchoolOnboardingWizard() {
+        const schoolName = String(document.getElementById('wizSchoolNameInput')?.value || '').trim();
+        const cleanNpsn = String(document.getElementById('wizSchoolNpsnInput')?.value || '').replace(/\D/g, '');
+        const licCode = String(document.getElementById('wizSchoolLicenseInput')?.value || '').trim().toUpperCase();
+        const cloudUrl = String(document.getElementById('wizCloudApiUrlInput')?.value || '').trim();
+        const resetDemo = Boolean(document.getElementById('wizResetDemoDataCheckbox')?.checked);
+
+        if (!schoolName) {
+            setWizardStatusMsg('Nama Sekolah wajib diisi.', 'error');
             return;
         }
+        const licCheck = verifySchoolLicenseKey(cleanNpsn, licCode);
+        if (!licCheck.ok) {
+            setWizardStatusMsg(licCheck.error || 'Kode Lisensi tidak valid untuk NPSN tersebut.', 'error');
+            return;
+        }
+        if (cloudUrl && !/^https:\/\/script\.google\.com\//i.test(cloudUrl)) {
+            setWizardStatusMsg('URL Web App Google Apps Script harus diawali https://script.google.com/... dan berakhiran /exec.', 'error');
+            return;
+        }
+
+        const prevUrl = getCloudApiConfig().url;
+        if (cloudUrl) {
+            setWizardStatusMsg('Menguji koneksi ke Google Apps Script milik sekolah...', 'info');
+            saveCloudApiConfig({ url: cloudUrl, enabled: true });
+            const pingRes = await callCloudHttpApi('ping', {});
+            if (!pingRes || !pingRes.ok) {
+                saveCloudApiConfig({ url: prevUrl });
+                setWizardStatusMsg('Gagal terhubung ke URL Apps Script: ' + (pingRes?.error || 'Pastikan deploy Web App dengan akses "Siapa saja / Anyone".'), 'error');
+                return;
+            }
+        }
+
+        if (prevUrl && cloudUrl && prevUrl !== cloudUrl && resetDemo) {
+            resetLocalCacheForSchoolSwitch();
+            loadTeacherAccounts();
+            loadTeacherState();
+        }
+
+        if (resetDemo) {
+            studentsByClass = { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [] };
+            graduatedStudents = [];
+            jurnalGuru = [];
+            konselingSiswa = [];
+            rapatGuru = [];
+            dailyAssessmentLogs = [];
+            attendanceSessionRecords = {};
+            if (!adminData || typeof adminData !== 'object') adminData = JSON.parse(JSON.stringify(defaultAdminData));
+            adminData.meetingSchedules = [];
+            adminData.activityLogs = [{
+                time: new Date().toLocaleDateString('id-ID'),
+                actor: 'Admin Sekolah',
+                action: `Aktivasi sekolah baru ${schoolName} (NPSN ${cleanNpsn}).`
+            }];
+        }
+
+        if (!adminData || typeof adminData !== 'object') adminData = JSON.parse(JSON.stringify(defaultAdminData));
+        if (!adminData.schoolMeta) adminData.schoolMeta = { ...defaultAdminData.schoolMeta };
+        adminData.schoolMeta.npsn = cleanNpsn;
+        adminData.schoolTenantId = 'SCH-' + cleanNpsn;
+        adminData.licenseInfo = {
+            npsn: cleanNpsn,
+            code: licCheck.code || 'MASTER',
+            plan: licCheck.plan,
+            activatedAt: new Date().toISOString()
+        };
+        teacherProfile.schoolName = schoolName;
+
+        _activeSchoolTenantId = adminData.schoolTenantId;
+        _isDefaultSeedState = false;
+        _cloudHydrationDone = true;
+        _knownCloudRevision = 0;
+
+        saveTeacherState(true, { forceOverwrite: true });
+        if (cloudUrl && isCloudHttpBridgeConfigured()) {
+            await callCloudHttpApi('saveAccounts', { data: JSON.stringify(teacherAccounts) });
+        }
+        renderAll(true);
+        updateLicenseBadgeUI();
+        updateCloudSafetyBadgeUI();
+        setWizardStatusMsg(`Berhasil! ${schoolName} (NPSN ${cleanNpsn}) sudah aktif dan terhubung.`, 'ok');
+        showToast(`Aktivasi ${schoolName} berhasil!`);
+
+        if (cloudUrl) {
+            setTimeout(() => {
+                closeSchoolOnboardingWizard();
+                openSchoolQrPairingModal();
+            }, 600);
+        }
+    }
+
+    function buildTeacherPairingUrlString() {
+        const cfg = getCloudApiConfig();
+        if (!cfg.url) return '';
         const baseAppUrl = window.location.origin + window.location.pathname;
         const params = new URLSearchParams();
         params.set('cloud', cfg.url);
         if (cfg.token) params.set('ctok', cfg.token);
         const resolvedApk = getResolvedAndroidApkUrl();
         if (resolvedApk) params.set('apk', resolvedApk);
-        const pairingUrl = baseAppUrl + '?' + params.toString();
+        if (teacherProfile && teacherProfile.schoolName) params.set('sch', teacherProfile.schoolName);
+        return baseAppUrl + '?' + params.toString();
+    }
+
+    function openSchoolQrPairingModal() {
+        const pairingUrl = buildTeacherPairingUrlString();
+        if (!pairingUrl) {
+            setAdmCloudStatusMsg('Simpan atau aktifkan URL Web App Google Apps Script dulu sebelum membuat QR Pairing Guru.', 'warn');
+            showToast('Masukkan URL Google Apps Script (/exec) terlebih dahulu.');
+            return;
+        }
+        const modal = document.getElementById('schoolQrPairingModal');
+        const box = document.getElementById('qrPairCodeCanvasBox');
+        const urlInp = document.getElementById('qrPairUrlPreview');
+        const titleEl = document.getElementById('qrPairSchoolTitle');
+        if (titleEl) titleEl.textContent = `Hubungkan HP Guru ke: ${teacherProfile.schoolName || 'Sekolah'}`;
+        if (urlInp) urlInp.value = pairingUrl;
+        if (box) {
+            box.innerHTML = '';
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(box, {
+                    text: pairingUrl,
+                    width: 210,
+                    height: 210,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                box.innerHTML = '<p class="text-[11px] text-slate-500 p-4">Library QR belum dimuat. Gunakan tombol Salin Link.</p>';
+            }
+        }
+        if (modal) {
+            modal.classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+    }
+
+    function closeSchoolQrPairingModal() {
+        document.getElementById('schoolQrPairingModal')?.classList.add('hidden');
+    }
+
+    function sharePairingLinkToWhatsapp() {
+        const pairingUrl = buildTeacherPairingUrlString();
+        if (!pairingUrl) return;
+        const msg = `*AKSES APLIKASI SI-GURU AI (${teacherProfile.schoolName || 'Sekolah'})*\nSilakan klik link di bawah ini sekali dari HP Bapak/Ibu Guru agar otomatis terhubung ke database sekolah:\n${pairingUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    function copyTeacherCloudPairingLink() {
+        const pairingUrl = buildTeacherPairingUrlString();
+        if (!pairingUrl) {
+            setAdmCloudStatusMsg('Simpan URL Web App Google Apps Script dulu sebelum membuat Link Pairing Guru.', 'warn');
+            return;
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(pairingUrl).then(() => {
                 setAdmCloudStatusMsg('Link Pairing Guru disalin! Bagikan ke WA guru agar HP mereka langsung tersambung.', 'ok');
@@ -25579,19 +26218,25 @@ ${preparedBodyHtml}
             const params = new URLSearchParams(window.location.search || '');
             const cloudUrl = (params.get('cloud') || '').trim();
             const apkParam = (params.get('apk') || '').trim();
+            const schParam = (params.get('sch') || '').trim();
             let updated = false;
             if (cloudUrl && /^https:\/\/script\.google\.com\//i.test(cloudUrl)) {
+                const prevUrl = getCloudApiConfig().url;
+                if (prevUrl && prevUrl !== cloudUrl) {
+                    resetLocalCacheForSchoolSwitch();
+                }
                 const ctok = (params.get('ctok') || '').trim();
                 saveCloudApiConfig({ url: cloudUrl, token: ctok, apkUrl: apkParam || getCloudApiConfig().apkUrl, enabled: true });
                 params.delete('cloud');
                 params.delete('ctok');
                 updated = true;
-                showToast('Perangkat berhasil terhubung ke Cloud Sekolah!');
+                showToast(schParam ? `Perangkat terhubung ke Cloud ${schParam}!` : 'Perangkat berhasil terhubung ke Cloud Sekolah!');
             } else if (apkParam && /^https?:\/\//i.test(apkParam)) {
                 saveCloudApiConfig({ apkUrl: apkParam });
                 updated = true;
             }
             if (apkParam) params.delete('apk');
+            if (schParam) params.delete('sch');
             if (updated) {
                 const cleanQs = params.toString();
                 const nextUrl = window.location.pathname + (cleanQs ? '?' + cleanQs : '') + (window.location.hash || '');
