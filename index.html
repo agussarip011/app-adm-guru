@@ -5392,7 +5392,10 @@
                             <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Sinkronisasi Cloud &amp; Pasang Aplikasi HP (PWA / APK)</h3>
                             <p class="text-[11px] text-slate-500">Hubungkan aplikasi Android/iPhone dengan Google Drive sekolah lewat Google Apps Script API agar data PC &amp; HP selalu sama.</p>
                         </div>
-                        <span id="admMobileRuntimeBadge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10.5px] font-bold text-slate-700 shrink-0">Mode Browser Web</span>
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <span id="admCloudSafetyBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">Anti-Timpa Aktif</span>
+                            <span id="admMobileRuntimeBadge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10.5px] font-bold text-slate-700">Mode Browser Web</span>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start text-xs">
@@ -5448,6 +5451,16 @@
                                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                                 <span>Unduh Aplikasi Android (.apk)</span>
                             </button>
+                            <div class="pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <button type="button" onclick="restoreCloudDriveBackupNow()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                                    <span>Pulihkan Backup Drive</span>
+                                </button>
+                                <button type="button" onclick="initializeCleanBuyerSchool()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                    <span>Sekolah Baru (Bersih)</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -7220,14 +7233,46 @@
         return `${stuCnt}:${docCnt}:${gradCnt}`;
     }
 
+    const CURRENT_SCHEMA_VERSION = 4;
+    const PRE_MIGRATION_BACKUP_KEY = 'siguru_pre_migration_backup_v1';
+    let _isDefaultSeedState = false;
+    let _knownCloudRevision = 0;
+    let _cloudHydrationDone = false;
+    let _activeSchoolTenantId = '';
+
+    function ensureSchoolTenantId() {
+        const existing = String(
+            (typeof adminData !== 'undefined' && adminData && adminData.schoolTenantId)
+            || _activeSchoolTenantId
+            || ''
+        ).trim();
+        if (existing) {
+            _activeSchoolTenantId = existing;
+            if (typeof adminData !== 'undefined' && adminData) adminData.schoolTenantId = existing;
+            return existing;
+        }
+        const npsnClean = String((typeof adminData !== 'undefined' && adminData && adminData.schoolMeta && adminData.schoolMeta.npsn) || '').replace(/\D/g, '');
+        const generated = npsnClean ? ('SCH-' + npsnClean) : '';
+        if (generated) {
+            _activeSchoolTenantId = generated;
+            if (typeof adminData !== 'undefined' && adminData) adminData.schoolTenantId = generated;
+        }
+        return generated;
+    }
+
     function buildSanitizedPersistPayload(includeApiKey = false) {
         const profileClone = { ...teacherProfile };
         if (!includeApiKey) {
             // Lapis 4: Jangan pernah menulis API Key ke state/file umum agar tidak bocor
             delete profileClone.geminiApiKey;
         }
+        const tenantId = ensureSchoolTenantId();
         const payload = {
-            _schemaVersion: 3,
+            _schemaVersion: CURRENT_SCHEMA_VERSION,
+            _revision: Number(_knownCloudRevision || 0),
+            _baseRevision: Number(_knownCloudRevision || 0),
+            _isDefaultSeedData: Boolean(_isDefaultSeedState),
+            _schoolTenantId: tenantId,
             _savedAt: Date.now(),
             teacherProfile: profileClone,
             studentsByClass,
@@ -7558,7 +7603,8 @@
             { time: '15 Nov • 09:30', actor: 'Admin / Kepsek', action: 'Menyetujui (QR Digital) Analisis CP → TP → ATP Kelas 6 milik Nurul Hidayah, M.Pd.' }
         ],
         meetingSchedules: [],
-        mobileApkUrl: ''
+        mobileApkUrl: '',
+        schoolTenantId: ''
     };
 
     const defaultStudentsByClass = {
@@ -7864,7 +7910,30 @@
         return s.promotionDates;
     }
 
+    function migrateLoadedStateSafely(parsed) {
+        if (!parsed || typeof parsed !== 'object') return parsed;
+        const incomingVersion = Number(parsed._schemaVersion || 0);
+        if (incomingVersion > 0 && incomingVersion < CURRENT_SCHEMA_VERSION) {
+            try {
+                const snapJson = JSON.stringify(parsed);
+                localStorage.setItem(PRE_MIGRATION_BACKUP_KEY, snapJson);
+                if (typeof SiGuruIndexedDB !== 'undefined' && typeof SiGuruIndexedDB.setItem === 'function') {
+                    SiGuruIndexedDB.setItem(PRE_MIGRATION_BACKUP_KEY, parsed);
+                }
+            } catch (eMig) {}
+        }
+        if (parsed._revision !== undefined) {
+            _knownCloudRevision = Math.max(_knownCloudRevision, Number(parsed._revision || 0));
+        }
+        const loadedTenant = String(parsed._schoolTenantId || (parsed.adminData && parsed.adminData.schoolTenantId) || '').trim();
+        if (loadedTenant) _activeSchoolTenantId = loadedTenant;
+        _isDefaultSeedState = Boolean(parsed._isDefaultSeedData);
+        parsed._schemaVersion = CURRENT_SCHEMA_VERSION;
+        return parsed;
+    }
+
     function applyLoadedParsedState(parsed) {
+        migrateLoadedStateSafely(parsed);
         teacherProfile = { ...defaultTeacherProfile, ...(parsed.teacherProfile || {}) };
         studentsByClass = parsed.studentsByClass || JSON.parse(JSON.stringify(defaultStudentsByClass));
         jurnalGuru = parsed.jurnalGuru || JSON.parse(JSON.stringify(defaultJurnalGuru));
@@ -7880,6 +7949,7 @@
         } : JSON.parse(JSON.stringify(defaultAdminData));
         if (!Array.isArray(adminData.meetingSchedules)) adminData.meetingSchedules = [];
         adminData.mobileApkUrl = String(adminData.mobileApkUrl || '').trim();
+        adminData.schoolTenantId = String(adminData.schoolTenantId || parsed._schoolTenantId || ensureSchoolTenantId() || '').trim();
         if (typeof cpDefaultTemplates !== 'undefined' && adminData.cpTemplates) {
             Object.assign(cpDefaultTemplates, adminData.cpTemplates);
         }
@@ -7891,6 +7961,7 @@
         }
         if (typeof applyLoginBackgroundTheme === 'function') applyLoginBackgroundTheme();
         if (typeof updateAndroidApkDownloadButtons === 'function') updateAndroidApkDownloadButtons();
+        if (typeof updateCloudSafetyBadgeUI === 'function') updateCloudSafetyBadgeUI();
     }
 
     function normalizeLoadedStudentsSchema() {
@@ -7979,6 +8050,8 @@
     }
 
     function resetStateToDefaults() {
+        _isDefaultSeedState = true;
+        _knownCloudRevision = 0;
         teacherProfile = { ...defaultTeacherProfile };
         studentsByClass = JSON.parse(JSON.stringify(defaultStudentsByClass));
         jurnalGuru = JSON.parse(JSON.stringify(defaultJurnalGuru));
@@ -7998,11 +8071,12 @@
     let _saveDebounceTimer = null;
     let _lastStorageMode = 'IndexedDB + LocalStorage (Atomic)';
 
-    function flushTeacherStateNow() {
+    function flushTeacherStateNow(saveOpts = {}) {
         if (_saveDebounceTimer) {
             clearTimeout(_saveDebounceTimer);
             _saveDebounceTimer = null;
         }
+        const forceOverwrite = Boolean(saveOpts && saveOpts.forceOverwrite);
         const payload = buildSanitizedPersistPayload(false);
         payload._checksum = computeStateChecksum(payload);
 
@@ -8028,26 +8102,46 @@
             } catch (e2) {}
         }
 
-        // 3. Google Apps Script Cloud Bridge (Apps Script Iframe atau HTTP JSON API Mobile/PWA)
-        if (typeof google !== 'undefined' && google.script && google.script.run && jsonStr) {
+        // 3. Google Apps Script Cloud Bridge dengan Guard Anti-Timpa
+        const hasCloudBridge = (typeof google !== 'undefined' && google.script && google.script.run)
+            || (typeof isCloudHttpBridgeConfigured === 'function' && isCloudHttpBridgeConfigured());
+        if (!hasCloudBridge || !jsonStr) return;
+
+        // Jangan menimpa Cloud sebelum hidrasi awal selesai atau bila masih data contoh (seed)
+        if (!forceOverwrite && (!_cloudHydrationDone || _isDefaultSeedState)) {
+            return;
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
             _lastStorageMode = 'Google Drive Cloud (Apps Script) + IndexedDB';
             try {
-                google.script.run.withFailureHandler(() => {}).saveAppDatabaseToDrive(jsonStr);
+                google.script.run
+                    .withSuccessHandler((res) => {
+                        if (typeof handleCloudSaveResponse === 'function') {
+                            handleCloudSaveResponse(res, payload, 0);
+                        }
+                    })
+                    .withFailureHandler(() => {})
+                    .saveAppDatabaseToDrive(jsonStr, forceOverwrite);
             } catch (e3) {}
-        } else if (jsonStr && typeof isCloudHttpBridgeConfigured === 'function' && isCloudHttpBridgeConfigured()) {
+        } else if (typeof isCloudHttpBridgeConfigured === 'function' && isCloudHttpBridgeConfigured()) {
             _lastStorageMode = 'Google Drive Cloud API (Mobile) + IndexedDB';
-            scheduleCloudHttpDatabasePush(jsonStr);
+            scheduleCloudHttpDatabasePush(jsonStr, payload, forceOverwrite);
         }
     }
 
-    function saveTeacherState(immediate = false) {
+    function saveTeacherState(immediate = false, saveOpts = {}) {
+        const cloudConfigured = typeof isCloudSyncConfiguredAny === 'function' && isCloudSyncConfiguredAny();
+        if (!saveOpts.preserveSeedFlag && (!cloudConfigured || _cloudHydrationDone)) {
+            _isDefaultSeedState = false;
+        }
         if (immediate) {
-            flushTeacherStateNow();
+            flushTeacherStateNow(saveOpts);
             return;
         }
         if (_saveDebounceTimer) clearTimeout(_saveDebounceTimer);
         _saveDebounceTimer = setTimeout(() => {
-            flushTeacherStateNow();
+            flushTeacherStateNow(saveOpts);
         }, 120);
     }
 
@@ -24848,33 +24942,223 @@ ${preparedBodyHtml}
         }
     }
 
-    function scheduleCloudHttpDatabasePush(jsonStr) {
+    function isCloudSyncConfiguredAny() {
+        return (typeof google !== 'undefined' && google.script && google.script.run)
+            || isCloudHttpBridgeConfigured();
+    }
+
+    function updateCloudSafetyBadgeUI() {
+        const el = document.getElementById('admCloudSafetyBadge');
+        if (!el) return;
+        if (_isDefaultSeedState) {
+            el.textContent = 'Mode Contoh (Terlindung)';
+            el.className = 'px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[10.5px] font-bold text-amber-800';
+            return;
+        }
+        const revLabel = _knownCloudRevision > 0 ? (' • Rev #' + _knownCloudRevision) : '';
+        el.textContent = 'Anti-Timpa Aktif' + revLabel;
+        el.className = 'px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800';
+    }
+
+    function mergeUniqueById(serverArr, localArr) {
+        const map = new Map();
+        (Array.isArray(serverArr) ? serverArr : []).forEach((item, idx) => {
+            if (!item || typeof item !== 'object') return;
+            const k = item.id ? String(item.id) : ('srv_' + idx + '_' + JSON.stringify(item).slice(0, 40));
+            map.set(k, item);
+        });
+        (Array.isArray(localArr) ? localArr : []).forEach((item, idx) => {
+            if (!item || typeof item !== 'object') return;
+            const k = item.id ? String(item.id) : ('loc_' + idx + '_' + JSON.stringify(item).slice(0, 40));
+            if (map.has(k)) {
+                map.set(k, { ...map.get(k), ...item });
+            } else {
+                map.set(k, item);
+            }
+        });
+        return Array.from(map.values());
+    }
+
+    function mergeStudentsListNonDestructive(serverList, localList) {
+        const result = [];
+        const keyMap = new Map();
+        const getStudentKey = (s, idx) => {
+            if (!s) return 'idx_' + idx;
+            return String(s.id || s.nisn || s.nis || s.barcode || s.name || ('idx_' + idx)).trim().toLowerCase();
+        };
+        (Array.isArray(serverList) ? serverList : []).forEach((s, idx) => {
+            if (!s || typeof s !== 'object') return;
+            const copy = { ...s };
+            const k = getStudentKey(copy, idx);
+            keyMap.set(k, result.length);
+            result.push(copy);
+        });
+        (Array.isArray(localList) ? localList : []).forEach((s, idx) => {
+            if (!s || typeof s !== 'object') return;
+            const k = getStudentKey(s, idx);
+            if (keyMap.has(k)) {
+                const pos = keyMap.get(k);
+                const prev = result[pos];
+                const merged = { ...prev, ...s };
+                ['tp1', 'tp2', 'tp3', 'tp4', 'praktik', 'sts', 'sas'].forEach((f) => {
+                    if ((merged[f] === null || merged[f] === undefined || merged[f] === '') && prev[f] !== null && prev[f] !== undefined && prev[f] !== '') {
+                        merged[f] = prev[f];
+                    }
+                });
+                if ((!merged.attendance || merged.attendance === '-') && prev.attendance && prev.attendance !== '-') {
+                    merged.attendance = prev.attendance;
+                    merged.scanTime = prev.scanTime || merged.scanTime;
+                }
+                result[pos] = merged;
+            } else {
+                keyMap.set(k, result.length);
+                result.push({ ...s });
+            }
+        });
+        return result;
+    }
+
+    function mergeServerAndLocalStateNonDestructively(serverParsed, localPayload) {
+        if (!serverParsed || !isValidParsedState(serverParsed)) return null;
+        const base = localPayload && isValidParsedState(localPayload) ? localPayload : buildSanitizedPersistPayload(false);
+
+        const mergedAttendance = { ...(serverParsed.attendanceSessionRecords || {}) };
+        Object.keys(base.attendanceSessionRecords || {}).forEach((sessKey) => {
+            const srvVal = mergedAttendance[sessKey];
+            const locVal = base.attendanceSessionRecords[sessKey];
+            if (srvVal && typeof srvVal === 'object' && !Array.isArray(srvVal) && locVal && typeof locVal === 'object' && !Array.isArray(locVal)) {
+                mergedAttendance[sessKey] = { ...srvVal, ...locVal };
+            } else if (locVal !== undefined) {
+                mergedAttendance[sessKey] = locVal;
+            }
+        });
+
+        const mergedStudents = {};
+        for (let c = 1; c <= 6; c++) {
+            const k = String(c);
+            mergedStudents[k] = mergeStudentsListNonDestructive(
+                (serverParsed.studentsByClass || {})[k],
+                (base.studentsByClass || {})[k]
+            );
+        }
+
+        const srvAdmin = serverParsed.adminData || {};
+        const locAdmin = base.adminData || {};
+        const mergedAdmin = {
+            ...JSON.parse(JSON.stringify(defaultAdminData)),
+            ...srvAdmin,
+            ...locAdmin,
+            schoolMeta: { ...defaultAdminData.schoolMeta, ...(srvAdmin.schoolMeta || {}), ...(locAdmin.schoolMeta || {}) },
+            meetingSchedules: mergeUniqueById(srvAdmin.meetingSchedules, locAdmin.meetingSchedules),
+            activityLogs: mergeUniqueById(srvAdmin.activityLogs, locAdmin.activityLogs).slice(0, 60)
+        };
+
+        return {
+            ...serverParsed,
+            ...base,
+            _schemaVersion: CURRENT_SCHEMA_VERSION,
+            _revision: Number(serverParsed._revision || 0),
+            _baseRevision: Number(serverParsed._revision || 0),
+            _isDefaultSeedData: false,
+            _schoolTenantId: String(serverParsed._schoolTenantId || base._schoolTenantId || ensureSchoolTenantId() || '').trim(),
+            _savedAt: Date.now(),
+            studentsByClass: mergedStudents,
+            graduatedStudents: mergeUniqueById(serverParsed.graduatedStudents, base.graduatedStudents),
+            jurnalGuru: mergeUniqueById(serverParsed.jurnalGuru, base.jurnalGuru),
+            konselingSiswa: mergeUniqueById(serverParsed.konselingSiswa, base.konselingSiswa),
+            rapatGuru: mergeUniqueById(serverParsed.rapatGuru, base.rapatGuru),
+            kaldikEvents: mergeUniqueById(serverParsed.kaldikEvents, base.kaldikEvents),
+            savedDocuments: mergeUniqueById(serverParsed.savedDocuments, base.savedDocuments),
+            dailyAssessmentLogs: mergeUniqueById(serverParsed.dailyAssessmentLogs, base.dailyAssessmentLogs),
+            attendanceSessionRecords: mergedAttendance,
+            adminData: mergedAdmin
+        };
+    }
+
+    async function handleCloudSaveResponse(res, localPayload, retryCount = 0) {
+        if (!res) return;
+        if (res.ok) {
+            if (res.revision) _knownCloudRevision = Math.max(_knownCloudRevision, Number(res.revision || 0));
+            try { localStorage.removeItem(SIGURU_CLOUD_PENDING_KEY); } catch (e) {}
+            updateCloudSafetyBadgeUI();
+            return;
+        }
+        if (res.conflict) {
+            if (res.reason === 'SEED_BLOCKED' && res.serverData) {
+                try {
+                    const srvParsed = JSON.parse(res.serverData);
+                    if (isValidParsedState(srvParsed)) {
+                        applyHydratedDatabaseFromCloud({ ok: true, found: true, data: res.serverData }, false);
+                        showToast('Data sekolah asli dimuat dari Google Drive (data contoh diblokir agar tidak menimpa).');
+                    }
+                } catch (e) {}
+                return;
+            }
+            if (res.reason === 'SCHOOL_MISMATCH') {
+                setAdmCloudStatusMsg(res.error || 'Sinkronisasi ditolak: Google Drive ini milik sekolah lain.', 'error');
+                showToast('Peringatan: Sinkronisasi diblokir karena Google Drive milik sekolah berbeda.');
+                return;
+            }
+            if (res.reason === 'NEWER_ON_SERVER' && res.serverData && retryCount < 2) {
+                try {
+                    const srvParsed = JSON.parse(res.serverData);
+                    const merged = mergeServerAndLocalStateNonDestructively(srvParsed, localPayload);
+                    if (merged) {
+                        _knownCloudRevision = Number(srvParsed._revision || 0);
+                        applyLoadedParsedState(merged);
+                        normalizeLoadedStudentsSchema();
+                        _isDefaultSeedState = false;
+                        const mergedPayload = buildSanitizedPersistPayload(false);
+                        mergedPayload._checksum = computeStateChecksum(mergedPayload);
+                        const mergedJson = JSON.stringify(mergedPayload);
+                        SiGuruIndexedDB.setItem(STORAGE_KEY, mergedPayload);
+                        try {
+                            localStorage.setItem(STORAGE_KEY, mergedJson);
+                            localStorage.setItem(BACKUP_GOOD_KEY, mergedJson);
+                        } catch (eLs) {}
+                        renderAll(true);
+                        if (typeof google !== 'undefined' && google.script && google.script.run) {
+                            google.script.run
+                                .withSuccessHandler((r2) => handleCloudSaveResponse(r2, mergedPayload, retryCount + 1))
+                                .saveAppDatabaseToDrive(mergedJson, false);
+                        } else if (isCloudHttpBridgeConfigured()) {
+                            const r2 = await callCloudHttpApi('saveDatabase', { data: mergedJson, forceOverwrite: false });
+                            await handleCloudSaveResponse(r2, mergedPayload, retryCount + 1);
+                        }
+                        showToast('Perubahan dari 2 perangkat berhasil digabungkan otomatis tanpa kehilangan data!');
+                        return;
+                    }
+                } catch (eMerge) {}
+            }
+        }
+        try { localStorage.setItem(SIGURU_CLOUD_PENDING_KEY, '1'); } catch (e) {}
+    }
+
+    function scheduleCloudHttpDatabasePush(jsonStr, payloadObj = null, forceOverwrite = false) {
         if (!jsonStr || !isCloudHttpBridgeConfigured()) return;
+        if (!forceOverwrite && (!_cloudHydrationDone || _isDefaultSeedState)) return;
         if (navigator.onLine === false) {
             try { localStorage.setItem(SIGURU_CLOUD_PENDING_KEY, '1'); } catch (e) {}
             return;
         }
         if (_cloudDbPushTimer) clearTimeout(_cloudDbPushTimer);
         _cloudDbPushTimer = setTimeout(async () => {
-            const res = await callCloudHttpApi('saveDatabase', { data: jsonStr });
-            if (res && res.ok) {
-                try { localStorage.removeItem(SIGURU_CLOUD_PENDING_KEY); } catch (e) {}
-            } else {
-                try { localStorage.setItem(SIGURU_CLOUD_PENDING_KEY, '1'); } catch (e) {}
-            }
+            const res = await callCloudHttpApi('saveDatabase', { data: jsonStr, forceOverwrite: Boolean(forceOverwrite) });
+            await handleCloudSaveResponse(res, payloadObj, 0);
         }, 2200);
     }
 
     window.addEventListener('online', () => {
         try {
-            if (localStorage.getItem(SIGURU_CLOUD_PENDING_KEY) === '1' && isCloudHttpBridgeConfigured()) {
+            if (localStorage.getItem(SIGURU_CLOUD_PENDING_KEY) === '1' && isCloudHttpBridgeConfigured() && _cloudHydrationDone && !_isDefaultSeedState) {
                 const localRaw = localStorage.getItem(STORAGE_KEY);
                 if (localRaw) {
-                    callCloudHttpApi('saveDatabase', { data: localRaw }).then((res) => {
-                        if (res && res.ok) {
-                            try { localStorage.removeItem(SIGURU_CLOUD_PENDING_KEY); } catch (e) {}
-                            showToast('Antrean data offline berhasil disinkronkan ke Cloud!');
-                        }
+                    let parsedLoc = null;
+                    try { parsedLoc = JSON.parse(localRaw); } catch (e) {}
+                    callCloudHttpApi('saveDatabase', { data: localRaw, forceOverwrite: false }).then((res) => {
+                        handleCloudSaveResponse(res, parsedLoc, 0).then(() => {
+                            if (res && res.ok) showToast('Antrean data offline berhasil disinkronkan ke Cloud!');
+                        });
                     });
                 }
             }
@@ -24903,7 +25187,7 @@ ${preparedBodyHtml}
         } catch (e) {}
     }
 
-    function applyHydratedDatabaseFromCloud(dbRes, showSuccessToast = true) {
+    function applyHydratedDatabaseFromCloud(dbRes, showSuccessToast = true, forceApplyCloud = false) {
         if (!dbRes || !dbRes.ok || !dbRes.found || !dbRes.data) return false;
         try {
             const cloudParsed = JSON.parse(dbRes.data);
@@ -24913,7 +25197,14 @@ ${preparedBodyHtml}
                     const localRaw = localStorage.getItem(STORAGE_KEY);
                     if (localRaw) localSavedAt = JSON.parse(localRaw)._savedAt || 0;
                 } catch (e) {}
-                if (!_hadLocalStateOnBoot || (cloudParsed._savedAt || 0) >= localSavedAt) {
+                const cloudRev = Number(cloudParsed._revision || 0);
+                const cloudIsSeed = Boolean(cloudParsed._isDefaultSeedData);
+                const shouldPullCloud = forceApplyCloud
+                    || !_hadLocalStateOnBoot
+                    || (_isDefaultSeedState && !cloudIsSeed)
+                    || cloudRev > _knownCloudRevision
+                    || (cloudParsed._savedAt || 0) >= localSavedAt;
+                if (shouldPullCloud) {
                     applyLoadedParsedState(cloudParsed);
                     normalizeLoadedStudentsSchema();
                     if (!_hydratedAccountsFromCloud && !_hadLocalAccountsOnBoot && Array.isArray(cloudParsed.teacherAccountsBackup) && cloudParsed.teacherAccountsBackup.find(a => a.username === 'admin')) {
@@ -24931,6 +25222,7 @@ ${preparedBodyHtml}
                     } catch (e) {}
                     _hadLocalStateOnBoot = true;
                     renderAll(true);
+                    updateCloudSafetyBadgeUI();
                     if (showSuccessToast) showToast('Data sekolah tersinkron otomatis dari Google Drive Cloud!');
                     return true;
                 }
@@ -24943,20 +25235,43 @@ ${preparedBodyHtml}
         if (typeof google !== 'undefined' && google.script && google.script.run) {
             _lastStorageMode = 'Google Drive Cloud (Apps Script) + IndexedDB';
             try {
-                google.script.run.withSuccessHandler((accRes) => applyHydratedAccountsFromCloud(accRes)).loadTeacherAccountsFromDrive();
-                google.script.run.withSuccessHandler((dbRes) => applyHydratedDatabaseFromCloud(dbRes, true)).loadAppDatabaseFromDrive();
-            } catch (e) {}
+                google.script.run
+                    .withSuccessHandler((accRes) => applyHydratedAccountsFromCloud(accRes))
+                    .withFailureHandler(() => {})
+                    .loadTeacherAccountsFromDrive();
+                google.script.run
+                    .withSuccessHandler((dbRes) => {
+                        applyHydratedDatabaseFromCloud(dbRes, true);
+                        _cloudHydrationDone = true;
+                        updateCloudSafetyBadgeUI();
+                    })
+                    .withFailureHandler(() => {
+                        _cloudHydrationDone = true;
+                        updateCloudSafetyBadgeUI();
+                    })
+                    .loadAppDatabaseFromDrive();
+            } catch (e) {
+                _cloudHydrationDone = true;
+            }
             return;
         }
         if (isCloudHttpBridgeConfigured()) {
             _lastStorageMode = 'Google Drive Cloud API (Mobile) + IndexedDB';
-            const [accRes, dbRes] = await Promise.all([
-                callCloudHttpApi('loadAccounts', {}),
-                callCloudHttpApi('loadDatabase', {})
-            ]);
-            applyHydratedAccountsFromCloud(accRes);
-            applyHydratedDatabaseFromCloud(dbRes, true);
+            try {
+                const [accRes, dbRes] = await Promise.all([
+                    callCloudHttpApi('loadAccounts', {}),
+                    callCloudHttpApi('loadDatabase', {})
+                ]);
+                applyHydratedAccountsFromCloud(accRes);
+                applyHydratedDatabaseFromCloud(dbRes, true);
+            } finally {
+                _cloudHydrationDone = true;
+                updateCloudSafetyBadgeUI();
+            }
+            return;
         }
+        _cloudHydrationDone = true;
+        updateCloudSafetyBadgeUI();
     }
 
     function getMobileRuntimeModeLabel() {
@@ -24986,6 +25301,7 @@ ${preparedBodyHtml}
         if (apkInp && !apkInp.value) apkInp.value = getResolvedAndroidApkUrl();
         if (enaInp) enaInp.checked = cfg.enabled !== false;
         updateAndroidApkDownloadButtons();
+        updateCloudSafetyBadgeUI();
     }
 
     function setAdmCloudStatusMsg(msg, tone = 'info') {
@@ -25045,16 +25361,110 @@ ${preparedBodyHtml}
         setAdmCloudStatusMsg('Menyinkronkan data sekolah & akun guru ke Google Drive...', 'info');
         flushTeacherStateNow();
         const localRaw = localStorage.getItem(STORAGE_KEY) || '';
-        const pushDb = localRaw ? await callCloudHttpApi('saveDatabase', { data: localRaw }) : { ok: true };
+        const pushPayload = buildSanitizedPersistPayload(false);
+        const pushDb = localRaw ? await callCloudHttpApi('saveDatabase', { data: localRaw, forceOverwrite: false }) : { ok: true };
+        await handleCloudSaveResponse(pushDb, pushPayload, 0);
         const pushAcc = await callCloudHttpApi('saveAccounts', { data: JSON.stringify(teacherAccounts) });
         const pullDb = await callCloudHttpApi('loadDatabase', {});
         applyHydratedDatabaseFromCloud(pullDb, false);
         if ((pushDb && pushDb.ok) && (pushAcc && pushAcc.ok)) {
             setAdmCloudStatusMsg('Sinkronisasi 2 arah berhasil! Data terbaru sudah aman di Google Drive.', 'ok');
             showToast('Sinkronisasi Cloud selesai!');
+        } else if (pushDb && pushDb.conflict && pushDb.reason === 'NEWER_ON_SERVER') {
+            setAdmCloudStatusMsg('Data dari perangkat lain berhasil digabungkan otomatis tanpa kehilangan data.', 'ok');
         } else {
             setAdmCloudStatusMsg('Sebagian sinkronisasi gagal: ' + (pushDb?.error || pushAcc?.error || 'Periksa koneksi internet.'), 'error');
         }
+    }
+
+    async function restoreCloudDriveBackupNow() {
+        if (!currentUser || currentUser.role !== 'ADMIN') {
+            showToast('Hanya Admin Sekolah yang dapat memulihkan backup Drive.');
+            return;
+        }
+        if (!isCloudSyncConfiguredAny()) {
+            setAdmCloudStatusMsg('Hubungkan URL Web App Google Apps Script terlebih dahulu untuk memulihkan backup Drive.', 'warn');
+            return;
+        }
+        if (!confirm('Pulihkan cadangan otomatis terakhir dari Google Drive (SI_GURU_AI_DATABASE_BACKUP.json)? Data saat ini akan diganti dengan cadangan tersebut.')) {
+            return;
+        }
+        setAdmCloudStatusMsg('Mengambil cadangan terakhir dari Google Drive...', 'info');
+        let res = null;
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+            res = await new Promise((resolve) => {
+                google.script.run
+                    .withSuccessHandler((r) => resolve(r))
+                    .withFailureHandler((err) => resolve({ ok: false, error: err?.message || 'Gagal membaca backup' }))
+                    .restoreAppDatabaseBackupFromDrive();
+            });
+        } else {
+            res = await callCloudHttpApi('restoreBackup', {});
+        }
+        if (res && res.ok && res.found && res.data) {
+            const applied = applyHydratedDatabaseFromCloud({ ok: true, found: true, data: res.data }, false, true);
+            if (applied) {
+                saveTeacherState(true, { forceOverwrite: true });
+                setAdmCloudStatusMsg('Cadangan Google Drive berhasil dipulihkan!', 'ok');
+                showToast('Data sekolah berhasil dipulihkan dari Backup Google Drive!');
+                return;
+            }
+        }
+        setAdmCloudStatusMsg(res?.error || 'Belum ada file backup otomatis di Google Drive atau data kosong.', 'warn');
+    }
+
+    function initializeCleanBuyerSchool() {
+        if (!currentUser || currentUser.role !== 'ADMIN') {
+            showToast('Fitur ini khusus Admin Sekolah.');
+            return;
+        }
+        const schoolNameInp = prompt('Masukkan Nama Sekolah Baru (contoh: SDN 01 SUKAMAJU):', teacherProfile.schoolName || '');
+        if (schoolNameInp === null) return;
+        const cleanSchool = String(schoolNameInp || '').trim();
+        if (!cleanSchool) {
+            showToast('Nama sekolah tidak boleh kosong.');
+            return;
+        }
+        const npsnInp = prompt('Masukkan NPSN Sekolah Baru (8 digit angka):', (adminData && adminData.schoolMeta && adminData.schoolMeta.npsn) || '');
+        if (npsnInp === null) return;
+        const cleanNpsn = String(npsnInp || '').replace(/\D/g, '');
+        if (!cleanNpsn) {
+            showToast('NPSN wajib diisi angka agar data sekolah terisolasi aman.');
+            return;
+        }
+        if (!confirm(`Siapkan sekolah bersih untuk "${cleanSchool}" (NPSN: ${cleanNpsn})?\n\nSeluruh 5 siswa contoh dan catatan contoh akan dikosongkan agar siap impor Dapodik sekolah ini.`)) {
+            return;
+        }
+
+        studentsByClass = { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [] };
+        graduatedStudents = [];
+        jurnalGuru = [];
+        konselingSiswa = [];
+        rapatGuru = [];
+        dailyAssessmentLogs = [];
+        attendanceSessionRecords = {};
+        if (!adminData || typeof adminData !== 'object') adminData = JSON.parse(JSON.stringify(defaultAdminData));
+        if (!adminData.schoolMeta) adminData.schoolMeta = { ...defaultAdminData.schoolMeta };
+        adminData.schoolMeta.npsn = cleanNpsn;
+        adminData.schoolTenantId = 'SCH-' + cleanNpsn;
+        adminData.meetingSchedules = [];
+        adminData.activityLogs = [{
+            time: new Date().toLocaleDateString('id-ID'),
+            actor: currentUser.teacherName || 'Admin Sekolah',
+            action: `Inisialisasi database bersih untuk ${cleanSchool} (NPSN ${cleanNpsn}).`
+        }];
+        teacherProfile.schoolName = cleanSchool;
+
+        _activeSchoolTenantId = adminData.schoolTenantId;
+        _isDefaultSeedState = false;
+        _cloudHydrationDone = true;
+        _knownCloudRevision = 0;
+
+        saveTeacherState(true, { forceOverwrite: true });
+        renderAll(true);
+        updateCloudSafetyBadgeUI();
+        setAdmCloudStatusMsg(`Sekolah "${cleanSchool}" (ID: ${adminData.schoolTenantId}) siap digunakan! Silakan lanjut ke menu Ambil Data Dapodik.`, 'ok');
+        showToast(`Database bersih untuk ${cleanSchool} berhasil disiapkan!`);
     }
 
     function copyTeacherCloudPairingLink() {

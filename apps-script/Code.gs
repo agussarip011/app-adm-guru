@@ -12,6 +12,7 @@
  */
 
 const DB_DRIVE_FILENAME = 'SI_GURU_AI_DATABASE.json';
+const DB_DRIVE_BACKUP_FILENAME = 'SI_GURU_AI_DATABASE_BACKUP.json';
 const ACCOUNTS_DRIVE_FILENAME = 'SI_GURU_AI_ACCOUNTS.json';
 
 /**
@@ -88,7 +89,10 @@ function doPost(e) {
       return jsonResponse_(loadAppDatabaseFromDrive());
     }
     if (action === 'saveDatabase') {
-      return jsonResponse_(saveAppDatabaseToDrive(body.data));
+      return jsonResponse_(saveAppDatabaseToDrive(body.data, Boolean(body.forceOverwrite)));
+    }
+    if (action === 'restoreBackup') {
+      return jsonResponse_(restoreAppDatabaseBackupFromDrive());
     }
     if (action === 'loadAccounts') {
       return jsonResponse_(loadTeacherAccountsFromDrive());
@@ -127,10 +131,13 @@ function getOrCreateDriveJsonFile_(filename, defaultContent) {
 }
 
 /**
- * Simpan seluruh state aplikasi ke Google Drive (Anti-Corrupt & Kapasitas Besar)
+ * Simpan seluruh state aplikasi ke Google Drive (Anti-Timpa, LockService, Revision Guard & Auto-Backup)
  */
-function saveAppDatabaseToDrive(jsonString) {
+function saveAppDatabaseToDrive(jsonString, forceOverwrite) {
+  const lock = LockService.getScriptLock();
+  let lockAcquired = false;
   try {
+    lockAcquired = lock.tryLock(10000);
     if (!jsonString || typeof jsonString !== 'string') {
       return { ok: false, error: 'Payload kosong' };
     }
@@ -138,11 +145,101 @@ function saveAppDatabaseToDrive(jsonString) {
     if (!parsed || !parsed.studentsByClass) {
       return { ok: false, error: 'Struktur data tidak valid' };
     }
+
     const file = getOrCreateDriveJsonFile_(DB_DRIVE_FILENAME, '{}');
-    file.setContent(jsonString);
-    return { ok: true, updatedAt: new Date().toISOString(), fileId: file.getId() };
+    const existingContent = String(file.getBlob().getDataAsString('UTF-8') || '').trim();
+    let existingRev = 0;
+
+    if (existingContent && existingContent !== '{}') {
+      try {
+        const existing = JSON.parse(existingContent);
+        if (existing && existing.studentsByClass) {
+          existingRev = Number(existing._revision || 0);
+          const incomingBaseRev = Number(parsed._baseRevision || 0);
+          const existingIsSeed = Boolean(existing._isDefaultSeedData);
+          const incomingIsSeed = Boolean(parsed._isDefaultSeedData);
+          const existingTenant = String(existing._schoolTenantId || '').trim();
+          const incomingTenant = String(parsed._schoolTenantId || '').trim();
+
+          if (!forceOverwrite && !existingIsSeed && incomingIsSeed) {
+            return {
+              ok: false,
+              conflict: true,
+              reason: 'SEED_BLOCKED',
+              serverRevision: existingRev,
+              serverData: existingContent,
+              error: 'Data bawaan contoh diblokir agar tidak menimpa data sekolah asli di Google Drive.'
+            };
+          }
+
+          if (!forceOverwrite && !existingIsSeed && !incomingIsSeed && existingTenant && incomingTenant && existingTenant !== incomingTenant) {
+            return {
+              ok: false,
+              conflict: true,
+              reason: 'SCHOOL_MISMATCH',
+              serverRevision: existingRev,
+              error: 'Sinkronisasi ditolak: Google Drive ini milik sekolah lain (' + existingTenant + ').'
+            };
+          }
+
+          if (!forceOverwrite && existingRev > 0 && incomingBaseRev < existingRev) {
+            return {
+              ok: false,
+              conflict: true,
+              reason: 'NEWER_ON_SERVER',
+              serverRevision: existingRev,
+              serverData: existingContent,
+              error: 'Terdapat data lebih baru di Google Drive (revisi ' + existingRev + '). Menggabungkan otomatis...'
+            };
+          }
+
+          if (!existingIsSeed) {
+            const backupFile = getOrCreateDriveJsonFile_(DB_DRIVE_BACKUP_FILENAME, '{}');
+            backupFile.setContent(existingContent);
+          }
+        }
+      } catch (parseExistingErr) {
+        // Jika file lama rusak, tetap izinkan pemulihan dengan payload baru yang valid
+      }
+    }
+
+    const nextRevision = existingRev + 1;
+    parsed._revision = nextRevision;
+    parsed._savedAt = Date.now();
+    const finalJson = JSON.stringify(parsed);
+    file.setContent(finalJson);
+    return {
+      ok: true,
+      revision: nextRevision,
+      updatedAt: new Date().toISOString(),
+      fileId: file.getId()
+    };
   } catch (err) {
-    return { ok: false, error: err.message };
+    return { ok: false, error: err && err.message ? err.message : String(err) };
+  } finally {
+    if (lockAcquired) {
+      try { lock.releaseLock(); } catch (eRel) {}
+    }
+  }
+}
+
+/**
+ * Pulihkan cadangan otomatis terakhir dari Google Drive (SI_GURU_AI_DATABASE_BACKUP.json)
+ */
+function restoreAppDatabaseBackupFromDrive() {
+  try {
+    const files = DriveApp.getFilesByName(DB_DRIVE_BACKUP_FILENAME);
+    if (!files.hasNext()) {
+      return { ok: true, found: false, data: null };
+    }
+    const file = files.next();
+    const content = file.getBlob().getDataAsString('UTF-8');
+    if (!content || content.trim() === '' || content.trim() === '{}') {
+      return { ok: true, found: false, data: null };
+    }
+    return { ok: true, found: true, data: content };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : String(err) };
   }
 }
 
@@ -167,10 +264,13 @@ function loadAppDatabaseFromDrive() {
 }
 
 /**
- * Simpan daftar akun guru/admin ke Google Drive
+ * Simpan daftar akun guru/admin ke Google Drive (aman terhadap penulisan bersamaan via LockService)
  */
 function saveTeacherAccountsToDrive(jsonString) {
+  const lock = LockService.getScriptLock();
+  let lockAcquired = false;
   try {
+    lockAcquired = lock.tryLock(10000);
     if (!jsonString || typeof jsonString !== 'string') {
       return { ok: false, error: 'Payload akun kosong' };
     }
@@ -182,7 +282,11 @@ function saveTeacherAccountsToDrive(jsonString) {
     file.setContent(jsonString);
     return { ok: true, updatedAt: Date.now() };
   } catch (err) {
-    return { ok: false, error: err.message };
+    return { ok: false, error: err && err.message ? err.message : String(err) };
+  } finally {
+    if (lockAcquired) {
+      try { lock.releaseLock(); } catch (eRel) {}
+    }
   }
 }
 
