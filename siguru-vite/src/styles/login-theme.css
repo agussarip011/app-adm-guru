@@ -1,0 +1,87 @@
+        /* Login Screen Matching Uploaded Reference Image + Fresh Smooth Animations */
+        @keyframes bgGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes floatSphereA {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(10px, -16px) scale(1.04); }
+        }
+        @keyframes floatSphereB {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(-12px, -14px) rotate(6deg); }
+        }
+        @keyframes floatSphereC {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(8px, 12px) scale(0.96); }
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.25; }
+            50% { transform: translateY(-28px) translateX(12px) scale(1.18); opacity: 0.6; }
+            100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.25; }
+        }
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes curveWaveGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.08); }
+        }
+        @keyframes btnShine {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            35%, 100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        .login-animated-bg {
+            background: linear-gradient(-45deg, #e8f0fe, #f4f7fc, #dbeafe, #eef2ff);
+            background-size: 300% 300%;
+            animation: bgGradientShift 12s ease infinite;
+        }
+        .login-card-enter {
+            animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .login-blue-curve {
+            background: linear-gradient(135deg, #3288f0 0%, #0d5bd9 55%, #06388a 100%);
+            border-top-right-radius: 52% 65%;
+            border-bottom-right-radius: 46% 62%;
+            animation: curveWaveGlow 6s ease-in-out infinite;
+        }
+        @media (max-width: 767px) {
+            .login-blue-curve {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 36px;
+                border-bottom-left-radius: 36px;
+            }
+        }
+        .sphere-3d-light {
+            background: radial-gradient(circle at 32% 28%, #5ab0ff 0%, #1664d8 58%, #06337b 100%);
+            box-shadow: inset -10px -10px 24px rgba(3, 21, 58, 0.45), 0 12px 28px rgba(6, 51, 123, 0.28);
+            animation: floatSphereA 6.5s ease-in-out infinite;
+        }
+        .sphere-3d-dark {
+            background: radial-gradient(circle at 30% 30%, #2c7de8 0%, #0b46a0 60%, #04245c 100%);
+            box-shadow: inset -8px -8px 20px rgba(2, 14, 41, 0.5);
+            animation: floatSphereB 7.5s ease-in-out infinite;
+        }
+        .sphere-3d-top {
+            background: radial-gradient(circle at 30% 30%, #2c7de8 0%, #0b46a0 60%, #04245c 100%);
+            box-shadow: inset -8px -8px 20px rgba(2, 14, 41, 0.5);
+            animation: floatSphereC 8s ease-in-out infinite;
+        }
+        .floating-orb-1 { animation: floatParticle 7s ease-in-out infinite; }
+        .floating-orb-2 { animation: floatParticle 9s ease-in-out infinite 1.5s; }
+        .floating-orb-3 { animation: floatParticle 11s ease-in-out infinite 3s; }
+        .btn-shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+            animation: btnShine 4.2s ease-in-out infinite;
+        }

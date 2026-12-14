@@ -1,0 +1,152 @@
+        /* ================================================================= */
+        /* MOBILE ANTI-CLIPPING & ELEGANT SHEET ANIMATIONS (SI-GURU AI)      */
+        /* ================================================================= */
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .app-viewport-shell {
+            height: 100vh;
+            height: 100dvh;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .overflow-x-auto {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+        }
+
+        /* 1. Animasi Transisi Sheet / Tab Halaman */
+        @keyframes sheetRevealIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .sheet-enter-active {
+            animation: sheetRevealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+        #sheetTransitionBar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #2563eb 0%, #38bdf8 55%, #10b981 100%);
+            transform: scaleX(0);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 60;
+        }
+        @keyframes sheetTopBarGlide {
+            0% { transform: scaleX(0); opacity: 0.95; transform-origin: left; }
+            62% { transform: scaleX(1); opacity: 0.95; transform-origin: left; }
+            100% { transform: scaleX(1); opacity: 0; transform-origin: right; }
+        }
+        #sheetTransitionBar.is-running {
+            animation: sheetTopBarGlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 2. Animasi Modal / Bottom Sheet, Popover, Drawer & Toast */
+        @keyframes sheetBackdropFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes sheetDesktopPopIn {
+            0% { opacity: 0; transform: translateY(14px) scale(0.975); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes sheetMobileSlideUp {
+            0% { opacity: 0; transform: translateY(32px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes sheetPopoverDropIn {
+            0% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes toastSlideUpIn {
+            0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .app-sheet-modal:not(.hidden) {
+            animation: sheetBackdropFadeIn 0.22s ease-out both;
+        }
+        .app-sheet-modal:not(.hidden) > div {
+            animation: sheetDesktopPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+            max-height: 92dvh;
+        }
+        #sidebarBackdrop:not(.hidden) {
+            animation: sheetBackdropFadeIn 0.22s ease-out both;
+        }
+        #sidebar {
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+        #headerSemesterPopoverMenu:not(.hidden) {
+            animation: sheetPopoverDropIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        #toastBox:not(.hidden) {
+            animation: toastSlideUpIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @media (max-width: 639px) {
+            #mainCanvasWrapper > header,
+            #appTopHeaderBar {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background-color: rgba(255, 255, 255, 0.98) !important;
+            }
+            #headerSemesterPopoverMenu {
+                position: fixed !important;
+                left: 0.75rem !important;
+                right: 0.75rem !important;
+                bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)) !important;
+                top: auto !important;
+                width: auto !important;
+                max-width: none !important;
+                max-height: 82dvh !important;
+                overflow-y: auto !important;
+                margin-top: 0 !important;
+                z-index: 9995 !important;
+                box-shadow: 0 -10px 36px rgba(11, 20, 55, 0.26), 0 0 0 100vmax rgba(2, 6, 23, 0.45) !important;
+            }
+            #headerSemesterPopoverMenu:not(.hidden) {
+                animation: sheetMobileSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+            }
+            .dash-card {
+                padding: 0.875rem !important;
+                border-radius: 1rem !important;
+            }
+            .app-sheet-modal {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            .app-sheet-modal:not(.hidden) > div {
+                animation: sheetMobileSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                border-radius: 22px 22px 0 0 !important;
+                max-height: 90dvh !important;
+                overflow-y: auto !important;
+                overscroll-behavior: contain;
+                padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom, 0px)) !important;
+                border-bottom-width: 0 !important;
+            }
+            .app-sheet-modal > div::before {
+                content: '';
+                display: block;
+                width: 40px;
+                height: 4px;
+                border-radius: 9999px;
+                background: rgba(148, 163, 184, 0.48);
+                margin: 0 auto 10px auto;
+                flex-shrink: 0;
+            }
+            #mainScrollArea {
+                padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px)) !important;
+            }
+        }

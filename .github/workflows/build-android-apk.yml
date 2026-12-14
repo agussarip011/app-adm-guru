@@ -6,6 +6,7 @@ on:
     branches:
       - main
     paths:
+      - 'siguru-vite/**'
       - 'index.html'
       - 'manifest.json'
       - 'sw.js'
@@ -36,6 +37,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+
+      - name: Build SI-GURU Vite frontend
+        working-directory: siguru-vite
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm run build
 
       - name: Install Capacitor dependencies
         run: npm install

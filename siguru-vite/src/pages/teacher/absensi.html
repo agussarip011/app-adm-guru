@@ -1,0 +1,219 @@
+            <!-- ============================================================= -->
+            <!-- TAB 4: ATTENDANCE — ABSENSI MANUAL + QR CODE                  -->
+            <!-- ============================================================= -->
+            <section id="tab-absensi" class="tab-section hidden space-y-5">
+                <div class="dash-card p-5 space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Input Absensi Manual • Scan QR Kamera HP Guru • Download QR Siswa</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Manajemen Kehadiran Siswa — <span id="absenActiveClassTitle" class="text-[#3b36e0]">Kelas 2</span></h3>
+                            <p class="text-xs text-slate-500">Pilih kelas dari menu pilihan <b>Kelas</b>, catat daftar hadir manual, scan QR dengan kamera HP guru, atau download khusus gambar QR Code tiap siswa.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button onclick="exportAttendanceToExcel()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Unduh Rekap Absen (.xlsx)
+                            </button>
+                            <button onclick="openPrintBarcodeCardsModal()" class="px-4 py-2.5 rounded-xl bg-[#3b36e0] hover:bg-[#312cb8] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i> Menu Download QR Code Siswa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- LEFT 6 COLS: INPUT ABSENSI MANUAL -->
+                        <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="calendar" class="w-5 h-5 text-[#3b36e0]"></i>
+                                    <h4 class="text-base font-extrabold text-slate-800">Input Absensi</h4>
+                                </div>
+                                <span id="manualAbsenSavedTag" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Siap Diisi</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-800 mb-1.5">Mapel</label>
+                                    <select id="manualAbsMapel" onchange="updateActiveSubject(this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-[#3b36e0] focus:outline-none">
+                                        <option value="PJOK">PJOK</option>
+                                        <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                                        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                        <option value="Matematika">Matematika</option>
+                                        <option value="IPAS">IPAS</option>
+                                        <option value="Seni Budaya">Seni Budaya</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-800 mb-1.5">Kelas</label>
+                                    <select id="manualAbsKelas" onchange="setActiveClass(this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-[#3b36e0] focus:outline-none">
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-800 mb-1.5">Pertemuan</label>
+                                    <input type="number" id="manualAbsPertemuan" min="1" max="40" value="1" onchange="renderAbsensiModule()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-[#3b36e0] focus:outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-800 mb-1.5">Tanggal</label>
+                                    <input type="date" id="absenDateInput" onchange="renderAbsensiModule()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-[#3b36e0] focus:outline-none">
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="loadManualAbsensiClick()" class="w-full bg-[#3b36e0] hover:bg-[#312cb8] text-white font-bold text-sm py-3 rounded-xl shadow-sm transition cursor-pointer">
+                                Muat
+                            </button>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="resetAttendanceToDash()" class="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition cursor-pointer">
+                                        <span>Reset ke (-)</span>
+                                    </button>
+                                    <button type="button" onclick="markAllPresentInClass()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-emerald-600/80 text-emerald-700 hover:bg-emerald-50 font-bold text-xs transition cursor-pointer">
+                                        <i data-lucide="check-check" class="w-4 h-4"></i>
+                                        <span>Semua Hadir</span>
+                                    </button>
+                                </div>
+                                <span class="text-xs italic text-slate-500">Status awal (-), QR 1x scan</span>
+                            </div>
+
+                            <div class="relative">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="absensiStudentSearchInput" oninput="renderAbsensiModule()" placeholder="Cari nama siswa, NIS/NISN, atau kode QR..." class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 focus:border-[#3b36e0] focus:outline-none">
+                                <button type="button" id="btnClearAbsensiSearch" onclick="clearAbsensiStudentSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold cursor-pointer" title="Hapus pencarian">✕</button>
+                            </div>
+
+                            <div class="border border-slate-200/90 rounded-2xl overflow-hidden">
+                                <div class="grid grid-cols-12 bg-slate-50 px-3 sm:px-4 py-3 border-b border-slate-200 text-xs font-extrabold text-slate-800">
+                                    <div class="col-span-7">Nama Siswa</div>
+                                    <div class="col-span-5 pl-2">Status</div>
+                                </div>
+                                <div id="attendanceTableBody" class="divide-y divide-slate-200/80 max-h-[380px] overflow-y-auto bg-white"></div>
+                            </div>
+
+                            <button type="button" onclick="saveManualAttendanceConfirm()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                <span>Simpan Absensi</span>
+                            </button>
+                        </div>
+
+                        <!-- RIGHT 6 COLS: SCAN QR CODE KAMERA HP GURU + RINGKASAN KEHADIRAN -->
+                        <div class="lg:col-span-6 space-y-4">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 text-center text-xs">
+                                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                                    <p class="text-[10px] font-bold uppercase text-emerald-700">HADIR</p>
+                                    <p id="attCountHadir" class="text-xl font-black text-emerald-900">0</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                                    <p class="text-[10px] font-bold uppercase text-amber-700">SAKIT</p>
+                                    <p id="attCountSakit" class="text-xl font-black text-amber-900">0</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+                                    <p class="text-[10px] font-bold uppercase text-blue-700">IZIN</p>
+                                    <p id="attCountIzin" class="text-xl font-black text-blue-900">0</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                                    <p class="text-[10px] font-bold uppercase text-rose-700">ALPHA</p>
+                                    <p id="attCountAlfa" class="text-xl font-black text-rose-900">0</p>
+                                </div>
+                            </div>
+
+                            <!-- QR CAMERA SCANNER TERMINAL FOR TEACHER'S PHONE -->
+                            <div class="bg-[#0b1536] text-white rounded-3xl p-4 sm:p-5 space-y-4 shadow-xl no-print">
+                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                                            <i data-lucide="qr-code" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-black uppercase tracking-wider text-white">SCAN QR CODE VIA KAMERA HP GURU</h4>
+                                            <p class="text-[11px] text-sky-300">Gunakan kamera belakang/depan HP guru untuk absen cepat</p>
+                                        </div>
+                                    </div>
+                                    <span id="scannerStatusBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Siap Scan</span>
+                                </div>
+
+                                <div class="relative rounded-2xl overflow-hidden bg-slate-950 border-2 border-dashed border-sky-400/40 min-h-[210px] flex flex-col items-center justify-center p-3">
+                                    <div id="qrReaderBox" class="w-full"></div>
+                                    <div id="cameraPlaceholderInfo" class="text-center space-y-2 py-4">
+                                        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-sky-400 flex items-center justify-center mx-auto">
+                                            <i data-lucide="camera" class="w-6 h-6"></i>
+                                        </div>
+                                        <p class="text-xs font-bold text-slate-200">Kamera Pemindai QR Code Siswa</p>
+                                        <p class="text-[11px] text-slate-400 max-w-xs mx-auto">Klik <b>Aktifkan Kamera HP Guru</b> di bawah, lalu arahkan ke QR Code Siswa.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button type="button" id="btnStartCamera" onclick="startCameraScanner()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                        <i data-lucide="camera" class="w-4 h-4"></i> Aktifkan Kamera HP Guru
+                                    </button>
+                                    <button type="button" id="btnStopCamera" onclick="stopCameraScanner()" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                        <i data-lucide="camera-off" class="w-4 h-4"></i> Matikan Kamera
+                                    </button>
+                                </div>
+
+                                <form onsubmit="handleManualBarcodeScanSubmit(event)" class="space-y-1.5 pt-2 border-t border-white/10">
+                                    <label class="text-[11px] font-bold text-sky-300 flex items-center justify-between">
+                                        <span>Input Kode QR / Scanner USB:</span>
+                                        <span class="text-[10px] text-emerald-300">Auto-Enter</span>
+                                    </label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="barcodeGunInput" placeholder="Ketik/scan kode QR (misal: K2-201)..." class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs font-mono font-bold focus:outline-none focus:border-emerald-400">
+                                        <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold cursor-pointer shrink-0">
+                                            Scan
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div class="space-y-1.5 pt-2 border-t border-white/10">
+                                    <p class="text-[11px] font-bold text-slate-300">Uji Coba Scan Cepat QR Siswa (<span id="simClassLabel">Kelas 2</span>):</p>
+                                    <div id="quickSimulateBarcodeButtons" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+                                </div>
+
+                                <div id="lastScanResultBanner" class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs flex items-center gap-3">
+                                    <i data-lucide="volume-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                    <div id="lastScanText" class="text-[11px] text-emerald-100">
+                                        Siap memindai QR Code siswa menggunakan kamera HP guru.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MENU DOWNLOAD KHUSUS QR CODE SISWA -->
+                    <div id="printableBarcodeCardsSection" class="pt-5 border-t border-slate-200 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="qr-code" class="w-4 h-4 text-[#3b36e0]"></i>
+                                    <span>Menu Download QR Code Siswa — <span id="barcodeCardClassLabel">Kelas 2</span></span>
+                                </h4>
+                                <p class="text-[11px] text-slate-600 mt-0.5">
+                                    Klik tombol <b>"Download QR Siswa"</b> pada masing-masing siswa untuk mengunduh <b>hanya gambar QR Code siswa tersebut (PNG)</b>.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 no-print">
+                                <select id="qrDownloadClassSelect" onchange="setActiveClass(this.value)" class="px-3.5 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-extrabold text-slate-800 cursor-pointer">
+                                    <option value="1">Pilih: Kelas 1</option>
+                                    <option value="2">Pilih: Kelas 2</option>
+                                    <option value="3">Pilih: Kelas 3</option>
+                                    <option value="4">Pilih: Kelas 4</option>
+                                    <option value="5">Pilih: Kelas 5</option>
+                                    <option value="6">Pilih: Kelas 6</option>
+                                </select>
+                                <button onclick="downloadAllClassQrCodesInGuruApp()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs">
+                                    <i data-lucide="download-cloud" class="w-4 h-4"></i> Download Semua QR Kelas Ini (PNG)
+                                </button>
+                            </div>
+                        </div>
+                        <div id="studentBarcodeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                    </div>
+                </div>
+            </section>

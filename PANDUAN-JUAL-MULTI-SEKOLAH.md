@@ -7,7 +7,7 @@ Aplikasi **SI-GURU AI** sudah dirancang dengan arsitektur **1 Aplikasi Inti untu
 ---
 
 ## Bagian 1 — Cara Membuat Kode Lisensi untuk Sekolah Pembeli (30 Detik)
-1. Buka file **[GENERATOR-LISENSI-SEKOLAH.html](file:///d:/AGUS/daftar%20nilai%20pjok%20well/aplikasi%20adm%20guru/GENERATOR-LISENSI-SEKOLAH.html)** langsung di browser laptop Bapak *(file ini diblokir `.gitignore` sehingga tidak pernah naik ke GitHub)*.
+1. Buka file **[android-app/GENERATOR-LISENSI-SEKOLAH.html](file:///d:/AGUS/daftar%20nilai%20pjok%20well/aplikasi%20adm%20guru/android-app/GENERATOR-LISENSI-SEKOLAH.html)** langsung di browser laptop Bapak *(file ini diblokir `.gitignore` sehingga tidak pernah naik ke GitHub)*.
 2. Masukkan:
    - **Nama Sekolah Pembeli**
    - **NPSN Sekolah** (8 digit angka)

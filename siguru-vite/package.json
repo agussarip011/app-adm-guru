@@ -1,0 +1,28 @@
+{
+  "name": "siguru-ai-vite",
+  "version": "36.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SI-GURU AI — Proyek Web Modular Multi-File berbasis Vite + ES Modules + Tailwind CSS",
+  "scripts": {
+    "extract": "node scripts/extract-from-monolith.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "setup": "node scripts/extract-from-monolith.mjs && npm install && npm run build"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "html5-qrcode": "^2.3.8",
+    "jszip": "^3.10.1",
+    "lucide": "^0.469.0",
+    "qrcode": "^1.5.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  }
+}

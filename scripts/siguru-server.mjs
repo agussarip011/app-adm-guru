@@ -119,7 +119,30 @@ function getBridgeSnapshot() {
 }
 
 const args = parseArgs(process.argv.slice(2));
+const VITE_DIST_DIR = path.resolve(ROOT_DIR, 'siguru-vite', 'dist');
 const INDEX_HTML_PATH = path.join(ROOT_DIR, 'index.html');
+const ARCHIVE_INDEX_HTML_PATH = path.join(ROOT_DIR, '_arsip_lama', 'index.monolith.backup.html');
+
+const STATIC_MIME_TYPES = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.mjs': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.ico': 'image/x-icon',
+    '.woff2': 'font/woff2',
+    '.txt': 'text/plain; charset=utf-8'
+};
+
+function resolveFallbackMonolithPath() {
+    if (fs.existsSync(INDEX_HTML_PATH)) return INDEX_HTML_PATH;
+    if (fs.existsSync(ARCHIVE_INDEX_HTML_PATH)) return ARCHIVE_INDEX_HTML_PATH;
+    return null;
+}
 
 const server = http.createServer(async (req, res) => {
     const method = String(req.method || 'GET').toUpperCase();
@@ -141,20 +164,49 @@ const server = http.createServer(async (req, res) => {
     }
 
     const pathname = reqUrl.pathname;
+    const useViteDist = fs.existsSync(path.join(VITE_DIST_DIR, 'index.html'));
 
-    if (method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
-        try {
-            const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-            res.writeHead(200, {
-                ...buildCorsHeaders(),
-                'Content-Type': 'text/html; charset=utf-8',
-                'Cache-Control': 'no-store'
-            });
-            res.end(html);
-        } catch (err) {
-            sendJson(res, 500, { ok: false, error: 'Gagal membaca index.html: ' + err.message });
+    if (method === 'GET' && !pathname.startsWith('/api/')) {
+        if (useViteDist) {
+            const relReq = pathname === '/' ? 'index.html' : decodeURIComponent(pathname).replace(/^\/+/, '');
+            const resolvedAsset = path.resolve(VITE_DIST_DIR, relReq);
+            if (resolvedAsset.startsWith(VITE_DIST_DIR + path.sep) && fs.existsSync(resolvedAsset) && fs.statSync(resolvedAsset).isFile()) {
+                const ext = path.extname(resolvedAsset).toLowerCase();
+                res.writeHead(200, {
+                    ...buildCorsHeaders(),
+                    'Content-Type': STATIC_MIME_TYPES[ext] || 'application/octet-stream',
+                    'Cache-Control': ext === '.html' || relReq === 'sw.js' ? 'no-store' : 'public, max-age=3600'
+                });
+                fs.createReadStream(resolvedAsset).pipe(res);
+                return;
+            }
+            if (relReq === 'env.config.js') {
+                const rootEnv = path.join(ROOT_DIR, 'env.config.js');
+                const envJs = fs.existsSync(rootEnv) ? fs.readFileSync(rootEnv, 'utf8') : 'window.SIGURU_ENV = window.SIGURU_ENV || {};\n';
+                res.writeHead(200, {
+                    ...buildCorsHeaders(),
+                    'Content-Type': 'application/javascript; charset=utf-8',
+                    'Cache-Control': 'no-store'
+                });
+                res.end(envJs);
+                return;
+            }
+        } else if (pathname === '/' || pathname === '/index.html') {
+            try {
+                const fallbackHtml = resolveFallbackMonolithPath();
+                if (!fallbackHtml) throw new Error('index.html maupun siguru-vite/dist/index.html tidak ditemukan.');
+                const html = fs.readFileSync(fallbackHtml, 'utf8');
+                res.writeHead(200, {
+                    ...buildCorsHeaders(),
+                    'Content-Type': 'text/html; charset=utf-8',
+                    'Cache-Control': 'no-store'
+                });
+                res.end(html);
+            } catch (err) {
+                sendJson(res, 500, { ok: false, error: 'Gagal membaca index.html: ' + err.message });
+            }
+            return;
         }
-        return;
     }
 
     if (method === 'GET' && pathname === '/api/health') {

@@ -1,0 +1,584 @@
+<!-- MODAL PANDUAN PASANG APLIKASI KHUSUS iOS (iPhone / iPad Safari) -->
+<div id="pwaIosInstallModal" class="fixed inset-0 z-[120] hidden bg-slate-900/65 flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-slate-200 text-xs">
+        <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">Pasang SI-GURU AI di iPhone / iPad</h3>
+                    <p class="text-[11px] text-slate-500">Buka aplikasi layar penuh langsung dari Safari</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeIosInstallModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <ol class="space-y-2.5 text-slate-700 list-decimal pl-4 leading-relaxed">
+            <li>Pastikan halaman ini dibuka menggunakan browser <b>Safari</b> di iPhone atau iPad.</li>
+            <li>Ketuk ikon <b>Bagikan (Share)</b> bergambar kotak dengan panah ke atas di bilah bawah Safari.</li>
+            <li>Pilih menu <b>Tambah ke Layar Utama (Add to Home Screen)</b> lalu ketuk <b>Tambah</b> di pojok kanan atas.</li>
+        </ol>
+        <button type="button" onclick="closeIosInstallModal()" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer transition">Mengerti</button>
+    </div>
+</div>
+
+<!-- MODAL WIZARD AKTIVASI SEKOLAH BARU & HUBUNGKAN GOOGLE DRIVE SENDIRI -->
+<div id="schoolOnboardingWizardModal" class="fixed inset-0 z-[115] hidden bg-slate-900/70 flex items-center justify-center p-3 sm:p-5 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92dvh] overflow-y-auto text-xs">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900">Wizard Aktivasi Sekolah Baru (Multi-Sekolah)</h3>
+                    <p class="text-[11px] text-slate-500">Hubungkan aplikasi ke Google Drive &amp; Gmail sekolah Anda sendiri agar data 100% terpisah dan aman.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeSchoolOnboardingWizard()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Langkah 1: Identitas & Kode Lisensi -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-slate-900 text-[13px]">1. Identitas &amp; Kode Lisensi Sekolah</span>
+                <button type="button" onclick="requestLicenseViaWhatsapp()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10.5px] inline-flex items-center gap-1 cursor-pointer transition">
+                    <i data-lucide="message-circle" class="w-3 h-3"></i>
+                    <span>Minta Kode Lisensi via WA</span>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="wizSchoolNameInput" class="block font-bold text-slate-700 mb-1">Nama Sekolah</label>
+                    <input id="wizSchoolNameInput" type="text" placeholder="Contoh: SDN 01 Sukamaju" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="wizSchoolNpsnInput" class="block font-bold text-slate-700 mb-1">NPSN Sekolah (8 Digit)</label>
+                    <input id="wizSchoolNpsnInput" type="text" inputmode="numeric" placeholder="Contoh: 20201234" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div>
+                <label for="wizSchoolLicenseInput" class="block font-bold text-slate-700 mb-1">Kode Lisensi Aktivasi (Dari Pembuat Aplikasi)</label>
+                <input id="wizSchoolLicenseInput" type="text" placeholder="Contoh: SG-PERM-XXXX-XXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+        </div>
+
+        <!-- Langkah 2: Salin Server Code.gs ke Gmail Sekolah -->
+        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2.5">
+            <p class="font-extrabold text-blue-950 text-[13px]">2. Buat Database Google Drive Sekolah (Gratis, 1x Saja)</p>
+            <ol class="space-y-1 text-[11px] text-slate-700 list-decimal pl-4 leading-relaxed">
+                <li>Klik tombol <b>Salin Kode Server (Code.gs)</b> di bawah ini.</li>
+                <li>Buka <b>Google Apps Script</b> menggunakan akun <b>Gmail Sekolah</b> Anda, klik <b>+ Proyek baru</b>, hapus semua isi bawaan, lalu tempel kode tadi dan simpan.</li>
+                <li>Klik <b>Terapkan (Deploy) → Deployment baru → Jenis: Aplikasi web</b>, atur <i>Jalankan sebagai: Saya</i> dan <i>Yang memiliki akses: Siapa saja</i>, lalu salin URL Web App (<code class="font-mono">/exec</code>).</li>
+            </ol>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" onclick="copyMasterCodeGsTemplate()" class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>1-Klik Salin Kode Server (Code.gs)</span>
+                </button>
+                <a href="https://script.google.com/home/start" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-blue-200 text-blue-900 font-bold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Buka Google Apps Script</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Langkah 3: Hubungkan URL Web App & Mulai -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-extrabold text-slate-900 text-[13px]">3. Tempel URL Web App Google Drive Sekolah</p>
+            <div>
+                <label for="wizCloudApiUrlInput" class="block font-bold text-slate-700 mb-1">URL Web App Google Apps Script (`/exec`)</label>
+                <input id="wizCloudApiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer select-none">
+                <input id="wizResetDemoDataCheckbox" type="checkbox" checked class="w-4 h-4 accent-blue-600 cursor-pointer shrink-0">
+                <span class="text-[11px] font-semibold text-slate-700">Kosongkan 5 siswa contoh &amp; catatan contoh agar mulai bersih dengan data sekolah baru</span>
+            </label>
+        </div>
+
+        <div id="wizOnboardingStatusBox" class="hidden px-3.5 py-2.5 rounded-xl text-[11.5px] font-semibold border"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" onclick="closeSchoolOnboardingWizard()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer transition">Tutup</button>
+            <button type="button" onclick="submitSchoolOnboardingWizard()" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Aktifkan Sekolah &amp; Uji Koneksi</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL QR PAIRING GURU (SAMBUNGKAN HP GURU KE GOOGLE DRIVE SEKOLAH) -->
+<div id="schoolQrPairingModal" class="fixed inset-0 z-[118] hidden bg-slate-900/70 flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-slate-200 text-xs text-center">
+        <div class="flex items-start justify-between gap-2 text-left">
+            <div>
+                <h3 class="text-sm font-extrabold text-slate-900">QR Pairing Guru Sekolah</h3>
+                <p id="qrPairSchoolTitle" class="text-[11px] text-slate-500 mt-0.5">Scan QR atau bagikan link ke grup WA guru</p>
+            </div>
+            <button type="button" onclick="closeSchoolQrPairingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center">
+            <div id="qrPairCodeCanvasBox" class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs inline-flex items-center justify-center min-h-[210px] min-w-[210px]"></div>
+        </div>
+        <input id="qrPairUrlPreview" type="text" readonly class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[10.5px]">
+        <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyTeacherCloudPairingLink()" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin Link</span>
+            </button>
+            <button type="button" onclick="sharePairingLinkToWhatsapp()" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>Kirim ke WA</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODALS (INPUT MASSAL SISWA, JURNAL, KONSELING, JADWAL, RAPAT, KALDIK, SET) -->
+<!-- ========================================================================= -->
+
+<!-- 00. MODAL KEAMANAN AKUN (GANTI PASSWORD / PIN AKUN) -->
+<div id="accountSecurityModal" class="app-sheet-modal fixed inset-0 bg-slate-900/65 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto text-xs">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="key-round" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">Ganti Password / PIN Akun</h3>
+                    <p id="secModalAccountMeta" class="text-[11px] text-slate-500 font-semibold">Akun Aktif</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeAccountSecurityModal()" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+
+        <div id="secDefaultPwdWarning" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 font-semibold text-[11px] flex items-start gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+            <span>Anda masih memakai password bawaan. Segera ganti dengan password atau PIN pribadi (min. 4 karakter) agar akun tidak dibuka orang lain.</span>
+        </div>
+
+        <form onsubmit="handleChangeOwnPassword(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Password Saat Ini</label>
+                <input type="password" id="secOldPassword" required autocomplete="current-password" placeholder="Masukkan password Anda saat ini" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Password / PIN Baru (Min. 4)</label>
+                    <input type="password" id="secNewPassword" required minlength="4" autocomplete="new-password" placeholder="Password / PIN baru" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Ulangi Password Baru</label>
+                    <input type="password" id="secConfirmPassword" required minlength="4" autocomplete="new-password" placeholder="Ketik ulang" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
+                </div>
+            </div>
+            <div id="secPwdMsg" class="hidden px-3 py-2 rounded-lg text-[11px] font-bold"></div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold cursor-pointer transition">
+                Simpan Password Baru
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- 0A. MODAL IMPOR DATA SISWA DARI EXCEL / CSV -->
+<div id="importExcelStudentModal" class="app-sheet-modal fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 space-y-4 shadow-xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Impor Data Biodata Siswa dari Excel (.xlsx / .xls / .csv)</h3>
+                <p class="text-[11px] text-slate-500">Kolom template: No, Nama, Jenis Kelamin (L/P), NIS, NISN, Tempat Lahir, Tanggal Lahir, Nama Orang Tua (Ibu), Nama Orang Tua (Ayah), Tinggi Badan (cm), Berat Badan (kg).</p>
+            </div>
+            <button onclick="closeImportExcelStudentModal()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-amber-950">Belum punya format Excel-nya? Unduh template resmi terlebih dahulu:</span>
+            <button type="button" onclick="downloadStudentImportTemplate()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Unduh Template Excel (.xlsx)
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Kelas Tujuan</label>
+                <select id="impExcelClassSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-slate-800">
+                    <option value="1">Kelas 1</option>
+                    <option value="2">Kelas 2</option>
+                    <option value="3">Kelas 3</option>
+                    <option value="4">Kelas 4</option>
+                    <option value="5">Kelas 5</option>
+                    <option value="6">Kelas 6</option>
+                </select>
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Mode Impor</label>
+                <select id="impExcelModeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-slate-800">
+                    <option value="append">Tambahkan ke Daftar yang Ada</option>
+                    <option value="replace">Ganti Seluruh Siswa di Kelas Ini</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="border-2 border-dashed border-indigo-300 rounded-2xl p-4 bg-indigo-50/40 text-center space-y-2 text-xs">
+            <p class="font-bold text-indigo-950">Pilih File Excel (.xlsx / .xls) atau CSV Anda:</p>
+            <input type="file" id="impExcelFileInput" accept=".xlsx,.xls,.csv" onchange="handleImportExcelFileSelect(event)" class="text-xs font-semibold text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:font-bold hover:file:bg-indigo-700 cursor-pointer">
+        </div>
+
+        <div id="impExcelPreviewBox" class="hidden space-y-2">
+            <p id="impExcelPreviewSummary" class="text-xs font-extrabold text-emerald-700"></p>
+            <div class="overflow-x-auto max-h-56 border border-slate-200 rounded-xl">
+                <table class="w-full text-[11px] text-left border-collapse">
+                    <thead class="bg-slate-800 text-white sticky top-0">
+                        <tr>
+                            <th class="p-2">No</th>
+                            <th class="p-2">Nama</th>
+                            <th class="p-2 text-center">L/P</th>
+                            <th class="p-2">NIS</th>
+                            <th class="p-2">NISN</th>
+                            <th class="p-2">Tempat, Tgl Lahir</th>
+                            <th class="p-2">Ibu</th>
+                            <th class="p-2">Ayah</th>
+                            <th class="p-2 text-center">TB (cm)</th>
+                            <th class="p-2 text-center">BB (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="impExcelPreviewBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeImportExcelStudentModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Batal</button>
+            <button type="button" id="btnConfirmImportExcel" onclick="confirmImportExcelStudents()" disabled class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold text-xs cursor-pointer">Simpan &amp; Impor Data Siswa</button>
+        </div>
+    </div>
+</div>
+
+<!-- 0B. MODAL EDIT BIODATA LENGKAP SISWA -->
+<div id="editStudentBioModal" class="app-sheet-modal fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Edit Biodata Lengkap Siswa</h3>
+                <p class="text-[11px] text-slate-500">Perbarui NIS, NISN, TTL, Orang Tua, Tinggi Badan, dan Berat Badan.</p>
+            </div>
+            <button onclick="closeEditStudentBioModal()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form onsubmit="saveEditStudentBio(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <input type="hidden" id="editBioCls">
+            <input type="hidden" id="editBioId">
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Nama Lengkap Siswa</label>
+                <input type="text" id="editBioName" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Jenis Kelamin (L / P)</label>
+                <select id="editBioGender" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                    <option value="">— Pilih —</option>
+                    <option value="L">L (Laki-laki)</option>
+                    <option value="P">P (Perempuan)</option>
+                </select>
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">NIS</label>
+                <input type="text" id="editBioNis" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">NISN</label>
+                <input type="text" id="editBioNisn" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Tempat Lahir</label>
+                <input type="text" id="editBioBirthPlace" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Tanggal Lahir</label>
+                <input type="text" id="editBioBirthDate" placeholder="DD/MM/YYYY atau YYYY-MM-DD" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Nama Orang Tua (Ibu)</label>
+                <input type="text" id="editBioMother" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Nama Orang Tua (Ayah)</label>
+                <input type="text" id="editBioFather" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Tinggi Badan (cm)</label>
+                <input type="number" step="0.1" id="editBioHeight" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Berat Badan (kg)</label>
+                <input type="number" step="0.1" id="editBioWeight" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div class="sm:col-span-2 p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+                <p class="font-extrabold text-sky-950 text-[11px] flex items-center gap-1.5">
+                    <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-sky-600"></i>
+                    <span>Tanggal Masuk / Naik Kelas di Buku Klaper (Kelas 1 s.d. Kelas 6):</span>
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Kelas 1</label>
+                        <input type="text" id="editBioPromo1" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Kelas 2</label>
+                        <input type="text" id="editBioPromo2" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Kelas 3</label>
+                        <input type="text" id="editBioPromo3" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Kelas 4</label>
+                        <input type="text" id="editBioPromo4" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Kelas 5</label>
+                        <input type="text" id="editBioPromo5" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Kelas 6</label>
+                        <input type="text" id="editBioPromo6" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
+                    </div>
+                </div>
+            </div>
+            <div id="editBioAlumniSection" class="hidden sm:col-span-2 p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+                <p class="font-extrabold text-amber-950 text-[11px] flex items-center gap-1.5">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-600"></i>
+                    <span>Data Kelulusan Alumni (Khusus Menu Alumni Kelas 6):</span>
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-700 block mb-0.5">Tahun Kelulusan / Angkatan Alumni</label>
+                        <input type="text" id="editBioGradYear" list="alumniYearPresetsList" placeholder="Contoh: 2025/2026" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white font-bold text-amber-950 text-[11px]">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-700 block mb-0.5">Tanggal Lulus Kelas 6</label>
+                        <input type="text" id="editBioGradDate" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-[11px]">
+                    </div>
+                </div>
+            </div>
+            <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditStudentBioModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Batal</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer">Simpan Biodata &amp; Klaper</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<datalist id="alumniYearPresetsList">
+    <option value="2026/2027"></option>
+    <option value="2025/2026"></option>
+    <option value="2024/2025"></option>
+    <option value="2023/2024"></option>
+    <option value="2022/2023"></option>
+    <option value="2021/2022"></option>
+    <option value="2020/2021"></option>
+</datalist>
+
+<!-- 0C. MODAL NAIK KELAS SISWA & SINKRONISASI BUKU KLAPER (KELAS 1–6) -->
+<div id="naikKelasModal" class="app-sheet-modal fixed inset-0 bg-slate-900/65 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Sinkronisasi Otomatis ke Buku Klaper (A–Z)</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Proses Kenaikan Kelas Siswa &amp; Pencatatan Tanggal Naik Kelas</h3>
+                <p class="text-[11px] text-slate-500">Pilih kelas asal, tanggal kenaikan kelas, dan centang siswa yang naik kelas. Untuk Kelas 6 yang lulus, otomatis masuk ke <b>Menu Alumni</b> sesuai Tahun Kelulusan.</p>
+            </div>
+            <button type="button" onclick="closeNaikKelasModal()" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <form onsubmit="processStudentPromotion(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-purple-50/60 p-3.5 rounded-2xl border border-purple-200">
+                <div>
+                    <label class="font-extrabold text-slate-700 block mb-1">1. Pilih Kelas Asal</label>
+                    <select id="nkFromClassSelect" onchange="handleNaikKelasFromChange()" class="w-full px-3 py-2 rounded-xl border border-purple-300 bg-white font-extrabold text-slate-900">
+                        <option value="1">Kelas 1</option>
+                        <option value="2">Kelas 2</option>
+                        <option value="3">Kelas 3</option>
+                        <option value="4">Kelas 4</option>
+                        <option value="5">Kelas 5</option>
+                        <option value="6">Kelas 6 (Lulus ke Menu Alumni)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-extrabold text-slate-700 block mb-1">2. Jenis Aksi / Kelas Tujuan</label>
+                    <select id="nkActionModeSelect" onchange="renderNaikKelasStudentChecklist()" class="w-full px-3 py-2 rounded-xl border border-purple-300 bg-white font-extrabold text-purple-900">
+                        <option value="PROMOTE_NEXT">⬆ Naik ke Kelas Berikutnya / Lulus Alumni</option>
+                        <option value="RECORD_CURRENT">📅 Catat Tanggal Masuk/Naik di Kelas Ini Saja</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-extrabold text-slate-700 block mb-1">3. Tanggal Naik Kelas / Lulus</label>
+                    <input type="date" id="nkPromotionDateInput" required class="w-full px-3 py-2 rounded-xl border border-purple-300 bg-white font-bold text-slate-900">
+                </div>
+                <div id="nkGradYearBox" class="hidden sm:col-span-3 pt-2 border-t border-purple-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <label class="font-extrabold text-amber-900 block">🎓 Tahun Kelulusan Alumni (Khusus Kelulusan Kelas 6):</label>
+                        <p class="text-[10.5px] text-slate-600">Pilih tahun ajaran kelulusan agar siswa tercatat di tombol Tahun Kelulusan pada Menu Alumni.</p>
+                    </div>
+                    <select id="nkGraduationYearSelect" class="px-3.5 py-2 rounded-xl border-2 border-amber-400 bg-amber-50 font-black text-amber-950 min-w-[200px]">
+                        <option value="2026/2027">Lulusan Tahun 2026/2027</option>
+                        <option value="2025/2026">Lulusan Tahun 2025/2026</option>
+                        <option value="2024/2025">Lulusan Tahun 2024/2025</option>
+                        <option value="2023/2024">Lulusan Tahun 2023/2024</option>
+                        <option value="2022/2023">Lulusan Tahun 2022/2023</option>
+                        <option value="2021/2022">Lulusan Tahun 2021/2022</option>
+                        <option value="2027/2028">Lulusan Tahun 2027/2028</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="nkTargetInfoBanner" class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-[11px] text-sky-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+                <span id="nkTargetInfoText">Siswa yang dicentang akan naik dari Kelas 1 ke Kelas 2 dan tanggalnya tercatat di kolom Kelas 2 Buku Klaper.</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="toggleAllNaikKelasCheckboxes(true)" class="px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-sky-800 font-bold text-[10.5px] cursor-pointer">Pilih Semua</button>
+                    <button type="button" onclick="toggleAllNaikKelasCheckboxes(false)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-600 font-bold text-[10.5px] cursor-pointer">Batal Semua</button>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl overflow-x-auto max-h-64 overflow-y-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                    <thead class="bg-[#0b1536] text-white uppercase text-[10px] font-bold sticky top-0">
+                        <tr>
+                            <th class="py-2.5 px-3 w-10 text-center">Pilih</th>
+                            <th class="py-2.5 px-3 w-10 text-center">Abjad</th>
+                            <th class="py-2.5 px-3">Nama Lengkap Siswa</th>
+                            <th class="py-2.5 px-3">NIS / NISN</th>
+                            <th class="py-2.5 px-2 text-center">L/P</th>
+                            <th class="py-2.5 px-3">Riwayat Tanggal Klaper</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nkStudentChecklistBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <span id="nkSelectedCountLabel" class="text-[11px] font-bold text-slate-600">0 siswa dipilih</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeNaikKelasModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Batal</button>
+                    <button type="submit" id="btnSubmitNaikKelas" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold inline-flex items-center gap-1.5 shadow-md cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Proses Naik Kelas &amp; Sinkronkan ke Klaper
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 0D. MODAL INPUT ARSIP ALUMNI LULUSAN TERDAHULU (MENU ALUMNI KELAS 6) -->
+<div id="addPastAlumniModal" class="app-sheet-modal fixed inset-0 bg-slate-900/65 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Arsip Lulusan Kelas 6 Terdahulu</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Tambah Data Alumni Lulusan Terdahulu</h3>
+                <p class="text-[11px] text-slate-500">Data alumni yang ditambahkan hanya muncul di <b>Menu Alumni</b> sesuai Tahun Kelulusan dan tidak tercampur dengan siswa aktif Kelas 1–6.</p>
+            </div>
+            <button type="button" onclick="closeAddPastAlumniModal()" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <form onsubmit="savePastAlumniRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+                <label class="font-extrabold text-amber-900 block mb-1">Tahun Kelulusan Alumni</label>
+                <input type="text" id="paGradYear" list="alumniYearPresetsList" required value="2025/2026" placeholder="Contoh: 2025/2026 atau 2024/2025" class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 bg-amber-50/50 font-black text-amber-950">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Tanggal Lulus (Kelas 6)</label>
+                <input type="date" id="paGradDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+            </div>
+            <div class="sm:col-span-1">
+                <label class="font-bold text-slate-700 block mb-1">Nama Lengkap Alumni</label>
+                <input type="text" id="paName" required placeholder="Nama lengkap siswa lulusan..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Jenis Kelamin (L / P)</label>
+                <select id="paGender" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                    <option value="L">L (Laki-laki)</option>
+                    <option value="P">P (Perempuan)</option>
+                </select>
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">NIS</label>
+                <input type="text" id="paNis" placeholder="Nomor Induk Siswa" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">NISN</label>
+                <input type="text" id="paNisn" placeholder="NISN 10 Digit" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Tempat Lahir</label>
+                <input type="text" id="paBirthPlace" placeholder="Kota/Kab Kelahiran" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Tanggal Lahir</label>
+                <input type="text" id="paBirthDate" placeholder="DD/MM/YYYY" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Nama Ayah</label>
+                <input type="text" id="paFather" placeholder="Nama Ayah" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Nama Ibu</label>
+                <input type="text" id="paMother" placeholder="Nama Ibu" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            </div>
+            <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeAddPastAlumniModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Batal</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold cursor-pointer">+ Simpan ke Menu Alumni</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 1. MODAL INPUT BANYAK NAMA SISWA SEKALIGUS (COPY-PASTE) -->
+<div id="bulkStudentModal" class="app-sheet-modal fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl border border-slate-200 max-h-[90dvh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Input Daftar Nama Siswa Sekaligus (Copy-Paste)</h3>
+                <p class="text-[11px] text-slate-500">Cukup tempel daftar nama siswa (1 baris 1 nama). Kode Barcode Absensi akan dibuat otomatis!</p>
+            </div>
+            <button onclick="closeBulkStudentModal()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form onsubmit="saveBulkStudents(event)" class="space-y-3.5 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Pilih Kelas Tujuan</label>
+                    <select id="bulkClassSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-slate-800">
+                        <option value="1">Kelas 1</option>
+                        <option value="2">Kelas 2</option>
+                        <option value="3">Kelas 3</option>
+                        <option value="4">Kelas 4</option>
+                        <option value="5">Kelas 5</option>
+                        <option value="6">Kelas 6</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Mode Penyimpanan</label>
+                    <select id="bulkModeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-slate-800">
+                        <option value="append">Tambahkan ke Daftar yang Ada</option>
+                        <option value="replace">Ganti Seluruh Siswa di Kelas Ini</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="font-bold text-slate-700 block mb-1">Daftar Nama Siswa (1 Baris = 1 Nama Siswa)</label>
+                <textarea id="bulkNamesTextarea" rows="7" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs leading-relaxed" placeholder="Contoh:&#10;Ahmad Rizky Pratama&#10;Aisyah Putri Maharani&#10;Bima Sakti Nugroho&#10;Citra Lestari"></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeBulkStudentModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Batal</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer">Simpan & Buat Barcode</button>
+            </div>
+        </form>
+    </div>
+</div>

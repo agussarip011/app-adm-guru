@@ -1,0 +1,202 @@
+        /* ========================================================= */
+        /* BUKU INDUK REGISTER PESERTA DIDIK (3 LEMBAR F4 / A4)     */
+        /* ========================================================= */
+        .bi-doc-wrap {
+            background: #e2e8f0;
+            padding: 18px 10px 32px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            overflow-x: auto;
+        }
+        .bi-page {
+            width: 215mm;
+            min-height: 330mm;
+            background: #ffffff;
+            color: #111827;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 9.2pt;
+            line-height: 1.3;
+            padding: 11mm 13mm;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+            position: relative;
+        }
+        .bi-page.size-a4 {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 9.5mm 11.5mm;
+        }
+        .bi-header {
+            text-align: center;
+            border-bottom: 2.5px double #000;
+            padding-bottom: 5px;
+            margin-bottom: 9px;
+        }
+        .bi-header h1 {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 13pt;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #000;
+        }
+        .bi-header h2 {
+            margin: 2px 0 0;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 9.8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000;
+        }
+        .bi-lembar-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 7px;
+            font-weight: 700;
+            font-size: 9.8pt;
+            text-transform: uppercase;
+            color: #000;
+        }
+        .bi-section-title {
+            font-size: 9pt;
+            font-weight: 700;
+            background-color: #e5e7eb;
+            border: 1px solid #000;
+            border-bottom: none;
+            padding: 3.5px 7px;
+            margin-top: 7px;
+            text-transform: uppercase;
+            color: #000;
+        }
+        .bi-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+            table-layout: fixed;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .bi-table th,
+        .bi-table td {
+            border: 1px solid #000;
+            padding: 3px 5px;
+            vertical-align: middle;
+            word-wrap: break-word;
+            font-size: 8.6pt;
+            color: #000;
+        }
+        .bi-table th {
+            background-color: #f3f4f6;
+            font-weight: 700;
+            text-align: center;
+        }
+        .bi-table-nilai th,
+        .bi-table-nilai td {
+            padding: 2.5px 2px;
+            font-size: 7.8pt;
+            text-align: center;
+        }
+        .bi-table-nilai td.bi-mapel-col {
+            text-align: left;
+            padding-left: 5px;
+        }
+        .bi-photo-box {
+            width: 30mm;
+            height: 38mm;
+            border: 1px dashed #374151;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 7.8pt;
+            color: #4b5563;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+        .bi-photo-box:hover {
+            border-color: #0284c7;
+            background: #e0f2fe;
+        }
+        .bi-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .bi-finger-box {
+            width: 34mm;
+            height: 38mm;
+            border: 1px dashed #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 7.8pt;
+            color: #4b5563;
+            margin: 0 auto;
+        }
+        .bi-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: inherit;
+            color: #000;
+            padding: 1px 2px;
+        }
+        .bi-input:hover {
+            background: #fef9c3;
+        }
+        .bi-input:focus {
+            background: #fef08a;
+        }
+        .bi-input-center {
+            text-align: center;
+        }
+        .bi-input-bold {
+            font-weight: 700;
+        }
+        .bi-check-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-right: 10px;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            font-size: inherit;
+            color: #000;
+        }
+        .bi-box-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 11px;
+            height: 11px;
+            border: 1px solid #000;
+            font-size: 8.5px;
+            font-weight: 700;
+            line-height: 1;
+            background: #fff;
+        }
+        .bi-footnote {
+            font-size: 7.5pt;
+            color: #374151;
+            margin-top: 2px;
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }

@@ -1,0 +1,472 @@
+<div id="appLayoutWrapper" class="flex h-screen app-viewport-shell overflow-hidden p-0 lg:p-3 gap-0 relative transition-all duration-300">
+
+    <!-- ZONA SENSOR KURSOR TEPI KIRI (AUTO-MUNCUL SIDEBAR SAAT KURSOR MENDEKAT) -->
+    <div id="sidebarHoverEdgeZone" onmouseenter="handleSidebarMouseEnter()" title="Arahkan kursor ke tepi kiri untuk membuka Dashboard" class="hidden lg:flex fixed inset-y-0 left-0 w-4 z-30 items-center justify-start cursor-e-resize group no-print">
+        <div class="w-1.5 h-24 rounded-r-full bg-sky-400/50 group-hover:w-2.5 group-hover:bg-sky-400 transition-all shadow-[0_0_12px_rgba(56,189,248,0.45)] flex items-center justify-center">
+            <span class="sr-only">Buka Sidebar</span>
+        </div>
+    </div>
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebarBackdrop" onclick="toggleSidebarByHamburgerClick()" class="fixed inset-0 bg-blue-950/50 z-[75] hidden lg:hidden backdrop-blur-xs transition-opacity no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- LEFT SIDEBAR (DEEP NAVY, AUTO-HOVER + LOCK TOGGLE IKON STRIP 3)       -->
+    <!-- ===================================================================== -->
+    <aside id="sidebar" onmouseenter="handleSidebarMouseEnter()" onmouseleave="handleSidebarMouseLeave()" class="fixed lg:static inset-y-0 left-0 z-[80] lg:z-40 w-72 sm:w-64 sidebar-navy text-white flex flex-col justify-between transition-all duration-300 ease-in-out -translate-x-full lg:translate-x-0 sidebar-desktop-closed shrink-0 select-none no-print lg:rounded-3xl px-3 py-4 overflow-hidden shadow-2xl lg:shadow-none">
+        <div class="overflow-y-auto sidebar-scroll space-y-4 pr-0.5 flex-1">
+            <!-- Brand Header (Klik untuk Edit Nama Sekolah & Upload Logo) -->
+            <div class="flex items-start justify-between gap-1 px-1">
+                <div id="sidebarBrandHeader" onclick="openBrandSchoolModal()" title="Klik untuk Edit Nama Sekolah &amp; Upload Logo Sekolah" class="flex items-center gap-2.5 flex-1 min-w-0 p-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer group">
+                    <div id="sidebarBrandLogoBox" class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shadow-inner shrink-0 overflow-hidden p-0.5">
+                        <img id="sidebarBrandLogoImg" src="" alt="Logo Sekolah" class="hidden w-full h-full object-contain rounded-lg bg-white/95">
+                        <i id="sidebarBrandFallbackIcon" data-lucide="graduation-cap" class="w-6 h-6 text-sky-200"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h1 id="sidebarBrandTitle" class="text-[11.5px] font-black tracking-wide uppercase text-white leading-snug line-clamp-2 break-words">SD Negeri 1 Nusantara Teladan</h1>
+                        <p id="sidebarBrandSubtitle" class="text-[9.5px] font-extrabold tracking-widest uppercase text-sky-200 leading-tight flex items-center gap-1 mt-0.5">
+                            <span id="sidebarBrandSubtitleText" class="truncate">DASHBOARD</span>
+                            <span class="text-[9px] text-amber-300 opacity-80 group-hover:opacity-100 shrink-0">✎ Edit</span>
+                        </p>
+                    </div>
+                </div>
+                <button id="btnSidebarToggleInside" type="button" onclick="toggleSidebarByHamburgerClick()" title="Klik untuk Kunci Terbuka / Tutup Menu" class="text-blue-100 hover:text-white hover:bg-white/15 p-1.5 rounded-lg shrink-0 transition cursor-pointer mt-0.5">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="space-y-1">
+                <!-- ================= TEACHER NAVIGATION ================= -->
+                <div id="sidebarNavTeacher" class="space-y-1">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn nav-pill-active w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Beranda Utama</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('siswa')" id="nav-siswa" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="users-round" class="w-4 h-4 shrink-0"></i>
+                            <span id="navSiswaMenuLabel" class="truncate">Data Siswa (Kls 1–6)</span>
+                        </div>
+                        <span id="badgeCountSiswa" class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full font-bold shrink-0">30</span>
+                    </button>
+
+                    <button onclick="switchTab('klaper')" id="nav-klaper" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="book-user" class="w-4 h-4 shrink-0 text-sky-400"></i>
+                            <span class="truncate">Buku Klaper (A–Z)</span>
+                        </div>
+                        <span class="text-[9px] bg-sky-500/20 text-sky-300 border border-sky-400/30 px-1.5 py-0.5 rounded font-bold shrink-0">A–Z</span>
+                    </button>
+
+                    <button onclick="switchTab('buku-induk')" id="nav-buku-induk" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="book-marked" class="w-4 h-4 shrink-0 text-teal-400"></i>
+                            <span class="truncate">Buku Induk Siswa</span>
+                        </div>
+                        <span class="text-[9px] bg-teal-500/20 text-teal-300 border border-teal-400/30 px-1.5 py-0.5 rounded font-bold shrink-0">3 LBR</span>
+                    </button>
+
+                    <button onclick="switchTab('nilai')" id="nav-nilai" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Daftar Nilai &amp; Rapor</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('absensi')" id="nav-absensi" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="scan-barcode" class="w-4 h-4 shrink-0 text-emerald-400"></i>
+                            <span class="truncate">Absensi QR Siswa</span>
+                        </div>
+                        <span class="text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-1.5 py-0.5 rounded font-bold shrink-0">SCAN</span>
+                    </button>
+
+                    <button onclick="switchTab('kurikulum')" id="nav-kurikulum" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="book-open" class="w-4 h-4 shrink-0 text-amber-400"></i>
+                            <span class="truncate">Modul Ajar &amp; CP</span>
+                        </div>
+                        <span class="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-400/30 px-1.5 py-0.5 rounded font-bold shrink-0">GEMINI</span>
+                    </button>
+
+                    <button onclick="switchTab('jadwal')" id="nav-jadwal" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Jadwal Mengajar</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('jurnal')" id="nav-jurnal" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Jurnal &amp; Konseling</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('rapat')" id="nav-rapat" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Rapat &amp; Notulen</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('kalender')" id="nav-kalender" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Kalender Pendidikan</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('aichat')" id="nav-aichat" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-purple-400"></i>
+                            <span class="truncate">Asisten Chat Gemini</span>
+                        </div>
+                        <span class="text-[9px] bg-purple-500/25 text-purple-200 border border-purple-400/30 px-1.5 py-0.5 rounded font-bold shrink-0">AI</span>
+                    </button>
+
+                    <button onclick="openCurrentUserProfileTab()" id="nav-profil-guru" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="id-card" class="w-4 h-4 shrink-0 text-emerald-400"></i>
+                            <span class="truncate">Profil &amp; Biodata Guru</span>
+                        </div>
+                    </button>
+
+                    <button onclick="openSettingsModal()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Pengaturan &amp; API Key</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- ================= ADMIN NAVIGATION (SIM-GURU ADMIN) ================= -->
+                <div id="sidebarNavAdmin" class="hidden space-y-1">
+                    <p class="px-3 pt-1 pb-0.5 text-[9px] font-black uppercase tracking-widest text-sky-400/80">Menu Utama</p>
+                    <button onclick="switchTab('admin-overview')" id="nav-admin-overview" class="nav-btn nav-pill-active w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Dashboard Admin</span>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('admin-dapodik')" id="nav-admin-dapodik" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="database" class="w-4 h-4 shrink-0 text-amber-300"></i>
+                            <span class="truncate">Ambil Data Dapodik</span>
+                        </div>
+                    </button>
+
+                    <p class="px-3 pt-2.5 pb-0.5 text-[9px] font-black uppercase tracking-widest text-sky-400/80">Data Master</p>
+                    <button onclick="switchTab('admin-master-school')" id="nav-admin-master-school" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Profil, Tahun &amp; Kaldik</span>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('admin-master-guru')" id="nav-admin-master-guru" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="user-cog" class="w-4 h-4 shrink-0 text-amber-400"></i>
+                            <span class="truncate">Data Guru &amp; Reset Akun</span>
+                        </div>
+                        <span id="badgeAdminGuruCount" class="text-[10px] bg-white/10 px-1.5 py-0.5 rounded-full font-bold shrink-0">7</span>
+                    </button>
+                    <button onclick="switchTab('admin-master-kelas')" id="nav-admin-master-kelas" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Kelas, Siswa &amp; Mapel CP</span>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('klaper')" id="nav-admin-klaper" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="book-user" class="w-4 h-4 shrink-0 text-sky-400"></i>
+                            <span class="truncate">Buku Klaper Siswa (A–Z)</span>
+                        </div>
+                        <span class="text-[9px] bg-sky-500/20 text-sky-300 border border-sky-400/30 px-1.5 py-0.5 rounded font-bold shrink-0">A–Z</span>
+                    </button>
+                    <button onclick="switchTab('buku-induk')" id="nav-admin-buku-induk" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="book-marked" class="w-4 h-4 shrink-0 text-teal-400"></i>
+                            <span class="truncate">Buku Induk Siswa</span>
+                        </div>
+                        <span class="text-[9px] bg-teal-500/20 text-teal-300 border border-teal-400/30 px-1.5 py-0.5 rounded font-bold shrink-0">3 LBR</span>
+                    </button>
+
+                    <p class="px-3 pt-2.5 pb-0.5 text-[9px] font-black uppercase tracking-widest text-sky-400/80">Monitoring</p>
+                    <button onclick="switchTab('admin-verifikasi')" id="nav-admin-verifikasi" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="file-check-2" class="w-4 h-4 shrink-0 text-emerald-400"></i>
+                            <span class="truncate">Perangkat Ajar (Approve)</span>
+                        </div>
+                        <span id="badgeAdminPendingDocs" class="text-[9px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded-full font-black shrink-0">3</span>
+                    </button>
+                    <button onclick="switchTab('admin-kbm')" id="nav-admin-kbm" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Jurnal, Absen &amp; Nilai</span>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('admin-supervisi')" id="nav-admin-supervisi" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Supervisi Akademik &amp; PKG</span>
+                        </div>
+                    </button>
+
+                    <p class="px-3 pt-2.5 pb-0.5 text-[9px] font-black uppercase tracking-widest text-sky-400/80">Pusat Data</p>
+                    <button onclick="switchTab('admin-laporan')" id="nav-admin-laporan" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="folder-archive" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Template &amp; Laporan</span>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('admin-sistem')" id="nav-admin-sistem" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition cursor-pointer text-left">
+                        <div class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            <i data-lucide="megaphone" class="w-4 h-4 shrink-0 text-purple-400"></i>
+                            <span class="truncate">Pengumuman &amp; Sistem</span>
+                        </div>
+                    </button>
+                </div>
+
+                <button type="button" onclick="openAccountSecurityModal()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-200 hover:text-white hover:bg-white/10 transition cursor-pointer mt-2 text-left">
+                    <i data-lucide="key-round" class="w-4 h-4 shrink-0 text-amber-300"></i>
+                    <span class="truncate">Ganti Password</span>
+                </button>
+                <button onclick="logoutToLoginScreen()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-300 hover:text-white hover:bg-rose-500/20 transition cursor-pointer mt-1 text-left">
+                    <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                    <span class="truncate">Ganti Akun / Keluar</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Interactive Teacher Profile Card (Klik untuk Buka/Edit Profil Guru & Foto) -->
+        <div id="sidebarProfileCard" onclick="openCurrentUserProfileTab()" title="Klik untuk membuka &amp; melengkapi Profil Guru + Upload Foto" class="mt-3 p-3 rounded-2xl bg-white/[0.12] hover:bg-white/[0.18] border border-white/20 hover:border-sky-200/50 text-center space-y-1.5 relative overflow-hidden cursor-pointer transition group shrink-0">
+            <div id="sidebarProfileAvatarBox" class="w-12 h-12 rounded-full bg-amber-400/20 border-2 border-amber-300/60 flex items-center justify-center mx-auto text-amber-300 shadow-md overflow-hidden">
+                <img id="sidebarProfileAvatarImg" src="" alt="Foto Guru" class="hidden w-full h-full object-cover">
+                <i id="sidebarProfileAvatarIcon" data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <p id="sidebarRoleBadge" class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 inline-block">
+                GURU MAPEL (KELAS 1–6)
+            </p>
+            <p id="sidebarTeacherLabel" class="text-[10.5px] font-extrabold text-white truncate pt-1 border-t border-white/10">
+                Agus Santoso, S.Pd. • PJOK
+            </p>
+            <p class="text-[9px] font-bold text-sky-300 group-hover:text-amber-300 transition flex items-center justify-center gap-1">
+                <i data-lucide="user-pen" class="w-3 h-3"></i>
+                <span>Klik Buka Profil Guru</span>
+            </p>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WHITE ROUNDED CONTAINER                                          -->
+    <!-- ===================================================================== -->
+    <div id="mainCanvasWrapper" class="relative flex-1 flex flex-col min-w-0 bg-[#F3F6FB] lg:rounded-3xl overflow-hidden shadow-2xl border border-white/20">
+        <div id="sheetTransitionBar" class="no-print"></div>
+
+        <!-- MAIN SCROLLABLE CONTENT (TERMASUK TOP HEADER AGAR IKUT BERGERAK SAAT DIGULIR) -->
+        <main id="mainScrollArea" class="relative z-10 flex-1 overflow-y-auto overscroll-y-contain">
+            <!-- TOP HEADER BAR (DUAL NAVIGATION V35 + QUICK ACTIONS — IKUT SCROLL) -->
+            <header id="appTopHeaderBar" class="relative z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-3 sm:px-5 lg:px-7 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0 no-print">
+            <!-- Left: Hamburger 3-Stripe + Page Heading -->
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button id="btnHeaderHamburger" type="button" onclick="toggleSidebarByHamburgerClick()" title="Klik untuk memunculkan/mengunci Dashboard, klik lagi untuk menutup" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 transition cursor-pointer inline-flex items-center justify-center shadow-2xs shrink-0">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <button id="btnHeaderBackNav" type="button" onclick="navigateAppBack()" title="Kembali ke menu sebelumnya" class="hidden p-2 sm:p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition cursor-pointer inline-flex items-center justify-center gap-1 shadow-2xs shrink-0">
+                    <i data-lucide="arrow-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span class="hidden sm:inline text-xs font-extrabold">Kembali</span>
+                </button>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                    <h2 id="pageMainHeading" class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 uppercase truncate max-w-[175px] sm:max-w-none">DASHBOARD</h2>
+                    <span id="headerAccountRolePill" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200/80">
+                        Guru Mapel • Kelas 1–6
+                    </span>
+                    <span id="pageSubHeading" class="hidden 2xl:inline text-xs font-medium text-slate-400">Performance &amp; Classroom Management</span>
+                </div>
+            </div>
+
+            <!-- Center: V35 Quick Navigation Tabs ("Dashboard", "Perangkat Ajar", "Data Kelas") + Rounded Search Bar -->
+            <div id="v35HeaderDualNav" class="flex flex-wrap items-center gap-2 max-w-full overflow-x-auto no-scrollbar">
+                <div class="inline-flex items-center bg-[#F3F6FB] p-0.5 sm:p-1 rounded-full border border-slate-200/80 shrink-0">
+                    <button type="button" id="v35TopTab-overview" onclick="switchV35DashboardSubView('overview')" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-[#0B1437] text-white shadow-xs whitespace-nowrap">
+                        Dashboard
+                    </button>
+                    <button type="button" id="v35TopTab-perangkat" onclick="switchV35DashboardSubView('perangkat')" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                        Perangkat Ajar
+                    </button>
+                    <button type="button" id="v35TopTab-datakelas" onclick="switchV35DashboardSubView('datakelas')" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                        Data Kelas
+                    </button>
+                </div>
+
+                <!-- Rounded Search Bar V35 -->
+                <div class="relative hidden md:block w-48 lg:w-56">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input
+                        type="text"
+                        id="v35HeaderSearchInput"
+                        oninput="handleV35HeaderSearch(this.value)"
+                        placeholder="Cari modul, kelas, siswa..."
+                        class="w-full pl-9 pr-3.5 py-1.5 rounded-full bg-[#F3F6FB] border border-slate-200/80 text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none transition"
+                    >
+                </div>
+            </div>
+
+            <!-- Right Filter Controls + "+ Buat Modul" + Print Icon Button -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full">
+                <!-- Hidden Legacy Class Filter Hook (Dihilangkan dari Header sesuai permintaan, tetap ada di DOM agar sinkronisasi tidak rusak) -->
+                <div id="headerClassFilterBox" class="hidden">
+                    <span id="headerClassSelectCaption">Pilih Kelas</span>
+                    <select id="globalClassSelect" onchange="handleGlobalClassChange(this.value)">
+                        <option value="1">Kelas 1 (Fase A)</option>
+                        <option value="2">Kelas 2 (Fase A)</option>
+                        <option value="3">Kelas 3 (Fase B)</option>
+                        <option value="4">Kelas 4 (Fase B)</option>
+                        <option value="5">Kelas 5 (Fase C)</option>
+                        <option value="6">Kelas 6 (Fase C)</option>
+                    </select>
+                </div>
+
+                <!-- Tahun Ajaran & Pilihan Data Semester 1 / Semester 2 (Menggantikan Posisi Pilih Kelas di Header) -->
+                <div id="headerAcademicSemesterWrap" class="relative">
+                    <button
+                        type="button"
+                        id="btnHeaderSemesterDropdown"
+                        onclick="toggleHeaderSemesterDropdown(event)"
+                        class="bg-[#F3F6FB] hover:bg-blue-50/80 border border-slate-200/90 rounded-full px-2.5 sm:px-3.5 py-1 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 transition cursor-pointer shadow-2xs"
+                        title="Klik untuk memilih Tahun Ajaran serta menampilkan Data Semester 1 (Ganjil) atau Semester 2 (Genap)"
+                    >
+                        <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+                        <div class="text-left leading-tight">
+                            <span class="hidden sm:block text-[8.5px] font-bold uppercase tracking-wider text-slate-400">Tahun Ajaran &amp; Semester</span>
+                            <span id="headerActiveYearSemText" class="text-[11px] sm:text-xs font-extrabold text-slate-800 truncate max-w-[165px] sm:max-w-none block">2026/2027 • Semester 1 (Ganjil)</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                    </button>
+
+                    <!-- Popover Menu Pilihan Tahun Ajaran + Data Semester 1 & Semester 2 -->
+                    <div id="headerSemesterPopoverMenu" onclick="event.stopPropagation()" class="hidden absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-[0_24px_48px_-12px_rgba(11,20,55,0.28)] p-3.5 z-[100] space-y-3 text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span class="font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="calendar-check-2" class="w-4 h-4 text-blue-600"></i>
+                                <span>Pilih Tahun Ajaran &amp; Semester</span>
+                            </span>
+                            <button type="button" onclick="closeHeaderSemesterDropdown()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Tahun Pelajaran</label>
+                            <select id="headerYearSelect" onchange="updateAcademicMeta()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-extrabold text-slate-800 focus:outline-none focus:border-blue-600 cursor-pointer">
+                                <option value="2026/2027">Tahun Ajaran 2026/2027</option>
+                                <option value="2025/2026">Tahun Ajaran 2025/2026</option>
+                                <option value="2024/2025">Tahun Ajaran 2024/2025</option>
+                            </select>
+                            <select id="headerTermSelect" class="hidden">
+                                <option value="Semester 1 (Ganjil)">Semester 1 (Ganjil)</option>
+                                <option value="Semester 2 (Genap)">Semester 2 (Genap)</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Klik untuk Menampilkan Data Semester:</label>
+                            <button
+                                type="button"
+                                id="btnHeaderSemOption1"
+                                onclick="selectActiveSemesterMode('1')"
+                                class="w-full p-2.5 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left flex items-center justify-between transition cursor-pointer"
+                            >
+                                <div>
+                                    <p class="font-extrabold text-blue-950">📘 Semester 1 (Ganjil)</p>
+                                    <p class="text-[10px] text-slate-500">Data Nilai, Absensi &amp; CP (Juli – Desember)</p>
+                                </div>
+                                <span id="badgeSem1Active" class="px-2 py-0.5 rounded-full text-[9.5px] font-black bg-blue-600 text-white">Aktif</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="btnHeaderSemOption2"
+                                onclick="selectActiveSemesterMode('2')"
+                                class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-emerald-300 bg-white hover:bg-emerald-50/40 text-left flex items-center justify-between transition cursor-pointer"
+                            >
+                                <div>
+                                    <p class="font-extrabold text-slate-800">📗 Semester 2 (Genap)</p>
+                                    <p class="text-[10px] text-slate-500">Data Nilai, Absensi &amp; CP (Januari – Juni)</p>
+                                </div>
+                                <span id="badgeSem2Active" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-100 text-slate-500">Pilih</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lapis 6: Perisai Kesehatan 6 Lapis (Monitoring Error, Self-Test, Anti-Lag & Anti-Corrupt) -->
+                <button id="headerBtnSystemHealth" type="button" onclick="openSystemHealthModal()" class="px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-emerald-800 text-[11px] font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer" title="Monitor Kesehatan Sistem 6 Lapis (Anti-Lag, Anti-Corrupt, Self-Test & Keamanan API)">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span id="headerHealthLabel" class="hidden md:inline">Sistem Aman</span>
+                </button>
+
+                <!-- Notification Bell (Pending Docs / Broadcasts) -->
+                <button id="headerNotifBtn" onclick="handleHeaderNotifClick()" class="relative w-9 h-9 rounded-full bg-[#F3F6FB] hover:bg-blue-50 border border-slate-200/80 text-slate-700 flex items-center justify-center transition cursor-pointer" title="Notifikasi & Pengumuman Sekolah">
+                    <i data-lucide="bell" class="w-4 h-4"></i>
+                    <span id="headerNotifDot" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center">3</span>
+                </button>
+
+                <!-- Pasang Aplikasi Mobile (PWA Install / iOS Add to Home Screen) -->
+                <button id="btnHeaderInstallMobileApp" type="button" onclick="triggerMobileAppInstall()" class="hidden px-2.5 sm:px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer" title="Pasang SI-GURU AI di Layar Utama HP Android / iPhone">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>Pasang App</span>
+                </button>
+
+                <!-- Admin Manage Accounts Quick Button (Shown only for ADMIN) -->
+                <button id="headerBtnAdminAccounts" onclick="switchTab('admin-master-guru')" class="hidden px-3 py-2 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer" title="Kelola & Reset Semua Akun Guru">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Data & Reset Guru</span>
+                </button>
+
+                <!-- Purple Print / Multi-Page PDF Button -->
+                <button onclick="downloadMultiPagePdf()" class="w-9 h-9 rounded-full bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shadow-sm transition cursor-pointer" title="Download / Cetak PDF Multi-Halaman">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Switch Account / Logout Button -->
+                <button onclick="logoutToLoginScreen()" class="px-3 py-2 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer" title="Keluar / Ganti Akun Guru">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span class="hidden md:inline">Keluar</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- PRINT HEADER (ONLY ON PRINT) -->
+        <div class="print-only px-8 pt-6 pb-4">
+            <div id="printHeaderKop">
+                <div class="border-b-4 border-double border-slate-900 pb-3 text-center">
+                    <p class="text-xs font-bold uppercase tracking-widest text-slate-600">PEMERINTAH KABUPATEN / KOTA • DINAS PENDIDIKAN</p>
+                    <h1 id="printSchoolName" class="text-xl font-extrabold uppercase text-slate-900 mt-0.5">SD NEGERI CONTOH NUSANTARA</h1>
+                </div>
+            </div>
+            <p id="printHeaderMeta" class="text-xs text-slate-700 mt-1.5 text-center">Laporan Administrasi Guru, Daftar Nilai &amp; Kehadiran Siswa</p>
+        </div>
+
+        <!-- KONTEN UTAMA DI DALAM AREA SCROLL -->
+        <div id="mainContentInner" class="p-2.5 sm:p-4 lg:p-6 space-y-5">
+
+            <!-- BROADCAST ANNOUNCEMENT BANNER (DARI ADMIN KE DASHBOARD GURU) -->
+            <div id="teacherBroadcastBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 px-4 py-3 flex items-center justify-between gap-3 text-xs shadow-2xs no-print">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="megaphone" class="w-4 h-4"></i>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p class="font-extrabold text-amber-950 uppercase text-[10px] tracking-wider">Pengumuman Admin / Kurikulum Sekolah</p>
+                        <div class="broadcast-marquee-viewport mt-0.5">
+                            <div class="broadcast-marquee-track">
+                                <span id="teacherBroadcastText" class="text-xs font-bold text-slate-800">Batas pengumpulan Modul Ajar Deep Learning Semester Ganjil tinggal 3 hari lagi.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('teacherBroadcastBanner').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold text-xs shrink-0 cursor-pointer">Tutup ✕</button>
+            </div>

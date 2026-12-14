@@ -34,6 +34,12 @@ if errorlevel 1 git config user.name "agussarip011"
 git config user.email >nul 2>nul
 if errorlevel 1 git config user.email "agussarip011@users.noreply.github.com"
 
+rem Bersihkan file nyasar bernama "nul" di Windows (jika terbuat dari PowerShell)
+del /F /Q "\\?\%CD%\nul" >nul 2>nul
+del /F /Q "\\?\%CD%\siguru-vite\nul" >nul 2>nul
+del /F /Q "\\?\%CD%\siguru-rust-backend\nul" >nul 2>nul
+del /F /Q "\\?\%CD%\android-app\nul" >nul 2>nul
+
 git add .
 if errorlevel 1 goto :ERR_GIT
 

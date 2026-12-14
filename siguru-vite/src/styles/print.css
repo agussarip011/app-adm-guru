@@ -1,0 +1,90 @@
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm 12mm;
+            }
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            .no-print, #sidebar, #sidebarHoverEdgeZone, #sidebarBackdrop, #sheetTransitionBar {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            #appLayoutWrapper,
+            #mainCanvasWrapper,
+            #mainScrollArea,
+            .tab-section:not(.hidden),
+            .dash-card,
+            #activeDocumentPreview,
+            #klaperTablesContainer {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 0 10px 0 !important;
+                border: none !important;
+            }
+            .overflow-x-auto,
+            .overflow-y-auto,
+            .overflow-hidden {
+                overflow: visible !important;
+                max-height: none !important;
+                height: auto !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+                font-size: 9.5pt !important;
+            }
+            thead {
+                display: table-header-group !important;
+            }
+            tfoot {
+                display: table-footer-group !important;
+            }
+            tbody {
+                display: table-row-group !important;
+            }
+            tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: auto !important;
+            }
+            th, td {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            h1, h2, h3, h4 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            input[type="text"], input[type="number"] {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+        }

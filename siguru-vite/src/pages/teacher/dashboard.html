@@ -1,0 +1,602 @@
+            <!-- ============================================================= -->
+            <!-- TAB 1: OVERVIEW DASHBOARD V35 (BENTO GRID & 3 INTERACTIVE VIEWS) -->
+            <!-- ============================================================= -->
+            <section id="tab-dashboard" class="tab-section space-y-5">
+
+                <!-- ========================================================= -->
+                <!-- SUB-VIEW 1: DASHBOARD UTAMA V35 (BENTO GRID 12 KOLOM)     -->
+                <!-- ========================================================= -->
+                <div id="v35SubView-overview" class="space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:items-stretch">
+
+                        <!-- ================================================= -->
+                        <!-- KOLOM KIRI (8 KOLOM): SAPAAN, 3 KPI, & 2 ANALITIK -->
+                        <!-- ================================================= -->
+                        <div class="lg:col-span-8 flex flex-col gap-5">
+
+                            <!-- 1. Header Sapaan Bersih & Terstruktur -->
+                            <div class="v35-animate-in v35-stagger-1 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="space-y-1">
+                                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                                        <span id="v35GreetingSemesterBadge">Semester Aktif: 2026/2027 - Ganjil</span>
+                                    </div>
+                                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug pt-0.5">
+                                        Selamat Datang, <span id="v35GreetingTeacherName" class="text-blue-700">Pak Agus</span>
+                                    </h1>
+                                    <p id="v35GreetingSubtitle" class="text-xs text-slate-500">
+                                        Ringkasan perangkat ajar, kehadiran siswa, dan capaian nilai kelas Anda.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                                    <button type="button" onclick="downloadMultiPagePdf('dashboard')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+                                        <i data-lucide="download" class="w-4 h-4 text-slate-600"></i>
+                                        <span>Unduh Laporan</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 2. Baris 1: 3 Kartu KPI V35 (Lingkaran Biru Muda, Badge Tren, Counter Animasi, & Sparkline) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <!-- Kartu KPI 1: Total Modul Ajar -->
+                                <div onclick="switchV35DashboardSubView('perangkat')" class="v35-animate-in v35-stagger-2 v35-hover-lift bg-white rounded-2xl p-5 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] cursor-pointer flex flex-col justify-between">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="w-11 h-11 rounded-full bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                                        </div>
+                                        <span id="v35KpiModulBadge" class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200/70">
+                                            Memuat...
+                                        </span>
+                                    </div>
+                                    <div class="mt-3.5">
+                                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Modul Ajar</p>
+                                        <div class="flex items-baseline justify-between gap-2 mt-1">
+                                            <p id="v35KpiModulCount" class="text-3xl font-black text-slate-900 tracking-tight">0</p>
+                                            <span id="v35KpiModulSub" class="text-[11px] font-semibold text-blue-600">0 Dokumen Aktif</span>
+                                        </div>
+                                    </div>
+                                    <!-- Mini Sparkline SVG -->
+                                    <div class="mt-3 pt-2 border-t border-slate-100">
+                                        <svg viewBox="0 0 160 32" class="w-full h-7 overflow-visible">
+                                            <defs>
+                                                <linearGradient id="v35GradBlue" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+                                                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path id="v35KpiArea1" class="v35-kpi-area-fade" d="M2 26 C 28 24, 42 16, 68 18 C 94 20, 114 8, 158 4 L 158 30 L 2 30 Z" fill="url(#v35GradBlue)"></path>
+                                            <path id="v35KpiPath1" class="v35-kpi-line-draw" style="--kpi-delay: 0.08s;" pathLength="100" d="M2 26 C 28 24, 42 16, 68 18 C 94 20, 114 8, 158 4" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"></path>
+                                            <path id="v35KpiGlow1" class="v35-kpi-beam-glow" style="--sheen-delay: 0s;" pathLength="100" d="M2 26 C 28 24, 42 16, 68 18 C 94 20, 114 8, 158 4" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" opacity="0.72"></path>
+                                            <path id="v35KpiSheen1" class="v35-kpi-line-sheen" style="--sheen-delay: 0s;" pathLength="100" d="M2 26 C 28 24, 42 16, 68 18 C 94 20, 114 8, 158 4" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"></path>
+                                            <circle id="v35KpiHalo1" class="v35-kpi-dot-halo" style="--sheen-delay: 0s;" cx="158" cy="4" r="6" fill="#3b82f6"></circle>
+                                            <circle id="v35KpiDot1" cx="158" cy="4" r="3.2" fill="#2563eb"></circle>
+                                            <g class="v35-kpi-orb" style="opacity:0;" pointer-events="none">
+                                                <circle r="6.2" fill="#38bdf8" opacity="0.55"></circle>
+                                                <circle r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"></circle>
+                                                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.88;1" dur="3.0s" begin="0s" repeatCount="indefinite"/>
+                                                <animateMotion dur="3.0s" begin="0s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                                                    <mpath href="#v35KpiPath1"></mpath>
+                                                </animateMotion>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Kartu KPI 2: Rata-rata Kehadiran -->
+                                <div onclick="switchTab('absensi')" class="v35-animate-in v35-stagger-3 v35-hover-lift bg-white rounded-2xl p-5 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] cursor-pointer flex flex-col justify-between">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="w-11 h-11 rounded-full bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                                        </div>
+                                        <span id="v35KpiAttendanceTrend" class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200/70">
+                                            Memuat...
+                                        </span>
+                                    </div>
+                                    <div class="mt-3.5">
+                                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Rata-rata Kehadiran</p>
+                                        <div class="flex items-baseline justify-between gap-2 mt-1">
+                                            <p id="v35KpiAttendancePct" class="text-3xl font-black text-slate-900 tracking-tight">0%</p>
+                                            <span id="kpiPassRateSub" class="text-[11px] font-semibold text-emerald-600">0% Hadir Hari Ini</span>
+                                        </div>
+                                        <span id="kpiPresentCount" class="hidden">0</span>
+                                    </div>
+                                    <!-- Mini Sparkline SVG -->
+                                    <div class="mt-3 pt-2 border-t border-slate-100">
+                                        <svg viewBox="0 0 160 32" class="w-full h-7 overflow-visible">
+                                            <defs>
+                                                <linearGradient id="v35GradEmerald" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+                                                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path id="v35KpiArea2" class="v35-kpi-area-fade" d="M2 24 C 30 20, 55 22, 82 13 C 108 6, 132 10, 158 5 L 158 30 L 2 30 Z" fill="url(#v35GradEmerald)"></path>
+                                            <path id="v35KpiPath2" class="v35-kpi-line-draw" style="--kpi-delay: 0.18s;" pathLength="100" d="M2 24 C 30 20, 55 22, 82 13 C 108 6, 132 10, 158 5" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"></path>
+                                            <path id="v35KpiGlow2" class="v35-kpi-beam-glow" style="--sheen-delay: 0.8s;" pathLength="100" d="M2 24 C 30 20, 55 22, 82 13 C 108 6, 132 10, 158 5" fill="none" stroke="#34d399" stroke-width="6.5" stroke-linecap="round" opacity="0.72"></path>
+                                            <path id="v35KpiSheen2" class="v35-kpi-line-sheen" style="--sheen-delay: 0.8s;" pathLength="100" d="M2 24 C 30 20, 55 22, 82 13 C 108 6, 132 10, 158 5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"></path>
+                                            <circle id="v35KpiHalo2" class="v35-kpi-dot-halo" style="--sheen-delay: 0.8s;" cx="158" cy="5" r="6" fill="#10b981"></circle>
+                                            <circle id="v35KpiDot2" cx="158" cy="5" r="3.2" fill="#10b981"></circle>
+                                            <g class="v35-kpi-orb" style="opacity:0;" pointer-events="none">
+                                                <circle r="6.2" fill="#34d399" opacity="0.55"></circle>
+                                                <circle r="3.2" fill="#ffffff" stroke="#10b981" stroke-width="1.2"></circle>
+                                                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.88;1" dur="3.0s" begin="0.8s" repeatCount="indefinite"/>
+                                                <animateMotion dur="3.0s" begin="0.8s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                                                    <mpath href="#v35KpiPath2"></mpath>
+                                                </animateMotion>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Kartu KPI 3: Agenda Hari Ini -->
+                                <div onclick="switchTab('jadwal')" class="v35-animate-in v35-stagger-4 v35-hover-lift bg-white rounded-2xl p-5 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] cursor-pointer flex flex-col justify-between">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="w-11 h-11 rounded-full bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                                        </div>
+                                        <span id="v35KpiAgendaBadge" class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200/70">
+                                            Jadwal Aktif
+                                        </span>
+                                    </div>
+                                    <div class="mt-3.5">
+                                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Agenda Hari Ini</p>
+                                        <div class="flex items-baseline justify-between gap-2 mt-1">
+                                            <p id="v35KpiAgendaJp" class="text-3xl font-black text-slate-900 tracking-tight">0 JP</p>
+                                            <span id="v35KpiAgendaSub" class="text-[11px] font-semibold text-indigo-600">0 JP / Minggu</span>
+                                        </div>
+                                    </div>
+                                    <!-- Mini Sparkline SVG -->
+                                    <div class="mt-3 pt-2 border-t border-slate-100">
+                                        <svg viewBox="0 0 160 32" class="w-full h-7 overflow-visible">
+                                            <defs>
+                                                <linearGradient id="v35GradIndigo" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+                                                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0.0"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path id="v35KpiArea3" class="v35-kpi-area-fade" d="M2 25 C 32 14, 62 22, 92 12 C 118 4, 138 9, 158 6 L 158 30 L 2 30 Z" fill="url(#v35GradIndigo)"></path>
+                                            <path id="v35KpiPath3" class="v35-kpi-line-draw" style="--kpi-delay: 0.28s;" pathLength="100" d="M2 25 C 32 14, 62 22, 92 12 C 118 4, 138 9, 158 6" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"></path>
+                                            <path id="v35KpiGlow3" class="v35-kpi-beam-glow" style="--sheen-delay: 1.6s;" pathLength="100" d="M2 25 C 32 14, 62 22, 92 12 C 118 4, 138 9, 158 6" fill="none" stroke="#818cf8" stroke-width="6.5" stroke-linecap="round" opacity="0.72"></path>
+                                            <path id="v35KpiSheen3" class="v35-kpi-line-sheen" style="--sheen-delay: 1.6s;" pathLength="100" d="M2 25 C 32 14, 62 22, 92 12 C 118 4, 138 9, 158 6" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"></path>
+                                            <circle id="v35KpiHalo3" class="v35-kpi-dot-halo" style="--sheen-delay: 1.6s;" cx="158" cy="6" r="6" fill="#6366f1"></circle>
+                                            <circle id="v35KpiDot3" cx="158" cy="6" r="3.2" fill="#4f46e5"></circle>
+                                            <g class="v35-kpi-orb" style="opacity:0;" pointer-events="none">
+                                                <circle r="6.2" fill="#818cf8" opacity="0.55"></circle>
+                                                <circle r="3.2" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"></circle>
+                                                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.88;1" dur="3.0s" begin="1.6s" repeatCount="indefinite"/>
+                                                <animateMotion dur="3.0s" begin="1.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                                                    <mpath href="#v35KpiPath3"></mpath>
+                                                </animateMotion>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Baris Info Cepat Akademik (Menjaga Sinkronisasi Live Data Siswa, Predikat A, Rata Nilai & BK) -->
+                            <div class="v35-animate-in v35-stagger-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div onclick="switchTab('siswa')" class="bg-white/90 hover:bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/70 flex items-center justify-between cursor-pointer transition">
+                                    <div>
+                                        <p class="text-[10px] font-bold uppercase text-slate-400">Total Siswa Aktif</p>
+                                        <p id="kpiTotalStudents" class="text-sm font-black text-slate-900">30</p>
+                                    </div>
+                                    <i data-lucide="users" class="w-4 h-4 text-blue-600"></i>
+                                </div>
+                                <div onclick="switchTab('nilai')" class="bg-white/90 hover:bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/70 flex items-center justify-between cursor-pointer transition">
+                                    <div>
+                                        <p class="text-[10px] font-bold uppercase text-slate-400">Predikat A</p>
+                                        <p class="text-sm font-black text-slate-900"><span id="kpiDistinctions">0</span> <span id="kpiDistinctionsSub" class="text-[10px] font-semibold text-slate-400">Siswa</span></p>
+                                    </div>
+                                    <i data-lucide="award" class="w-4 h-4 text-purple-600"></i>
+                                </div>
+                                <div onclick="switchTab('nilai')" class="bg-white/90 hover:bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/70 flex items-center justify-between cursor-pointer transition">
+                                    <div>
+                                        <p class="text-[10px] font-bold uppercase text-slate-400">Rata-rata Nilai</p>
+                                        <p id="kpiAverageScore" class="text-sm font-black text-slate-900">—</p>
+                                    </div>
+                                    <i data-lucide="bar-chart-2" class="w-4 h-4 text-amber-500"></i>
+                                </div>
+                                <div onclick="switchTab('jurnal')" class="bg-white/90 hover:bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/70 flex items-center justify-between cursor-pointer transition">
+                                    <div>
+                                        <p class="text-[10px] font-bold uppercase text-slate-400">Ketuntasan &amp; BK</p>
+                                        <p class="text-sm font-black text-slate-900"><span id="kpiKonselingRate">—</span> <span id="kpiKonselingSub" class="hidden"></span></p>
+                                    </div>
+                                    <i data-lucide="heart-handshake" class="w-4 h-4 text-teal-600"></i>
+                                </div>
+                            </div>
+
+                            <!-- 3. Baris 2: 2 Kartu Analitik V35 (Bar Chart Progres CP per Bulan & Donut Chart Kelengkapan Administrasi) -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                                <!-- Kartu Kiri (7 Kolom): Bar Chart "Progres Capaian Pembelajaran (CP)" per Bulan + Toggle Nilai Kelas -->
+                                <div class="md:col-span-7 v35-animate-in v35-stagger-4 bg-white rounded-2xl p-5 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] flex flex-col justify-between">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <div>
+                                            <div class="flex items-center gap-2">
+                                                <h3 id="v35BarChartMainTitle" class="text-xs sm:text-sm font-extrabold text-slate-900">Progres Capaian Pembelajaran (CP)</h3>
+                                                <span id="barChartSubjBadge" class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">PJOK</span>
+                                            </div>
+                                            <p id="v35BarChartSubTitle" class="text-[11px] text-slate-400">Realisasi materi &amp; asesmen formatif per bulan</p>
+                                        </div>
+                                        <div class="inline-flex items-center bg-[#F3F6FB] p-0.5 rounded-lg border border-slate-200/80 text-[10px] font-bold no-print">
+                                            <button type="button" id="btnV35ChartModeCp" onclick="toggleV35BarChartMode('CP')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs cursor-pointer">Progres CP / Bln</button>
+                                            <button type="button" id="btnV35ChartModeKelas" onclick="toggleV35BarChartMode('KELAS')" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 cursor-pointer">Nilai Kelas 1–6</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mode 1: Bar Chart Progres CP per Bulan (Jul - Des) -->
+                                    <div id="v35CpMonthlyChartWrap" class="pt-4">
+                                        <div id="v35CpMonthlyBars" class="flex items-end justify-between gap-3 h-44 pt-4 pb-2 px-2 border-b border-slate-100"></div>
+                                        <div class="flex justify-around text-[10.5px] font-bold text-slate-400 pt-2.5 px-2">
+                                            <span>Jul</span>
+                                            <span>Agu</span>
+                                            <span>Sep</span>
+                                            <span>Okt</span>
+                                            <span>Nov</span>
+                                            <span>Des</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mode 2: Bar Chart Rata-Rata Nilai per Kelas (1 - 6) -->
+                                    <div id="v35ClassScoreChartWrap" class="hidden pt-4">
+                                        <div class="flex items-end justify-between gap-2.5 h-44 pt-4 pb-2 px-2 border-b border-slate-100" id="verticalBarChartContainer"></div>
+                                        <div id="verticalBarLabelsRow" class="flex justify-around text-[10px] font-bold text-slate-500 pt-2.5 px-2">
+                                            <span>Kelas 1</span>
+                                            <span>Kelas 2</span>
+                                            <span>Kelas 3</span>
+                                            <span>Kelas 4</span>
+                                            <span>Kelas 5</span>
+                                            <span>Kelas 6</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Kartu Kanan (5 Kolom): Donut Chart "Status Kelengkapan Administrasi" (88% Selesai) -->
+                                <div class="md:col-span-5 v35-animate-in v35-stagger-5 bg-white rounded-2xl p-5 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div>
+                                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Status Kelengkapan Administrasi</h3>
+                                            <p class="text-[11px] text-slate-400">Modul Ajar, CP/ATP, Jurnal &amp; Nilai</p>
+                                        </div>
+                                        <span id="v35AdminStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">Memuat...</span>
+                                    </div>
+
+                                    <div class="flex flex-col items-center justify-center my-auto py-2">
+                                        <!-- V35 Smooth Donut Chart -->
+                                        <div class="relative w-36 h-36 shrink-0">
+                                            <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90 v35-donut-glow-svg">
+                                                <circle cx="18" cy="18" r="14" fill="transparent" stroke="#F3F6FB" stroke-width="5"></circle>
+                                                <circle id="v35AdminDonutArc" class="v35-donut-main-arc" cx="18" cy="18" r="14" pathLength="100" fill="transparent" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                                                <circle id="v35AdminDonutAccentArc" class="v35-donut-accent-arc" cx="18" cy="18" r="14" pathLength="100" fill="transparent" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                                                <circle class="v35-donut-beam-glow" cx="18" cy="18" r="14" pathLength="100" fill="transparent" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" opacity="0.75"></circle>
+                                                <circle class="v35-donut-beam-core" cx="18" cy="18" r="14" pathLength="100" fill="transparent" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"></circle>
+                                            </svg>
+                                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                                <span id="v35AdminCompletionPct" class="text-2xl font-black text-slate-900 leading-none">0%</span>
+                                                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-600 mt-1">Selesai</span>
+                                            </div>
+                                        </div>
+
+                                        <div id="v35AdminChecklistSummary" class="w-full space-y-1.5 mt-3 pt-3 border-t border-slate-100 text-[11px]">
+                                            <div class="flex items-center justify-between">
+                                                <span class="flex items-center gap-2 font-semibold text-slate-600"><span class="w-2 h-2 rounded-full bg-blue-600"></span>Modul Ajar &amp; CP/ATP</span>
+                                                <span id="v35AdmStatModul" class="font-extrabold text-slate-900">0%</span>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="flex items-center gap-2 font-semibold text-slate-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Presensi QR &amp; Klaper</span>
+                                                <span id="v35AdmStatAbsen" class="font-extrabold text-slate-900">0%</span>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="flex items-center gap-2 font-semibold text-slate-600"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Jurnal &amp; Daftar Nilai</span>
+                                                <span id="v35AdmStatJurnal" class="font-extrabold text-slate-900">0%</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Hidden Legacy Result Donut Hooks to Keep renderOverviewDashboard() 100% Intact -->
+                                        <div class="hidden">
+                                            <svg viewBox="0 0 36 36">
+                                                <circle id="donutSegA"></circle>
+                                                <circle id="donutSegB"></circle>
+                                                <circle id="donutSegC"></circle>
+                                                <circle id="donutSegD"></circle>
+                                            </svg>
+                                            <span id="donutTotalCenter">30</span>
+                                            <div id="donutLegendList"></div>
+                                            <span id="overallPassRateLabel">100%</span>
+                                            <div id="miniClassPassLegend"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. Baris 3: Tabel Ringkas Kinerja Kelas 1–6 & Siswa Terbaik -->
+                            <div class="v35-animate-in v35-stagger-5 flex-1 flex flex-col bg-white rounded-2xl p-5 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Rekapitulasi Performa &amp; Kehadiran Kelas (Kelas 1–6)</h3>
+                                        <p class="text-[11px] text-slate-400">Klik tombol Data Kelas di atas untuk melihat progress bar detail per rombel</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 no-print">
+                                        <button type="button" onclick="switchV35DashboardSubView('datakelas')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-extrabold cursor-pointer">
+                                            Lihat Kartu Kelas >
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="overflow-x-auto rounded-xl border border-slate-200/80">
+                                    <table class="w-full text-xs text-center border-collapse">
+                                        <thead class="bg-[#0B1437] text-white uppercase text-[10px] font-bold tracking-wider">
+                                            <tr>
+                                                <th class="py-2.5 px-3 text-left">KELAS</th>
+                                                <th class="py-2.5 px-3">JUMLAH SISWA</th>
+                                                <th class="py-2.5 px-3">RATA-RATA NILAI</th>
+                                                <th class="py-2.5 px-3">KETUNTASAN</th>
+                                                <th class="py-2.5 px-3">PREDIKAT (A)</th>
+                                                <th class="py-2.5 px-3">HADIR HARI INI</th>
+                                                <th class="py-2.5 px-3">TREN</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="classOverviewTableBody" class="divide-y divide-slate-200/70 bg-white"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ================================================= -->
+                        <!-- KOLOM KANAN (4 KOLOM): MONITOR JADWAL (BIRU MUDA) -->
+                        <!-- & DAFTAR KELAS DIAMPU (KARTU PUTIH)               -->
+                        <!-- ================================================= -->
+                        <div class="lg:col-span-4 flex flex-col gap-5">
+
+                            <!-- 1. Atas (Kartu Biru Muda): Monitor Jadwal Mengajar Live + Grafik Cahaya Berjalan -->
+                            <div class="v35-animate-in v35-stagger-2 v35-hover-lift bg-gradient-to-br from-[#e0f2fe] via-[#dbeafe] to-[#bae6fd] text-slate-900 rounded-2xl p-5 sm:p-6 shadow-[0_12px_30px_-8px_rgba(14,165,233,0.22)] border border-sky-300/80 relative overflow-hidden space-y-4">
+                                <!-- Ambient Glow Orb -->
+                                <div class="w-40 h-40 rounded-full bg-white/65 blur-2xl absolute -top-12 -right-12 pointer-events-none"></div>
+                                <div class="w-32 h-32 rounded-full bg-sky-400/25 blur-2xl absolute -bottom-10 -left-10 pointer-events-none"></div>
+
+                                <div class="relative z-10 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 rounded-xl bg-white/85 border border-sky-200/90 shadow-xs flex items-center justify-center text-sky-600">
+                                            <i data-lucide="radio" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-950">Monitor Jadwal Mengajar</h3>
+                                            <p id="v35LiveDayClock" class="text-[10.5px] text-sky-700 font-semibold">Jadwal Real-Time Hari Ini</p>
+                                        </div>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100/90 border border-emerald-300/80 text-emerald-800 text-[10px] font-black uppercase tracking-wider shadow-2xs">
+                                        <span class="relative flex h-2 w-2">
+                                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                        </span>
+                                        <span>LIVE</span>
+                                    </span>
+                                </div>
+
+                                <!-- Kelas yang Sedang Berlangsung Saat Ini -->
+                                <div class="relative z-10 p-3.5 rounded-2xl bg-white/75 backdrop-blur-xs border border-sky-200/90 shadow-xs space-y-1">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700">Sesi Kelas Berlangsung / Aktif:</span>
+                                    <h4 id="v35LiveCurrentClass" class="text-lg font-black text-slate-900 tracking-tight">Kelas 4 • PJOK (Fase B)</h4>
+                                    <p id="v35LiveCurrentTopic" class="text-[11px] text-slate-600 font-medium">Jam 1–4 (07.00–09.20) • Lapangan &amp; Ruang Kelas</p>
+                                </div>
+
+                                <!-- Grafik Garis Naik dengan Animasi Cahaya Berjalan -->
+                                <div class="relative z-10 pt-1">
+                                    <div class="flex items-center justify-between text-[10.5px] text-sky-900/85 font-semibold mb-1.5">
+                                        <span>Intensitas KBM &amp; Keaktifan Siswa</span>
+                                        <span id="v35KbmIntensityBadge" class="font-extrabold text-sky-800 bg-white/70 border border-sky-200/80 px-2 py-0.5 rounded-full">Memuat...</span>
+                                    </div>
+                                    <svg viewBox="0 0 240 60" class="w-full h-14 overflow-visible" aria-label="Grafik Intensitas KBM dan Keaktifan Siswa">
+                                        <defs>
+                                            <linearGradient id="v35CyanAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+                                                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.02"/>
+                                            </linearGradient>
+                                            <linearGradient id="v35BaseLineGrad" x1="0" y1="0" x2="1" y2="0">
+                                                <stop offset="0%" stop-color="#0284c7"/>
+                                                <stop offset="55%" stop-color="#0ea5e9"/>
+                                                <stop offset="100%" stop-color="#06b6d4"/>
+                                            </linearGradient>
+                                            <linearGradient id="v35LightBeamGrad" x1="0" y1="0" x2="1" y2="0">
+                                                <stop offset="0%" stop-color="#7dd3fc"/>
+                                                <stop offset="50%" stop-color="#ffffff"/>
+                                                <stop offset="100%" stop-color="#e0f2fe"/>
+                                            </linearGradient>
+                                            <filter id="v35SparkGlow" x="-40%" y="-40%" width="180%" height="180%">
+                                                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                                <feMerge>
+                                                    <feMergeNode in="blur"/>
+                                                    <feMergeNode in="SourceGraphic"/>
+                                                </feMerge>
+                                            </filter>
+                                        </defs>
+                                        <line x1="4" y1="18" x2="236" y2="18" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 4"></line>
+                                        <line x1="4" y1="38" x2="236" y2="38" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 4"></line>
+                                        <path id="v35KbmAreaPath" d="M 4 46 C 36 42, 54 24, 88 28 C 122 32, 146 12, 182 18 C 206 22, 220 8, 236 6 L 236 56 L 4 56 Z" fill="url(#v35CyanAreaGrad)"></path>
+                                        <path id="v35KbmGraphPath" class="v35-cyan-glow" d="M 4 46 C 36 42, 54 24, 88 28 C 122 32, 146 12, 182 18 C 206 22, 220 8, 236 6" fill="none" stroke="url(#v35BaseLineGrad)" stroke-width="3.2" stroke-linecap="round"></path>
+                                        <path id="v35KbmBeamGlowPath" class="v35-sparkline-beam-glow" pathLength="100" d="M 4 46 C 36 42, 54 24, 88 28 C 122 32, 146 12, 182 18 C 206 22, 220 8, 236 6" fill="none" stroke="#0ea5e9" stroke-width="8" stroke-linecap="round" opacity="0.78" filter="url(#v35SparkGlow)"></path>
+                                        <path id="v35KbmBeamCorePath" class="v35-sparkline-beam-core" pathLength="100" d="M 4 46 C 36 42, 54 24, 88 28 C 122 32, 146 12, 182 18 C 206 22, 220 8, 236 6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" filter="url(#v35SparkGlow)"></path>
+                                        <circle id="v35KbmMidDot" cx="182" cy="18" r="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"></circle>
+                                        <circle id="v35KbmPeakPulse" class="v35-sparkline-peak-pulse" cx="236" cy="6" r="8" fill="#38bdf8"></circle>
+                                        <circle id="v35KbmPeakDot" cx="236" cy="6" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.8"></circle>
+                                        <g class="v35-sparkline-orb" pointer-events="none">
+                                            <circle r="9" fill="#0ea5e9" opacity="0.52"></circle>
+                                            <circle r="4.8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" filter="url(#v35SparkGlow)"></circle>
+                                            <animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                                                <mpath href="#v35KbmGraphPath"></mpath>
+                                            </animateMotion>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <!-- Metrik Ringkas (JP Tersisa & Tugas Dinilai) -->
+                                <div class="relative z-10 grid grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3 rounded-xl bg-white/75 border border-sky-200/85 shadow-2xs">
+                                        <p class="text-[10px] font-bold uppercase text-sky-700/80">JP Tersisa</p>
+                                        <p id="v35MonitorJpRemaining" class="text-base font-black text-slate-900 mt-0.5">0 JP Hari Ini</p>
+                                        <p id="v35MonitorJpSub" class="text-[10px] text-sky-700 font-semibold mt-0.5">0 JP / Minggu</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/75 border border-sky-200/85 shadow-2xs">
+                                        <p class="text-[10px] font-bold uppercase text-sky-700/80">Tugas Dinilai</p>
+                                        <p id="v35MonitorGradedTasks" class="text-base font-black text-slate-900 mt-0.5">0/0 Siswa</p>
+                                        <p id="v35MonitorGradedSub" class="text-[10px] text-emerald-700 font-semibold mt-0.5">Menunggu data nilai</p>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10 flex items-center gap-2 pt-1 no-print">
+                                    <button type="button" onclick="switchTab('jadwal')" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-black text-xs shadow-md shadow-sky-500/25 transition cursor-pointer flex items-center justify-center gap-1.5">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                        <span>Buka Jadwal Lengkap</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 2. Bawah (Kartu Putih): Daftar Kelas Diampu dengan Avatar Kelas, Jumlah Siswa, & Akses Cepat ke Jurnal -->
+                            <div class="v35-animate-in v35-stagger-4 flex-1 flex flex-col justify-between bg-white rounded-2xl p-5 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] gap-3.5">
+                                <div class="space-y-3.5">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Daftar Kelas Diampu</h3>
+                                            <p class="text-[11px] text-slate-400">Akses cepat ke jurnal kelas &amp; presensi</p>
+                                        </div>
+                                        <button type="button" onclick="switchV35DashboardSubView('datakelas')" class="text-[11px] font-extrabold text-blue-600 hover:underline cursor-pointer">
+                                            Semua Kelas >
+                                        </button>
+                                    </div>
+
+                                    <div id="v35DaftarKelasDiampuList" class="space-y-2.5"></div>
+                                </div>
+
+                                <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] no-print">
+                                    <span class="text-slate-500 font-medium">Ingin mencatat kegiatan mengajar hari ini?</span>
+                                    <button type="button" onclick="switchTab('jurnal'); openJurnalModal();" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-extrabold cursor-pointer shrink-0">
+                                        + Isi Jurnal
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================================================= -->
+                    <!-- BLOK PENUH (12 KOLOM): JADWAL RAPAT & KALENDER    -->
+                    <!-- ================================================= -->
+                    <div id="v35DashboardAgendaRapatCard" class="v35-animate-in v35-stagger-4 bg-white rounded-2xl p-5 border border-slate-200/70 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">Jadwal Rapat &amp; Kalender Pendidikan</h3>
+                                    <span id="v35AgendaRapatCountBadge" class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 text-[10px] font-bold text-slate-700 shrink-0">0 Jadwal</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Pemberitahuan jadwal rapat resmi dari Admin Sekolah &amp; agenda kalender pendidikan terdekat</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500">Pemberitahuan Jadwal Rapat (Admin)</span>
+                                </div>
+                                <div id="v35DashboardRapatList" class="space-y-2.5"></div>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500">Kalender Pendidikan Terdekat</span>
+                                    <button type="button" onclick="switchTab('kalender')" class="text-[11px] font-bold text-blue-600 hover:underline cursor-pointer">
+                                        Lihat Semua &gt;
+                                    </button>
+                                </div>
+                                <div id="v35DashboardKaldikList" class="space-y-2.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================================================= -->
+                    <!-- BLOK PENUH (12 KOLOM): TOP 5 CAPAIAN NILAI (1–6)  -->
+                    <!-- ================================================= -->
+                    <div id="v35Top5FullWidthCard" class="v35-animate-in v35-stagger-4 bg-white rounded-2xl p-5 border border-slate-200/70 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                                    <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+                                    <span>Top 5 Capaian Nilai Tertinggi per Kelas (Kelas 1–6)</span>
+                                </h4>
+                                <p class="text-[11px] text-slate-400">Menampilkan 5 siswa dengan capaian nilai tertinggi pada masing-masing kelas</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1 no-print" id="top5ClassFilterBar">
+                                <button type="button" onclick="setTop5ClassFilter('ALL')" data-cls="ALL" class="top5-cls-btn px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-[#0B1437] text-white cursor-pointer">Semua Kelas (1–6)</button>
+                                <button type="button" onclick="setTop5ClassFilter('1')" data-cls="1" class="top5-cls-btn px-2 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Kls 1</button>
+                                <button type="button" onclick="setTop5ClassFilter('2')" data-cls="2" class="top5-cls-btn px-2 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Kls 2</button>
+                                <button type="button" onclick="setTop5ClassFilter('3')" data-cls="3" class="top5-cls-btn px-2 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Kls 3</button>
+                                <button type="button" onclick="setTop5ClassFilter('4')" data-cls="4" class="top5-cls-btn px-2 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Kls 4</button>
+                                <button type="button" onclick="setTop5ClassFilter('5')" data-cls="5" class="top5-cls-btn px-2 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Kls 5</button>
+                                <button type="button" onclick="setTop5ClassFilter('6')" data-cls="6" class="top5-cls-btn px-2 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Kls 6</button>
+                            </div>
+                        </div>
+                        <div id="topStudentsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- SUB-VIEW 2: PERANGKAT AJAR V35 (GRID KARTU MODUL & FILTER)-->
+                <!-- ========================================================= -->
+                <div id="v35SubView-perangkat" class="hidden space-y-5">
+                    <div class="v35-animate-in bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold uppercase tracking-wider">Repositori Perangkat Ajar Kurikulum Merdeka</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+                                Galeri <span class="font-serif-italic text-blue-700">Perangkat Ajar</span> &amp; Analisis CP
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Filter perangkat ajar berdasarkan Fase/Kelas, unduh langsung dalam format Word A4 ber-Kop Surat resmi, atau buat modul baru dengan Gemini AI.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="switchTab('kurikulum')" class="px-4 py-2.5 rounded-xl bg-[#0B1437] hover:bg-blue-800 text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-sm cursor-pointer">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                                <span>+ Buat Modul di Studio AI</span>
+                            </button>
+                            <button type="button" onclick="switchV35DashboardSubView('overview')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                                ← Kembali ke Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bar Filter Fase / Kelas -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200/60">
+                        <div class="flex flex-wrap items-center gap-1.5" id="v35PerangkatFaseFilterBar">
+                            <button type="button" onclick="setV35PerangkatFilter('ALL')" data-fase="ALL" class="v35-fase-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#0B1437] text-white cursor-pointer">Semua Fase &amp; Kelas</button>
+                            <button type="button" onclick="setV35PerangkatFilter('Fase A')" data-fase="Fase A" class="v35-fase-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Fase A (Kelas 1–2)</button>
+                            <button type="button" onclick="setV35PerangkatFilter('Fase B')" data-fase="Fase B" class="v35-fase-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Fase B (Kelas 3–4)</button>
+                            <button type="button" onclick="setV35PerangkatFilter('Fase C')" data-fase="Fase C" class="v35-fase-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Fase C (Kelas 5–6)</button>
+                        </div>
+                        <span id="v35PerangkatCountInfo" class="text-xs font-bold text-slate-500">Menampilkan semua perangkat ajar</span>
+                    </div>
+
+                    <!-- Grid Kartu Modul Ajar -->
+                    <div id="v35PerangkatCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- SUB-VIEW 3: DATA KELAS V35 (KARTU RINGKASAN + PROGRESS)   -->
+                <!-- ========================================================= -->
+                <div id="v35SubView-datakelas" class="hidden space-y-5">
+                    <div class="v35-animate-in bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/60 shadow-[0_4px_20px_-2px_rgba(11,20,55,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">Direktori Rombongan Belajar</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+                                Ringkasan <span class="font-serif-italic text-blue-700">Data Kelas</span> &amp; Progres KBM
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Pantau jumlah siswa (L/P), persentase kehadiran, dan ketuntasan nilai KKTP per kelas.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="clearAllClassesStudents()" class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i> Kosongkan Semua Kelas
+                            </button>
+                            <button type="button" onclick="switchV35DashboardSubView('overview')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                                ← Kembali ke Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grid Kartu Ringkasan Tiap Kelas Lengkap dengan Progress Bar -->
+                    <div id="v35DataKelasCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                </div>
+
+            </section>

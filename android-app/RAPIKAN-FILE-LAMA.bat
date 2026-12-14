@@ -21,6 +21,7 @@ for %%F in (
     "..\scripts\generate-mobile-icons.mjs"
     "..\scripts\prepare-mobile-www.mjs"
     "..\scripts\patch-mobile-permissions.mjs"
+    "..\GENERATOR-LISENSI-SEKOLAH.html"
 ) do (
     if exist %%F (
         del /F /Q %%F >nul 2>nul

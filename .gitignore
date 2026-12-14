@@ -8,6 +8,7 @@ android-app/env.config.js
 
 # Kredensial Google Apps Script, alat generator lisensi & Clasp pribadi (tidak ikut di-upload ke GitHub)
 GENERATOR-LISENSI-SEKOLAH.html
+android-app/GENERATOR-LISENSI-SEKOLAH.html
 apps-script/.clasp.json
 .clasprc.json
 **/.clasprc.json
@@ -36,6 +37,19 @@ android-app/www/
 android-app/android/
 android-app/ios/
 
+# Proyek Vite modular & artefak build produksi
+siguru-vite/node_modules/
+siguru-vite/dist/
+siguru-vite/public/env.config.js
+
+# Backend Rust & database SQLite lokal
+siguru-rust-backend/target/
+siguru-rust-backend/data/
+siguru-rust-backend/.env
+
+# Arsip file monolit & skrip lama (hanya cadangan lokal)
+_arsip_lama/
+
 # Duplikat file mobile versi lama di folder utama (sudah dipindahkan ke android-app/)
 /package.json
 /package-lock.json
@@ -52,3 +66,8 @@ android-app/ios/
 _chk_*.js
 _chk_*.mjs
 inbox-kanal.json
+
+# File sistem tak sengaja (PowerShell > nul pada Windows) & log server
+nul
+**/nul
+server-last.log

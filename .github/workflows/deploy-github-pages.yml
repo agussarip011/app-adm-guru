@@ -30,11 +30,18 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Prepare offline www bundle & PNG icons
-        run: node android-app/scripts/prepare-mobile-www.mjs
+      - name: Install & Build SI-GURU Vite
+        working-directory: siguru-vite
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm run build
 
-      - name: Add .nojekyll for GitHub Pages
-        run: touch android-app/www/.nojekyll
+      - name: Add .nojekyll & env.config.js fallback for GitHub Pages
+        run: |
+          touch siguru-vite/dist/.nojekyll
+          if [ ! -f siguru-vite/dist/env.config.js ]; then
+            echo 'window.SIGURU_ENV = window.SIGURU_ENV || {};' > siguru-vite/dist/env.config.js
+          fi
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -42,7 +49,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: android-app/www
+          path: siguru-vite/dist
 
       - name: Deploy to GitHub Pages
         id: deployment

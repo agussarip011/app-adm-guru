@@ -1,0 +1,372 @@
+            <!-- ============================================================= -->
+            <!-- TAB 2C: BUKU INDUK REGISTER PESERTA DIDIK (3 LEMBAR KUMER)   -->
+            <!-- ============================================================= -->
+            <section id="tab-buku-induk" class="tab-section hidden space-y-4">
+                <div class="dash-card p-4 sm:p-5 space-y-4 no-print">
+                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 border border-teal-200">Buku Induk Register Peserta Didik • Kurikulum Merdeka SD</span>
+                                <span id="biTotalScopeBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">0 Siswa</span>
+                                <span id="biStudentProgressBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Kelengkapan: 0%</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Buku Induk Otomatis — Semua Siswa &amp; Per Kelas (Terintegrasi Dapodik, Nilai, Absensi &amp; Foto 3×4)</h3>
+                            <p class="text-xs text-slate-500">Pilih <b>Semua Siswa (Kelas 1–6)</b> atau filter <b>Per Kelas</b>. Klik siswa di daftar untuk membuka 3 lembar Buku Induk, atau gunakan fitur Auto-Isi, Impor Biodata Excel, Upload Nilai, dan Impor Foto Massal.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="syncBukuIndukFromAppData('current')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer" title="Sinkronkan data biodata &amp; nilai aplikasi ke Buku Induk siswa aktif">
+                                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Auto-Isi Siswa Ini
+                            </button>
+                            <button type="button" onclick="syncBukuIndukFromAppData('scope')" id="btnBiAutoSyncScope" class="px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer" title="Sinkronkan seluruh siswa pada cakupan kelas yang dipilih">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Auto-Isi Cakupan Aktif
+                            </button>
+                            <button type="button" onclick="syncBukuIndukFromAppData('all')" class="px-3 py-2 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer" title="Sinkronkan seluruh siswa Kelas 1 sampai Kelas 6 sekaligus">
+                                <i data-lucide="users" class="w-3.5 h-3.5"></i> Auto-Isi Semua (Kls 1–6)
+                            </button>
+                            <button type="button" onclick="openBiBioImportModal()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Template &amp; Impor Biodata
+                            </button>
+                            <button type="button" onclick="openBiGradeImportModal()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Template &amp; Upload Nilai
+                            </button>
+                            <button type="button" onclick="openBiPhotoImportModal()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="images" class="w-3.5 h-3.5"></i> Impor Foto Massal (3×4)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bar Filter Cepat: Semua Siswa & Per Kelas + Tombol Kontrol Buku Induk -->
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span class="font-extrabold text-slate-700">Pilih Cakupan Buku Induk (Semua Siswa atau Per Kelas):</span>
+                            <button type="button" onclick="toggleBiRosterPanel()" id="btnToggleBiRoster" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] cursor-pointer">
+                                Sembunyikan Daftar Siswa ▲
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <div id="biScopePillsBar" class="flex flex-wrap gap-1.5"></div>
+                                <button type="button" id="btnBiModeKontrol" onclick="toggleBiKontrolView()" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 shadow-2xs">
+                                    <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                    <span>Kontrol Buku Induk (Excel)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="biMainControlsWrap" class="space-y-4">
+                    <!-- Info Jika Masih Data Contoh Bawaan -->
+                    <div id="biDemoNoticeBanner" class="hidden rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+                        <span>⚠️ Data siswa saat ini masih menggunakan <b>data contoh bawaan (5 siswa/kelas)</b>. Agar seluruh siswa sekolah Anda muncul otomatis di Buku Induk, impor data dari <b>Menu Data Siswa</b> atau <b>Admin → Ambil Data Dapodik</b>.</span>
+                    </div>
+
+                    <!-- Navigator Kelas, Siswa, Kertas & Cetak/Word -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center bg-slate-50 p-3 rounded-2xl border border-slate-200/80 text-xs">
+                        <div class="lg:col-span-3">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Cakupan Kelas / Alumni</label>
+                            <select id="biClassSelect" onchange="handleBiClassChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-extrabold text-slate-800 cursor-pointer">
+                                <option value="ALL">Semua Siswa (Kelas 1–6)</option>
+                                <option value="1">Kelas 1</option>
+                                <option value="2">Kelas 2</option>
+                                <option value="3">Kelas 3</option>
+                                <option value="4">Kelas 4</option>
+                                <option value="5">Kelas 5</option>
+                                <option value="6">Kelas 6</option>
+                                <option value="LULUS">Alumni Lulusan</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-3">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Cari Nama / NIS / NISN</label>
+                            <input type="text" id="biStudentSearchInput" oninput="renderBukuIndukModule()" placeholder="Ketik nama / NISN siswa..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:border-teal-600">
+                        </div>
+                        <div class="lg:col-span-4">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Siswa Aktif (<span id="biStudentPositionInfo">0 / 0</span>)</label>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="stepBiStudent(-1)" class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 font-extrabold text-slate-700 cursor-pointer" title="Siswa Sebelumnya">◀</button>
+                                <select id="biStudentSelect" onchange="handleBiStudentSelect()" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 cursor-pointer"></select>
+                                <button type="button" onclick="stepBiStudent(1)" class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 font-extrabold text-slate-700 cursor-pointer" title="Siswa Berikutnya">▶</button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Ukuran Kertas</label>
+                            <select id="biPaperSizeSelect" onchange="changeBiPaperSize()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 cursor-pointer">
+                                <option value="F4" selected>F4 (215×330mm)</option>
+                                <option value="A4">A4 (210×297mm)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Seluruh Siswa Sesuai Cakupan (Semua Siswa / Per Kelas) -->
+                    <div id="biRosterPanel" class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span id="biRosterSummaryText" class="font-extrabold text-slate-700">Daftar Buku Induk Siswa</span>
+                            <span class="text-[11px] text-slate-500">Klik nama siswa untuk langsung membuka &amp; mengedit 3 lembar Buku Induk di bawah</span>
+                        </div>
+                        <div class="max-h-64 overflow-y-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead class="bg-slate-100 text-slate-700 sticky top-0 z-10 text-[11px]">
+                                    <tr>
+                                        <th class="py-2 px-2.5 text-center w-10">No</th>
+                                        <th class="py-2 px-2.5">Nama Lengkap Siswa</th>
+                                        <th class="py-2 px-2.5 text-center w-20">Kelas</th>
+                                        <th class="py-2 px-2.5 w-36">NIS / NISN</th>
+                                        <th class="py-2 px-2.5 text-center w-24">Foto 3×4</th>
+                                        <th class="py-2 px-2.5 text-center w-24">Nilai</th>
+                                        <th class="py-2 px-2.5 text-center w-24">Lengkap</th>
+                                        <th class="py-2 px-2.5 text-center w-32">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="biRosterTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Filter Lembar & Tombol Cetak / Unduh -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                            <button type="button" onclick="setBiLembarFilter('ALL')" id="btnBiLembarAll" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-extrabold cursor-pointer">Semua (3 Lembar)</button>
+                            <button type="button" onclick="setBiLembarFilter('1')" id="btnBiLembar1" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Lembar 1: Identitas</button>
+                            <button type="button" onclick="setBiLembarFilter('2')" id="btnBiLembar2" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Lembar 2: Nilai &amp; P5</button>
+                            <button type="button" onclick="setBiLembarFilter('3')" id="btnBiLembar3" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Lembar 3: Lulus &amp; Sah</button>
+                            <span id="biQuickStatusBadges" class="ml-1 flex flex-wrap items-center gap-1.5"></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <button type="button" onclick="printBukuInduk('single')" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-xs">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / PDF Siswa Ini
+                            </button>
+                            <button type="button" onclick="printBukuInduk('scope')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs">
+                                <i data-lucide="layers" class="w-3.5 h-3.5"></i> <span id="btnBiPrintScopeLabel">Cetak / PDF Cakupan Aktif</span>
+                            </button>
+                            <button type="button" onclick="exportBukuIndukToWord('single')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-xs">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Word (.doc) Siswa Ini
+                            </button>
+                            <button type="button" onclick="exportBukuIndukToWord('scope')" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs">
+                                <i data-lucide="folder-down" class="w-3.5 h-3.5"></i> <span id="btnBiWordScopeLabel">Word (.doc) Cakupan Aktif</span>
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="biSinglePhotoInput" accept="image/*" onchange="handleBiSinglePhotoFile(event)" class="hidden">
+                    </div>
+                </div>
+
+                <!-- Pratinjau & Editor Interaktif Dokumen Buku Induk -->
+                <div id="biDocumentCanvas" class="bi-doc-wrap"></div>
+
+                <!-- ========================================================= -->
+                <!-- FORMAT KONTROL BUKU INDUK PESERTA DIDIK & GENERATOR EXCEL -->
+                <!-- ========================================================= -->
+                <div id="kbi_section" class="hidden dash-card p-5 space-y-5 border-t-4 border-indigo-700 no-print">
+                    <!-- Header -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">Administrasi Kesiswaan Kurikulum Merdeka • 3 Sheet Excel + Rumus Otomatis</span>
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Tersinkron Otomatis dengan Buku Induk</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Format Kontrol Buku Induk Peserta Didik &amp; Generator Excel (.xlsx)</h3>
+                            <p class="text-xs text-slate-500">Instrumen kontrol kelengkapan pengisian Buku Induk (Identitas, Data Ortu, Pasfoto, Cap 3 Jari, Nilai Rapor, TTD Kepsek), kontrol register NIS, dan audit silang Dapodik.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="syncKontrolBukuIndukIdentity(true); renderKontrolBukuIndukSection(); showToast('Identitas &amp; status kelengkapan Kontrol Buku Induk disinkronkan ulang.');" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkron Ulang Profil
+                            </button>
+                            <button id="kbi_btn_download_excel" type="button" onclick="exportKontrolBukuIndukExcel()" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-[0.98] text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-sm transition cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                <span>Unduh Kontrol Buku Induk (.xlsx)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel 1: Identitas Satuan Pendidikan & Periode Kontrol -->
+                    <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="text-xs font-extrabold text-slate-800">1. Identitas Satuan Pendidikan &amp; Periode Kontrol (Otomatis dari Profil Sekolah)</p>
+                            <span id="kbi_badge_jenjang" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">SD / MI (Fase A, B, C)</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                            <div>
+                                <label for="kbi_input_jenjang" class="block text-[11px] font-bold text-slate-700 mb-1">Jenjang Pendidikan</label>
+                                <select id="kbi_input_jenjang" onchange="renderKontrolBukuIndukSection()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold text-slate-800 focus:border-indigo-500 focus:outline-none cursor-pointer">
+                                    <option value="SD" selected>SD / MI (Fase A, B, C)</option>
+                                    <option value="PAUD">PAUD / TK (Fase Fondasi)</option>
+                                    <option value="SMP">SMP / MTs (Fase D)</option>
+                                    <option value="SMA">SMA / MA (Fase E &amp; F)</option>
+                                    <option value="SMK">SMK / MAK (Fase E &amp; F)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="kbi_input_sekolah" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Satuan Pendidikan</label>
+                                <input id="kbi_input_sekolah" type="text" value="" placeholder="Otomatis dari Profil Sekolah" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kbi_input_npsn" class="block text-[11px] font-bold text-slate-700 mb-1">NPSN</label>
+                                <input id="kbi_input_npsn" type="text" value="" placeholder="NPSN Sekolah" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kbi_input_ta" class="block text-[11px] font-bold text-slate-700 mb-1">Tahun Ajaran / Semester</label>
+                                <input id="kbi_input_ta" type="text" value="" placeholder="2026 / 2027 (Ganjil)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kbi_input_jilid" class="block text-[11px] font-bold text-slate-700 mb-1">Nomor Buku / Jilid Induk</label>
+                                <input id="kbi_input_jilid" type="text" value="" placeholder="Buku Induk Jilid I" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kbi_input_kota" class="block text-[11px] font-bold text-slate-700 mb-1">Kota / Tanggal Pemeriksaan</label>
+                                <input id="kbi_input_kota" type="text" value="" placeholder="Kabupaten / Bulan Tahun" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kbi_input_kepsek" class="block text-[11px] font-bold text-slate-700 mb-1">Kepala Satuan Pendidikan</label>
+                                <input id="kbi_input_kepsek" type="text" value="" placeholder="Nama Kepala Sekolah" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kbi_input_petugas" class="block text-[11px] font-bold text-slate-700 mb-1">Petugas Buku Induk / TU</label>
+                                <input id="kbi_input_petugas" type="text" value="" placeholder="Nama Petugas / Operator" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Statistik Kontrol -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200">
+                            <p class="text-[11px] font-bold text-slate-500">Total Tercatat di Kontrol</p>
+                            <p id="kbi_stat_total" class="text-2xl font-black text-slate-900 mt-0.5">0</p>
+                        </div>
+                        <div class="rounded-xl p-3.5 bg-emerald-50/70 border border-emerald-200">
+                            <p class="text-[11px] font-bold text-emerald-800">Berkas Induk Lengkap (100%)</p>
+                            <p id="kbi_stat_lengkap" class="text-2xl font-black text-emerald-700 mt-0.5">0</p>
+                        </div>
+                        <div class="rounded-xl p-3.5 bg-amber-50/70 border border-amber-200">
+                            <p class="text-[11px] font-bold text-amber-800">Perlu Dilengkapi</p>
+                            <p id="kbi_stat_kurang" class="text-2xl font-black text-amber-700 mt-0.5">0</p>
+                        </div>
+                        <div class="rounded-xl p-3.5 bg-indigo-50/70 border border-indigo-200">
+                            <p class="text-[11px] font-bold text-indigo-800">Rata-rata Kelengkapan</p>
+                            <p id="kbi_stat_persen" class="text-2xl font-black text-indigo-700 mt-0.5">0%</p>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3 Sheet Excel -->
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 px-3 pt-2.5 border-b border-slate-200">
+                            <div class="flex flex-wrap gap-1.5" role="tablist">
+                                <button type="button" data-kbi-tab="kbi_tab_kelengkapan" onclick="switchKontrolBukuIndukTab('kbi_tab_kelengkapan')" class="kbi-tab-btn px-3.5 py-2 text-xs font-bold rounded-t-xl bg-white text-indigo-700 border-t border-x border-slate-200 -mb-px cursor-pointer transition">
+                                    Sheet 1: Kontrol_Kelengkapan
+                                </button>
+                                <button type="button" data-kbi-tab="kbi_tab_register" onclick="switchKontrolBukuIndukTab('kbi_tab_register')" class="kbi-tab-btn px-3.5 py-2 text-xs font-semibold rounded-t-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 cursor-pointer transition">
+                                    Sheet 2: Rekap_Register_NIS
+                                </button>
+                                <button type="button" data-kbi-tab="kbi_tab_audit" onclick="switchKontrolBukuIndukTab('kbi_tab_audit')" class="kbi-tab-btn px-3.5 py-2 text-xs font-semibold rounded-t-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 cursor-pointer transition">
+                                    Sheet 3: Audit_&amp;_Pengesahan
+                                </button>
+                            </div>
+                            <span class="text-[11px] text-slate-500 pb-2 hidden md:inline">
+                                Klik tanda centang (✓/✗) untuk memperbarui status, atau klik nama siswa untuk membuka Buku Induknya di atas.
+                            </span>
+                        </div>
+
+                        <!-- TAB 1: KONTROL KELENGKAPAN PER SISWA -->
+                        <div id="kbi_tab_kelengkapan" class="kbi-tab-panel p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="relative w-full sm:w-72">
+                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input type="text" id="kbi_search_input" oninput="renderKontrolBukuIndukSection()" placeholder="Filter nama, NIS, NISN, atau kelas..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:border-indigo-600">
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500">Diurutkan otomatis berdasarkan Nomor Induk Siswa (NIS)</span>
+                            </div>
+
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[440px] overflow-y-auto">
+                                <table class="min-w-full text-xs border-collapse">
+                                    <thead class="bg-indigo-800 text-white sticky top-0 z-10">
+                                        <tr>
+                                            <th rowspan="2" class="border border-indigo-700 px-2 py-2 w-9 text-center">No</th>
+                                            <th rowspan="2" class="border border-indigo-700 px-2 py-2 text-center">NIS</th>
+                                            <th rowspan="2" class="border border-indigo-700 px-2 py-2 text-center">NISN</th>
+                                            <th rowspan="2" class="border border-indigo-700 px-3 py-2 text-left min-w-[170px]">Nama Lengkap Peserta Didik</th>
+                                            <th rowspan="2" class="border border-indigo-700 px-2 py-2 text-center">L/P</th>
+                                            <th rowspan="2" class="border border-indigo-700 px-2 py-2 text-center whitespace-nowrap">Kelas / Fase</th>
+                                            <th rowspan="2" class="border border-indigo-700 px-2 py-2 text-center">Hal. Induk</th>
+                                            <th colspan="6" class="border border-indigo-700 px-2 py-1.5 text-center bg-indigo-900">Komponen Kelengkapan Buku Induk (Klik untuk Ubah)</th>
+                                            <th rowspan="2" class="border border-indigo-700 px-2 py-2 text-center bg-indigo-950">Status</th>
+                                        </tr>
+                                        <tr class="bg-indigo-700 text-[11px]">
+                                            <th class="border border-indigo-600 px-2 py-1.5 text-center" title="Biodata Siswa, NIK & Akta Sesuai Dapodik">Identitas &amp; NIK</th>
+                                            <th class="border border-indigo-600 px-2 py-1.5 text-center" title="Data Ayah, Ibu, Wali & Alamat">Data Ortu</th>
+                                            <th class="border border-indigo-600 px-2 py-1.5 text-center" title="Pasfoto Resmi Saat Masuk/Keluar">Pasfoto</th>
+                                            <th class="border border-indigo-600 px-2 py-1.5 text-center" title="Cap Tiga Jari & Tanda Tangan">Cap Jari</th>
+                                            <th class="border border-indigo-600 px-2 py-1.5 text-center" title="Lembar Nilai Rapor Kurikulum Merdeka per Fase">Nilai / Rapor</th>
+                                            <th class="border border-indigo-600 px-2 py-1.5 text-center" title="Pengesahan Tanda Tangan Kepala Sekolah & Stempel">TTD Kepsek</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kbi_tbody_kelengkapan" class="bg-white divide-y divide-slate-100"></tbody>
+                                    <tfoot id="kbi_tfoot_kelengkapan" class="bg-slate-800 text-white font-semibold sticky bottom-0 z-10"></tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: REKAP REGISTER NIS & MUTASI -->
+                        <div id="kbi_tab_register" class="kbi-tab-panel hidden p-4 space-y-3">
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Sheet 2: Kontrol Penomoran Register Induk (NIS) per Kelas / Fase</h4>
+                                <p class="text-[11px] text-slate-500">Memastikan tidak ada Nomor Induk Sekolah (NIS) ganda, terlewat, atau selisih dengan jumlah peserta didik di Buku Induk &amp; Dapodik.</p>
+                            </div>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="min-w-full text-xs border-collapse">
+                                    <thead class="bg-slate-800 text-white">
+                                        <tr>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">No</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-left">Kelas &amp; Fase Kurikulum Merdeka</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">Rentang NIS Tercatat</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">Jml L</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">Jml P</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">Total Aktif Induk</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">Mutasi / Lulus</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">Lengkap 100%</th>
+                                            <th class="border border-slate-700 px-3 py-2.5 text-center">Belum Lengkap</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kbi_tbody_register" class="bg-white"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: AUDIT SILANG & PENGESAHAN -->
+                        <div id="kbi_tab_audit" class="kbi-tab-panel hidden p-4 space-y-4">
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Sheet 3: Audit Silang Buku Induk &amp; Berita Acara Pemeriksaan</h4>
+                                <p class="text-[11px] text-slate-500">Di dalam file Excel, kolom <b>Status Sinkronisasi</b> memakai rumus otomatis <code>IF</code> untuk mendeteksi selisih antara Buku Induk, Buku Klaper, Mutasi, dan Dapodik.</p>
+                            </div>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="min-w-full text-xs border-collapse">
+                                    <thead class="bg-slate-100 text-slate-700 font-bold">
+                                        <tr>
+                                            <th class="border border-slate-200 px-3 py-2.5 text-center w-10">No</th>
+                                            <th class="border border-slate-200 px-3 py-2.5 text-left">Dokumen Administrasi Pembanding</th>
+                                            <th class="border border-slate-200 px-3 py-2.5 text-center w-24">Laki-Laki</th>
+                                            <th class="border border-slate-200 px-3 py-2.5 text-center w-24">Perempuan</th>
+                                            <th class="border border-slate-200 px-3 py-2.5 text-center w-24">Total</th>
+                                            <th class="border border-slate-200 px-3 py-2.5 text-center w-40">Status Audit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kbi_tbody_audit" class="bg-white"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <label for="kbi_input_catatan_audit" class="block text-xs font-bold text-slate-700 mb-2">Catatan Temuan / Tindak Lanjut Pemeriksaan Buku Induk (Tercetak di Sheet 3 Excel)</label>
+                                <textarea id="kbi_input_catatan_audit" rows="3" class="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs focus:border-indigo-500 focus:outline-none">1. Seluruh nomor induk (NIS) telah diurutkan tanpa nomor ganda dan sinkron dengan NISN pada Dapodik.
+2. Peserta didik yang belum melengkapi pasfoto dan cap tiga jari agar segera ditindaklanjuti oleh wali kelas maksimal akhir semester.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Singkat -->
+                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-950">
+                        <h4 class="font-extrabold mb-1">Ketentuan Pengisian &amp; Kontrol Buku Induk (Kurikulum Merdeka)</h4>
+                        <ul class="list-disc list-inside space-y-0.5 text-indigo-900">
+                            <li><b>Tersinkron Otomatis:</b> Status <i>Identitas &amp; NIK</i>, <i>Data Ortu</i>, <i>Pasfoto</i>, dan <i>Nilai Rapor</i> terdeteksi langsung dari isian Buku Induk masing-masing siswa di atas, dan tetap bisa ditandai manual lewat tombol <code>✓</code>/<code>✗</code>.</li>
+                            <li><b>Berurutan Berdasarkan NIS:</b> Kontrol Buku Induk disusun berurutan berdasarkan Nomor Induk Sekolah (NIS) dan nomor halaman Buku Induk.</li>
+                            <li><b>Rumus Otomatis di Excel:</b> Kolom <b>Skor (%)</b> dan <b>Status (LENGKAP / BELUM)</b> di file <code>.xlsx</code> otomatis menghitung ulang memakai rumus <code>COUNTIF</code> dan <code>IF</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>

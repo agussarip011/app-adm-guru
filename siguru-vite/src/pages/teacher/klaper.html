@@ -1,0 +1,335 @@
+            <!-- ============================================================= -->
+            <!-- TAB 2B: BUKU KLAPER SISWA (URUT ABJAD A–Z & RIWAYAT NAIK KLS) -->
+            <!-- ============================================================= -->
+            <section id="tab-klaper" class="tab-section hidden space-y-5">
+                <div class="dash-card p-5 space-y-4">
+                    <!-- Header & Tombol Aksi Buku Klaper -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">Buku Induk &amp; Klaper Peserta Didik (A–Z)</span>
+                                <span id="klaperTotalBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Total: 0 Siswa</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Buku Klaper Siswa Sesuai Abjad (A s.d. Z) &amp; Riwayat Tanggal Naik Kelas (Kelas 1–6)</h3>
+                            <p class="text-xs text-slate-500">Mengelompokkan seluruh siswa berdasarkan huruf awal nama (A–Z), lengkap dengan 2 kolom Kelahiran (Tempat &amp; Tanggal Lahir), 2 kolom Orang Tua (Ayah &amp; Ibu), serta 6 kolom Tanggal Naik Kelas (Kelas 1–6).</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button type="button" onclick="openNaikKelasModal()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i> Proses Naik Kelas &amp; Sinkron Klaper
+                            </button>
+                            <button type="button" onclick="exportKlaperToExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Download Klaper Excel Rapi (.xlsx)
+                            </button>
+                            <button type="button" onclick="downloadMultiPagePdf('klaper')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Download / Cetak PDF (Semua Halaman)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Menu Pemisah: Buku Klaper Siswa Aktif (Kelas 1-6) vs Menu Khusus Alumni -->
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-100/90 p-2 rounded-2xl border border-slate-200 no-print">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btnKlaperModeAktif" onclick="setKlaperMainMode('AKTIF')" class="px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer bg-[#0b1536] text-white shadow-sm">
+                                <i data-lucide="users" class="w-4 h-4 text-sky-400"></i>
+                                <span>Buku Klaper Siswa Aktif (Kelas 1–6)</span>
+                                <span id="klaperActiveStudentsCountBadge" class="px-2 py-0.5 rounded-full text-[10px] bg-sky-500/25 text-sky-200 font-black">0 Siswa</span>
+                            </button>
+                            <button type="button" id="btnKlaperModeAlumni" onclick="setKlaperMainMode('ALUMNI')" class="px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer bg-white hover:bg-amber-50 text-slate-700 border border-slate-200">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-600"></i>
+                                <span>Menu Alumni (Lulusan Kelas 6)</span>
+                                <span id="klaperAlumniCountBadge" class="px-2 py-0.5 rounded-full text-[10px] bg-amber-100 text-amber-800 font-black">0 Alumni</span>
+                            </button>
+                            <button type="button" id="btnKlaperModeKontrol" onclick="setKlaperMainMode('KONTROL')" class="px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Kontrol Klaper (A–Z &amp; Excel)</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-black">3 Sheet</span>
+                            </button>
+                        </div>
+                        <span id="klaperSubModeHint" class="text-[11px] font-semibold text-slate-600 px-2">
+                            📌 Siswa aktif Kelas 1–6 dipisahkan dari daftar Alumni Lulusan Kelas 6.
+                        </span>
+                    </div>
+
+                    <div id="klaperMainListWrap" class="space-y-4">
+                    <!-- Panel Khusus Menu Alumni: Tombol Tahun Kelulusan untuk Mengecek Lulusan Terdahulu -->
+                    <div id="klaperAlumniYearPanel" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50/70 to-yellow-50 border-2 border-amber-200/90 space-y-3 no-print">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-amber-200/70 pb-2.5">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-black uppercase tracking-wider">Menu Khusus Alumni Kelas 6</span>
+                                    <span id="klaperActiveGradYearLabel" class="text-[11px] font-extrabold text-amber-900">Menampilkan: Semua Tahun Kelulusan</span>
+                                </div>
+                                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">Pilih Tombol Tahun Kelulusan untuk Mengecek Lulusan Alumni Terdahulu</h4>
+                                <p class="text-[11px] text-slate-600">Klik tombol tahun kelulusan di bawah untuk memfilter daftar alumni per angkatan/tahun lulus, atau tambahkan arsip alumni lulusan terdahulu.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="openAddPastAlumniModal()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Input Alumni Lulusan Terdahulu
+                                </button>
+                                <button type="button" onclick="openNaikKelasModal('6')" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Luluskan Siswa Kelas 6
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-extrabold text-amber-950 block">Tombol Tahun Kelulusan Alumni:</span>
+                            <div id="klaperAlumniYearButtons" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Kelas, Mode Abjad, & Pencarian -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-xs no-print">
+                        <div class="md:col-span-4 flex items-center gap-2">
+                            <label class="font-extrabold text-slate-700 shrink-0">Cakupan Klaper:</label>
+                            <select id="klaperClassFilter" onchange="handleKlaperClassFilterChange(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-extrabold text-slate-800 cursor-pointer">
+                                <option value="ALL">Semua Kelas Aktif (Kelas 1–6 • Tanpa Alumni)</option>
+                                <option value="1">Khusus Kelas 1</option>
+                                <option value="2">Khusus Kelas 2</option>
+                                <option value="3">Khusus Kelas 3</option>
+                                <option value="4">Khusus Kelas 4</option>
+                                <option value="5">Khusus Kelas 5</option>
+                                <option value="6">Khusus Kelas 6</option>
+                                <option value="LULUS">🎓 Menu Alumni (Lulusan Kelas 6)</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-4 flex items-center gap-2">
+                            <label class="font-extrabold text-slate-700 shrink-0">Mode Abjad:</label>
+                            <select id="klaperEmptyLetterMode" onchange="renderKlaperModule()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-800 cursor-pointer">
+                                <option value="TERISI">Tampilkan Abjad yang Ada Siswanya</option>
+                                <option value="SEMUA_AZ">Tampilkan Semua Kolom Huruf A s.d. Z Lengkap</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-4 relative">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="klaperSearchInput" oninput="handleKlaperSearchInput()" placeholder="Cari nama siswa (atau NIS/NISN)..." class="w-full pl-8 pr-8 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:border-sky-600">
+                            <button type="button" id="btnClearKlaperSearch" onclick="clearKlaperSearch()" title="Hapus pencarian" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[11px] font-black items-center justify-center cursor-pointer leading-none">×</button>
+                        </div>
+                    </div>
+
+                    <!-- Indeks Navigasi Abjad Cepat (A s.d. Z) -->
+                    <div class="space-y-1.5 no-print">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="font-extrabold text-slate-700">Pilih Indeks Huruf Awal Nama Siswa (A – Z):</span>
+                            <span id="klaperActiveLetterInfo" class="font-bold text-sky-700">Menampilkan: Semua Huruf (A–Z)</span>
+                        </div>
+                        <div id="klaperAlphabetBar" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <!-- Ringkasan Statistik Cepat per Abjad & Jenis Kelamin -->
+                    <div id="klaperSummaryStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+
+                    <!-- Container Tabel Buku Klaper A–Z -->
+                    <div id="klaperTablesContainer" class="space-y-5"></div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- BUKU KONTROL KLAPER & GENERATOR EXCEL (.XLSX) TERINTEGRASI -->
+                <!-- ========================================================= -->
+                <div id="kk_section" class="hidden dash-card p-5 space-y-5 border-t-4 border-emerald-600">
+                    <!-- Header -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Kurikulum Merdeka &amp; Dapodik • 3 Sheet + Rumus Otomatis</span>
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Tersinkron Otomatis dengan Buku Klaper</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Buku Kontrol Klaper &amp; Generator Excel (.xlsx)</h3>
+                            <p class="text-xs text-slate-500">Rekapitulasi kontrol jumlah peserta didik aktif per abjad (A–Z) &amp; per kelas/fase, lengkap dengan audit sinkronisasi dan ekspor 3 sheet Excel berumus <code>COUNTIFS</code>, <code>SUM</code>, <code>IF</code>.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+                            <button type="button" onclick="syncKontrolKlaperIdentityFromProfile(true); renderKontrolKlaperSection(); showToast('Identitas &amp; data siswa Buku Kontrol Klaper disinkronkan ulang.', 'success');" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkron Ulang Profil
+                            </button>
+                            <button id="kk_btn_download_excel" type="button" onclick="exportKontrolKlaperExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-sm transition cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                <span>Unduh Buku Kontrol Klaper (.xlsx)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Identitas Sekolah & Jenjang untuk Header Excel -->
+                    <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-3 no-print">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="text-xs font-extrabold text-slate-800">1. Pengaturan Jenjang &amp; Identitas Satuan Pendidikan (Otomatis dari Profil Sekolah)</p>
+                            <span id="kk_badge_jenjang" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SD / MI (Fase A, B, C)</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                            <div>
+                                <label for="kk_input_jenjang" class="block text-[11px] font-bold text-slate-700 mb-1">Jenjang Pendidikan</label>
+                                <select id="kk_input_jenjang" onchange="renderKontrolKlaperSection()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold text-slate-800 focus:border-emerald-500 focus:outline-none cursor-pointer">
+                                    <option value="SD" selected>SD / MI (Fase A, B, C)</option>
+                                    <option value="PAUD">PAUD / TK (Fase Fondasi)</option>
+                                    <option value="SMP">SMP / MTs (Fase D)</option>
+                                    <option value="SMA">SMA / MA (Fase E &amp; F)</option>
+                                    <option value="SMK">SMK / MAK (Fase E &amp; F)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="kk_input_sekolah" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Satuan Pendidikan</label>
+                                <input id="kk_input_sekolah" type="text" value="" placeholder="Otomatis dari Profil Sekolah" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kk_input_npsn" class="block text-[11px] font-bold text-slate-700 mb-1">NPSN</label>
+                                <input id="kk_input_npsn" type="text" value="" placeholder="NPSN Sekolah" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kk_input_ta" class="block text-[11px] font-bold text-slate-700 mb-1">Tahun Ajaran</label>
+                                <input id="kk_input_ta" type="text" value="" placeholder="2026 / 2027" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kk_input_bulan" class="block text-[11px] font-bold text-slate-700 mb-1">Bulan Laporan</label>
+                                <input id="kk_input_bulan" type="text" value="" placeholder="Contoh: Desember 2026" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kk_input_kota" class="block text-[11px] font-bold text-slate-700 mb-1">Kota / Kabupaten</label>
+                                <input id="kk_input_kota" type="text" value="" placeholder="Kota / Kabupaten" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kk_input_kepsek" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Kepala Sekolah</label>
+                                <input id="kk_input_kepsek" type="text" value="" placeholder="Nama Kepala Sekolah" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none" />
+                            </div>
+                            <div>
+                                <label for="kk_input_operator" class="block text-[11px] font-bold text-slate-700 mb-1">Petugas TU / Guru / Operator</label>
+                                <input id="kk_input_operator" type="text" value="" placeholder="Petugas TU / Operator" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Statistik Cepat Tersinkron -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div class="rounded-xl p-3.5 bg-emerald-50/60 border border-emerald-200">
+                            <p class="text-[11px] font-bold text-emerald-800">Total Peserta Didik Aktif</p>
+                            <p id="kk_stat_aktif" class="text-2xl font-black text-emerald-700 mt-0.5">0</p>
+                        </div>
+                        <div class="rounded-xl p-3.5 bg-blue-50/60 border border-blue-200">
+                            <p class="text-[11px] font-bold text-blue-800">Laki-Laki (L) Aktif</p>
+                            <p id="kk_stat_laki" class="text-2xl font-black text-blue-700 mt-0.5">0</p>
+                        </div>
+                        <div class="rounded-xl p-3.5 bg-rose-50/60 border border-rose-200">
+                            <p class="text-[11px] font-bold text-rose-800">Perempuan (P) Aktif</p>
+                            <p id="kk_stat_perempuan" class="text-2xl font-black text-rose-700 mt-0.5">0</p>
+                        </div>
+                        <div class="rounded-xl p-3.5 bg-amber-50/60 border border-amber-200">
+                            <p class="text-[11px] font-bold text-amber-800">Mutasi / Lulus (Non-Aktif)</p>
+                            <p id="kk_stat_nonaktif" class="text-2xl font-black text-amber-700 mt-0.5">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Pratinjau 3 Sheet Excel -->
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 px-3 pt-2.5 border-b border-slate-200 no-print">
+                            <div class="flex flex-wrap gap-1.5" role="tablist">
+                                <button type="button" data-kk-tab="kk_sheet_kontrol" onclick="switchKontrolKlaperTab('kk_sheet_kontrol')" class="kk-tab-btn px-3.5 py-2 text-xs font-bold rounded-t-xl bg-white text-emerald-700 border-t border-x border-slate-200 -mb-px cursor-pointer transition">
+                                    Sheet 1: Kontrol_Klaper
+                                </button>
+                                <button type="button" data-kk-tab="kk_sheet_data" onclick="switchKontrolKlaperTab('kk_sheet_data')" class="kk-tab-btn px-3.5 py-2 text-xs font-semibold rounded-t-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 cursor-pointer transition">
+                                    Sheet 2: Data_Siswa
+                                </button>
+                                <button type="button" data-kk-tab="kk_sheet_s5" onclick="switchKontrolKlaperTab('kk_sheet_s5')" class="kk-tab-btn px-3.5 py-2 text-xs font-semibold rounded-t-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 cursor-pointer transition">
+                                    Sheet 3: Buku_Klaper_S5
+                                </button>
+                            </div>
+                            <span class="text-[11px] text-slate-500 pb-2 hidden md:inline">
+                                Rumus Excel (<code>COUNTIFS</code>, <code>SUM</code>, <code>IF</code>) otomatis tertulis saat file diunduh.
+                            </span>
+                        </div>
+
+                        <!-- TAB 1: KONTROL KLAPER -->
+                        <div id="kk_sheet_kontrol" class="kk-tab-panel p-4 space-y-5">
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Pratinjau Sheet <code>Kontrol_Klaper</code> (A–Z)</h4>
+                                <p class="text-[11px] text-slate-500">Menghitung peserta didik berstatus <b>Aktif</b> pada Data Siswa &amp; Buku Klaper berdasarkan huruf awal nama (A–Z).</p>
+                            </div>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table id="kk_table_kontrol_preview" class="min-w-full text-xs text-center border-collapse"></table>
+                            </div>
+
+                            <!-- Pratinjau Audit Bulanan -->
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 text-xs sm:text-sm mb-2">Ringkasan Kontrol Kesesuaian Data (Audit Internal Bulanan)</h4>
+                                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                    <table class="min-w-full text-xs border-collapse">
+                                        <thead class="bg-slate-100 text-slate-700 font-bold">
+                                            <tr>
+                                                <th class="border border-slate-200 px-3 py-2 w-10 text-center">No</th>
+                                                <th class="border border-slate-200 px-3 py-2 text-left">Sumber Data Pembanding</th>
+                                                <th class="border border-slate-200 px-3 py-2 w-24 text-center">Jumlah L</th>
+                                                <th class="border border-slate-200 px-3 py-2 w-24 text-center">Jumlah P</th>
+                                                <th class="border border-slate-200 px-3 py-2 w-24 text-center">Total</th>
+                                                <th class="border border-slate-200 px-3 py-2 w-40 text-center">Status Sinkronisasi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="kk_table_audit_preview" class="bg-white"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: DATA SISWA TERSINKRON -->
+                        <div id="kk_sheet_data" class="kk-tab-panel hidden p-4 space-y-3">
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Daftar Peserta Didik Tersinkron di Sheet <code>Data_Siswa</code></h4>
+                                <p class="text-[11px] text-slate-500">Diambil langsung dari Data Siswa Kelas 1–6 dan Alumni Lulusan Kelas 6. Ubah status ke <b>Mutasi</b> bila ada siswa keluar.</p>
+                            </div>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="min-w-full text-xs border-collapse">
+                                    <thead class="bg-slate-100 text-slate-700 font-bold">
+                                        <tr>
+                                            <th class="border border-slate-200 px-3 py-2 text-center w-10">No</th>
+                                            <th class="border border-slate-200 px-3 py-2 text-left">NIS</th>
+                                            <th class="border border-slate-200 px-3 py-2 text-left">NISN</th>
+                                            <th class="border border-slate-200 px-3 py-2 text-left">Nama Lengkap</th>
+                                            <th class="border border-slate-200 px-3 py-2 text-center">L/P</th>
+                                            <th class="border border-slate-200 px-3 py-2 text-center">Kelas</th>
+                                            <th class="border border-slate-200 px-3 py-2 text-center">Fase</th>
+                                            <th class="border border-slate-200 px-3 py-2 text-center">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kk_table_data_preview" class="bg-white divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: BUKU KLAPER S-5 -->
+                        <div id="kk_sheet_s5" class="kk-tab-panel hidden p-4 space-y-3">
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Pratinjau Sheet <code>Buku_Klaper_S5</code> (Daftar Alfabetis A–Z)</h4>
+                                <p class="text-[11px] text-slate-500">Diurutkan otomatis berdasarkan abjad nama peserta didik sesuai format administrasi S-5.</p>
+                            </div>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="min-w-full text-xs border-collapse">
+                                    <thead class="bg-slate-100 text-slate-700 font-bold">
+                                        <tr>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-center">Abjad</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-center">No</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-left">NIS</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-left">NISN</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-left">Nama Lengkap Peserta Didik</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-center">L/P</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-left">Tempat, Tgl Lahir</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-left">Nama Orang Tua/Wali</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-center">Kelas / Fase</th>
+                                            <th class="border border-slate-200 px-2.5 py-2 text-center">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kk_table_s5_preview" class="bg-white"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Penggunaan Excel -->
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-xs text-emerald-900 no-print">
+                        <h4 class="font-extrabold mb-1 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                            <span>Tips Setelah Mengunduh File Excel (.xlsx)</span>
+                        </h4>
+                        <ul class="list-disc list-inside space-y-0.5 text-emerald-800">
+                            <li>Data siswa di Excel otomatis terisi dari aplikasi ini. Bila menambah baris baru di sheet <code>Data_Siswa</code> (hingga baris 1000), sheet <code>Kontrol_Klaper</code> menghitung ulang otomatis.</li>
+                            <li>Jika ada peserta didik mutasi keluar atau lulus, ubah kolom <b>Status</b> menjadi <code>Mutasi</code> atau <code>Lulus</code> (baris namanya tetap terjaga).</li>
+                            <li>Tata letak halaman Excel sudah diatur ke orientasi <b>Landscape (Fit to 1 Page Wide)</b> siap cetak kertas F4/A4.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>

@@ -1,0 +1,962 @@
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 1: OVERVIEW DASHBOARD ADMIN (KPI + GRAFIK + ANTREAN)-->
+            <!-- ============================================================= -->
+            <section id="tab-admin-overview" class="tab-section hidden space-y-5">
+                <!-- 4 KPI CARDS REAL-TIME -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="switchTab('admin-master-guru')" class="kpi-blue rounded-2xl p-4 text-white flex items-center gap-3.5 cursor-pointer hover:scale-[1.01] transition">
+                        <div class="w-12 h-12 rounded-full bg-white text-blue-700 flex items-center justify-center shrink-0 shadow-md">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-blue-100">TOTAL GURU AKTIF</p>
+                            <p id="admKpiTotalGuru" class="text-2xl font-black leading-tight mt-0.5">7 Guru</p>
+                            <p id="admKpiGuruBreakdown" class="text-[10px] font-semibold text-sky-200 mt-0.5 truncate">1 Mapel • 6 Wali Kelas (PNS/PPPK/Honorer)</p>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('admin-verifikasi')" class="kpi-green rounded-2xl p-4 text-white flex items-center gap-3.5 cursor-pointer hover:scale-[1.01] transition">
+                        <div class="w-12 h-12 rounded-full bg-white text-emerald-700 flex items-center justify-center shrink-0 shadow-md">
+                            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-100">KELENGKAPAN PERANGKAT</p>
+                            <p id="admKpiPctLengkap" class="text-2xl font-black leading-tight mt-0.5">82%</p>
+                            <p class="text-[10px] font-semibold text-emerald-100 mt-0.5">Rata-rata Semester Berjalan</p>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('admin-verifikasi')" class="kpi-orange rounded-2xl p-4 text-white flex items-center gap-3.5 cursor-pointer hover:scale-[1.01] transition">
+                        <div class="w-12 h-12 rounded-full bg-white text-orange-600 flex items-center justify-center shrink-0 shadow-md">
+                            <i data-lucide="clock-alert" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-orange-100">MENUNGGU VERIFIKASI</p>
+                            <p id="admKpiPendingDocs" class="text-2xl font-black leading-tight mt-0.5">3 Dokumen</p>
+                            <p class="text-[10px] font-semibold text-amber-100 mt-0.5">Klik untuk Review / Approve</p>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('admin-kbm')" class="kpi-purple rounded-2xl p-4 text-white flex items-center gap-3.5 cursor-pointer hover:scale-[1.01] transition">
+                        <div class="w-12 h-12 rounded-full bg-white text-purple-700 flex items-center justify-center shrink-0 shadow-md">
+                            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-purple-100">KEPATUHAN JURNAL HARI INI</p>
+                            <p id="admKpiJurnalRatio" class="text-2xl font-black leading-tight mt-0.5">6 / 7 Guru</p>
+                            <p id="admKpiJurnalPct" class="text-[10px] font-semibold text-purple-200 mt-0.5">85.7% Sudah Mengisi Jurnal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MIDDLE ROW: GRAFIK PROGRES PERANGKAT + ANTREAN VERIFIKASI TERBARU -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-6 dash-card p-5 space-y-3.5">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                            <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">GRAFIK PROGRES PENGUMPULAN ADMINISTRASI</h3>
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Semester Aktif</span>
+                        </div>
+                        <div id="admDocProgressBars" class="space-y-3 text-xs"></div>
+                    </div>
+
+                    <div class="lg:col-span-6 dash-card p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                            <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">ANTREAN VERIFIKASI TERBARU (APPROVAL)</h3>
+                            <button onclick="switchTab('admin-verifikasi')" class="text-[11px] font-bold text-blue-600 hover:underline cursor-pointer">Lihat Semua &gt;</button>
+                        </div>
+                        <div id="admVerificationQueueList" class="space-y-2.5 max-h-[260px] overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- ACTION NEEDED & RECENT ACTIVITY ROW -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-6 dash-card p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700 flex items-center gap-1.5">
+                                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                                <span>PERLU TINDAKAN SEGERA (ACTION NEEDED)</span>
+                            </h3>
+                            <button onclick="switchTab('admin-sistem')" class="text-[10px] font-bold text-amber-700 hover:underline cursor-pointer">Kirim Pengingat &gt;</button>
+                        </div>
+                        <div id="admActionNeededList" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <div class="lg:col-span-6 dash-card p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <h3 class="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="history" class="w-4 h-4 text-indigo-600"></i>
+                                <span>LOG AKTIVITAS TERBARU (RECENT ACTIVITY)</span>
+                            </h3>
+                            <span class="text-[10px] font-semibold text-slate-400">Real-Time</span>
+                        </div>
+                        <div id="admRecentActivityList" class="space-y-2 text-xs max-h-[210px] overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- MATRIKS RINGKAS PANTAUAN KELENGKAPAN ADMINISTRASI GURU -->
+                <div class="dash-card p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">MATRIKS PANTAUAN KELENGKAPAN ADMINISTRASI GURU</h3>
+                        <div class="flex items-center gap-2 no-print">
+                            <button onclick="switchTab('admin-verifikasi')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer">Buka Panel Verifikasi</button>
+                            <button onclick="exportAdminComplianceCsv()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer">Unduh Excel (CSV)</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-[#0b1536] text-white uppercase text-[10px] font-bold">
+                                <tr>
+                                    <th class="py-2.5 px-3 text-left">Nama Guru</th>
+                                    <th class="py-2.5 px-3 text-left">Mapel / Tugas</th>
+                                    <th class="py-2.5 px-2">Kaldik/RME</th>
+                                    <th class="py-2.5 px-2">CP/TP/ATP</th>
+                                    <th class="py-2.5 px-2">Prota/Promes</th>
+                                    <th class="py-2.5 px-2">Modul Ajar</th>
+                                    <th class="py-2.5 px-2">KKTP &amp; LKPD</th>
+                                    <th class="py-2.5 px-2">Asesmen</th>
+                                    <th class="py-2.5 px-3">Kelengkapan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admOverviewMatrixBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 2: PROFIL SEKOLAH, TAHUN AJARAN & KALDIK            -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-master-school" class="tab-section hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">Master Data 1</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Profil &amp; Identitas Satuan Pendidikan (Kop Surat &amp; Pengesahan)</h3>
+                        </div>
+                        <form onsubmit="saveAdminSchoolProfile(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Baris 1 Kop: Pemerintah Kab/Kota</label>
+                                <input type="text" id="admSchDistrict" required placeholder="PEMERINTAH KABUPATEN BANDUNG BARAT" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold uppercase">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Baris 2 Kop: Nama Sekolah</label>
+                                <input type="text" id="admSchName" required placeholder="SD NEGERI CIPTAGUMATI" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-extrabold uppercase">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Baris 3 Kop: Kecamatan</label>
+                                <input type="text" id="admSchKecamatan" placeholder="KECAMATAN CIKALONGWETAN" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold uppercase">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">NPSN</label>
+                                <input type="text" id="admSchNpsn" required placeholder="20207517" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="font-bold text-slate-700 block mb-1">Baris 4 Kop: Alamat Lengkap Sekolah</label>
+                                <input type="text" id="admSchAddress" required placeholder="Kp. Warungjati RT. 004 RW. 006 Desa Ciptagumati, Kec. Cikalongwetan, Kab. Bandung Barat" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Kode Pos</label>
+                                    <input type="text" id="admSchPostalCode" placeholder="40556" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">No. Telepon Sekolah</label>
+                                    <input type="text" id="admSchPhone" placeholder="085155252380" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">E-Mail Sekolah</label>
+                                    <input type="text" id="admSchEmail" placeholder="sdn.Ciptagumati133.1@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Nama Kepala Sekolah &amp; Gelar</label>
+                                <input type="text" id="admSchPrincipal" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">NIP Kepala Sekolah</label>
+                                <input type="text" id="admSchPrincipalNip" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+
+                            <!-- Toggle Aktif / Nonaktif Waka Kurikulum (SD Tidak Ada Waka) -->
+                            <div class="sm:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p class="font-bold text-slate-800">Jabatan Waka Kurikulum / Validator</p>
+                                    <p class="text-[10.5px] text-slate-500">Nonaktifkan jika jenjang SD tidak memiliki Waka Kurikulum (pengesahan langsung oleh Kepala Sekolah).</p>
+                                </div>
+                                <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-white border border-slate-300">
+                                    <input type="checkbox" id="admSchWakaEnabled" onchange="toggleAdminWakaFields()" class="w-4 h-4 accent-blue-600 cursor-pointer">
+                                    <span id="admSchWakaStatusLabel" class="text-xs font-extrabold text-slate-600">Nonaktif (SD)</span>
+                                </label>
+                            </div>
+                            <div id="admSchWakaFieldsWrap" class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 transition-opacity">
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Nama Waka Kurikulum / Validator</label>
+                                    <input type="text" id="admSchWaka" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">NIP Waka Kurikulum</label>
+                                    <input type="text" id="admSchWakaNip" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                            </div>
+
+                            <!-- Upload Logo Kiri & Logo Kanan Kop Surat -->
+                            <div class="sm:col-span-2 p-3.5 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-3">
+                                <div>
+                                    <p class="font-extrabold text-indigo-950">Upload Logo Kiri &amp; Logo Kanan Kop Surat Resmi</p>
+                                    <p class="text-[10.5px] text-slate-500">Contoh: Kiri = Logo Pemda/Kabupaten, Kanan = Logo Sekolah / Tut Wuri Handayani. Otomatis muncul saat Print PDF &amp; Unduh Word (.doc).</p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                                        <div id="admKopLeftThumb" class="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden text-[10px] text-slate-400 font-bold">Kiri</div>
+                                        <div class="flex-1 min-w-0 space-y-1">
+                                            <p class="font-bold text-slate-800 text-[11px]">Logo Kiri Kop Surat</p>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                <label class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10.5px] cursor-pointer">
+                                                    Upload Logo
+                                                    <input type="file" id="admSchLogoLeftInput" accept="image/*" onchange="handleKopLogoUpload('left', event)" class="hidden">
+                                                </label>
+                                                <button type="button" onclick="clearKopLogo('left')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[10.5px] cursor-pointer">Hapus</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                                        <div id="admKopRightThumb" class="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden text-[10px] text-slate-400 font-bold">Kanan</div>
+                                        <div class="flex-1 min-w-0 space-y-1">
+                                            <p class="font-bold text-slate-800 text-[11px]">Logo Kanan Kop Surat</p>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                <label class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10.5px] cursor-pointer">
+                                                    Upload Logo
+                                                    <input type="file" id="admSchLogoRightInput" accept="image/*" onchange="handleKopLogoUpload('right', event)" class="hidden">
+                                                </label>
+                                                <button type="button" onclick="clearKopLogo('right')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[10.5px] cursor-pointer">Hapus</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white border border-slate-300 rounded-xl p-3">
+                                    <p class="text-[9.5px] font-bold uppercase text-slate-400 mb-1.5">Pratinjau Kop Surat Resmi:</p>
+                                    <div id="admKopPreviewBox"></div>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2 pt-2">
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer">
+                                    Simpan Profil Sekolah &amp; Terapkan ke Semua Modul Guru
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-5 dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Master Data 2 &amp; 3</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Tahun Ajaran, Semester &amp; Kalender Pendidikan</h3>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                <label class="font-bold text-slate-700 block">Tahun Ajaran &amp; Semester Aktif</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="admActiveYearInput" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                    <button onclick="saveAdminAcademicYear()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold cursor-pointer">Aktifkan</button>
+                                </div>
+                                <p class="text-[10.5px] text-slate-500">Arsip Semester Tersedia: <span class="font-bold text-slate-700">2025/2026 Genap (Tersimpan)</span> • <span class="font-bold text-slate-700">2025/2026 Ganjil (Tersimpan)</span></p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-extrabold text-slate-800">Kalender Pendidikan (Acuan Prota/Promes)</span>
+                                    <button onclick="switchTab('kalender')" class="text-[11px] font-bold text-teal-700 hover:underline cursor-pointer">Kelola Kaldik Lengkap &gt;</button>
+                                </div>
+                                <div id="admKaldikPreviewList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 3: DATA GURU, TUGAS TAMBAHAN & RESET AKUN           -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-master-guru" class="tab-section hidden space-y-5">
+                <div class="dash-card p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Master Data 4 • Manajemen &amp; Reset Akun</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Data Guru, Status Kepegawaian, Penugasan &amp; Reset Akun</h3>
+                            <p class="text-xs text-slate-500">Tambah/ubah data guru (PNS/PPPK/Honorer), atur tugas Guru Mapel (Kelas 1–6) atau Wali Kelas (1 kelas), serta reset password per guru atau reset semua akun sekaligus.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="resetAllTeacherAccountsByAdmin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Semua Akun Guru (Default)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form Tambah Guru Baru -->
+                    <form onsubmit="adminAddNewTeacher(event)" class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
+                        <input type="text" id="admNewGuruName" required placeholder="Nama Lengkap &amp; Gelar" class="lg:col-span-2 px-3 py-2 rounded-lg border border-blue-300 bg-white font-semibold">
+                        <input type="text" id="admNewGuruNip" placeholder="NIP / NUPTK" class="px-3 py-2 rounded-lg border border-blue-300 bg-white">
+                        <select id="admNewGuruStatus" class="px-3 py-2 rounded-lg border border-blue-300 bg-white font-bold">
+                            <option value="PNS">Status: PNS</option>
+                            <option value="PPPK">Status: PPPK</option>
+                            <option value="Honorer">Status: Honorer</option>
+                        </select>
+                        <select id="admNewGuruRole" onchange="toggleAdmNewGuruClass()" class="px-3 py-2 rounded-lg border border-blue-300 bg-white font-bold">
+                            <option value="GURU_MAPEL">Guru Mapel (1–6)</option>
+                            <option value="GURU_KELAS">Guru Kelas (1 Kls)</option>
+                        </select>
+                        <select id="admNewGuruClass" class="hidden px-3 py-2 rounded-lg border border-blue-300 bg-white font-bold">
+                            <option value="1">Kelas 1</option>
+                            <option value="2">Kelas 2</option>
+                            <option value="3">Kelas 3</option>
+                            <option value="4">Kelas 4</option>
+                            <option value="5">Kelas 5</option>
+                            <option value="6">Kelas 6</option>
+                        </select>
+                        <input type="text" id="admNewGuruSubject" required placeholder="Mapel (mis: PAI / B.Ing)" class="px-3 py-2 rounded-lg border border-blue-300 bg-white font-semibold">
+                        <input type="text" id="admNewGuruUser" required placeholder="User Name Login" class="px-3 py-2 rounded-lg border border-blue-300 bg-white font-mono font-bold">
+                        <input type="text" id="admNewGuruExtra" placeholder="Tugas Tambahan (mis: Pembina Pramuka)" class="lg:col-span-2 px-3 py-2 rounded-lg border border-blue-300 bg-white">
+                        <button type="submit" class="lg:col-span-2 py-2 px-4 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-extrabold cursor-pointer">
+                            + Tambah Akun Guru (Pass Default: 123)
+                        </button>
+                    </form>
+
+                    <!-- Tabel Data Guru & Reset Akun -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead class="bg-[#0b1536] text-white uppercase text-[10px] font-bold">
+                                <tr>
+                                    <th class="py-2.5 px-3">User</th>
+                                    <th class="py-2.5 px-3">Nama Guru &amp; NIP</th>
+                                    <th class="py-2.5 px-3 text-center">Status</th>
+                                    <th class="py-2.5 px-3">Jenis &amp; Tugas Tambahan</th>
+                                    <th class="py-2.5 px-3 text-center">Hak Akses Kelas</th>
+                                    <th class="py-2.5 px-3 text-center">Password</th>
+                                    <th class="py-2.5 px-3 text-center">Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admMasterGuruTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 4: DATA KELAS, SISWA, MAPEL CP & JADWAL             -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-master-kelas" class="tab-section hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-5 dash-card p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Master Data 5 &amp; 7</span>
+                                <h3 class="text-sm font-extrabold text-slate-900 mt-1">Data Rombel (Kelas 1–6) &amp; Siswa</h3>
+                            </div>
+                            <button onclick="switchTab('jadwal')" class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">Atur Jadwal Sekolah &gt;</button>
+                        </div>
+                        <div id="admRombelSummaryList" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <div class="lg:col-span-7 dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2.5">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Master Data 6</span>
+                            <h3 class="text-sm font-extrabold text-slate-900 mt-1">Bank Data Mata Pelajaran &amp; Capaian Pembelajaran (CP) Resmi</h3>
+                            <p class="text-[11px] text-slate-500">Perbarui teks CP acuan per Fase agar seluruh guru tinggal memilih tanpa mengetik ulang.</p>
+                        </div>
+                        <form onsubmit="saveAdminCpBank(event)" class="space-y-3 text-xs">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Pilih Fase</label>
+                                    <select id="admCpFaseSelect" onchange="loadAdminCpBankToInput()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                                        <option value="Fase A (Kelas 1–2)">Fase A (Kelas 1–2)</option>
+                                        <option value="Fase B (Kelas 3–4)">Fase B (Kelas 3–4)</option>
+                                        <option value="Fase C (Kelas 5–6)">Fase C (Kelas 5–6)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Daftar Mapel Sekolah</label>
+                                    <input type="text" id="admMasterSubjectsInput" value="PJOK, Pendidikan Pancasila, B. Indonesia, Matematika, IPAS, Seni Budaya, PAI" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Teks Capaian Pembelajaran (CP) Baku Fase Terpilih</label>
+                                <textarea id="admCpBankTextarea" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 leading-relaxed"></textarea>
+                            </div>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold cursor-pointer">
+                                Simpan ke Bank CP Sekolah
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 5: MONITORING & VERIFIKASI PERANGKAT AJAR (APPROVE) -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-verifikasi" class="tab-section hidden space-y-5">
+                <div class="dash-card p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Sistem Review &amp; Persetujuan (Approval)</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Verifikasi &amp; Pengesahan Perangkat Ajar Guru</h3>
+                            <p class="text-xs text-slate-500">Periksa dokumen (Prota, Promes, ATP, Modul Ajar Deep Learning, KKTP, LKPD, Asesmen), berikan catatan revisi, atau klik <b>Setujui (Approve + QR Pengesahan)</b>.</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <select id="admVerifFilterStatus" onchange="renderAdminVerifikasiModule()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                <option value="ALL">Semua Status Dokumen</option>
+                                <option value="PENDING">🟡 Menunggu Review</option>
+                                <option value="REVISI">🔴 Perlu Revisi</option>
+                                <option value="APPROVED">🟢 Disetujui (Approved)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="admVerifikasiTableContainer" class="overflow-x-auto rounded-xl border border-slate-200"></div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 6: MONITORING KBM, JURNAL, KEHADIRAN, NILAI & P5    -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-kbm" class="tab-section hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-6 dash-card p-5 space-y-3">
+                        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">Rekap Jurnal Mengajar Guru Hari Ini</h3>
+                        <div id="admKbmJurnalList" class="space-y-2.5 max-h-72 overflow-y-auto text-xs"></div>
+                    </div>
+
+                    <div class="lg:col-span-6 dash-card p-5 space-y-3">
+                        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">Rekap Kehadiran Siswa &amp; Progres Buku Nilai per Kelas</h3>
+                        <div id="admKbmAttendanceNilaiTable" class="overflow-x-auto rounded-xl border border-slate-200"></div>
+                    </div>
+                </div>
+
+                <!-- Monitoring Projek Kokurikuler (P5) -->
+                <div class="dash-card p-5 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <h3 class="text-sm font-extrabold text-slate-900">Monitoring Projek Penguatan Profil Pelajar Pancasila / Kokurikuler (P5)</h3>
+                        <span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">Semester Berjalan</span>
+                    </div>
+                    <div id="admP5MonitoringGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 7: SUPERVISI AKADEMIK & PKG                         -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-supervisi" class="tab-section hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-5 dash-card p-5 space-y-3">
+                        <div class="border-b border-slate-100 pb-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Instrumen Supervisi Digital</span>
+                            <h3 class="text-sm font-extrabold text-slate-900 mt-1">Jadwalkan &amp; Nilai Supervisi Akademik / PKG</h3>
+                        </div>
+                        <form onsubmit="saveAdminSupervisi(event)" class="space-y-2.5 text-xs">
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Guru yang Disupervisi</label>
+                                <select id="admSupGuruSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold"></select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Tanggal Kunjungan</label>
+                                    <input type="date" id="admSupDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Supervisor</label>
+                                    <input type="text" id="admSupSupervisor" value="Kepala Sekolah" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Skor Telaah Modul (0–100)</label>
+                                    <input type="number" id="admSupScoreDoc" min="0" max="100" value="90" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-center">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Skor Observasi Kelas (0–100)</label>
+                                    <input type="number" id="admSupScoreKbm" min="0" max="100" value="88" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-center">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Catatan Pembinaan &amp; Tindak Lanjut</label>
+                                <textarea id="admSupNote" rows="3" required placeholder="Contoh: Pengelolaan pembelajaran Deep Learning sudah sangat baik, tingkatkan variasi asesmen formatif." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer">
+                                Simpan Hasil Supervisi &amp; PKG
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-7 dash-card p-5 space-y-3">
+                        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">Rekap Jadwal &amp; Hasil Supervisi Akademik Guru</h3>
+                        <div id="admSupervisiList" class="space-y-2.5 max-h-[430px] overflow-y-auto text-xs"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 8: PUSAT TEMPLATE, BANK AJAR & EKSPOR LAPORAN       -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-laporan" class="tab-section hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-6 dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Pusat Template &amp; Repositori</span>
+                            <h3 class="text-sm font-extrabold text-slate-900 mt-1">Template Baku Sekolah &amp; Bank Perangkat Ajar Tervalidasi</h3>
+                        </div>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/50 flex flex-wrap items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="font-extrabold text-slate-900">1. Template Modul Ajar Deep Learning (Rumus 8-3-3-4)</p>
+                                    <p class="text-[11px] text-slate-500">Format baku resmi sekolah (Bagian I–V + LKPD + Rubrik)</p>
+                                </div>
+                                <button onclick="switchTab('kurikulum')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer shrink-0">Buka Template</button>
+                            </div>
+                            <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="font-extrabold text-slate-900">2. Format Prota, Promes &amp; Rincian Minggu Efektif</p>
+                                    <p class="text-[11px] text-slate-500">Terhubung otomatis dengan Kalender Pendidikan</p>
+                                </div>
+                                <button onclick="downloadProtaPromesTemplateWord()" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer shrink-0">Unduh (.doc)</button>
+                            </div>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-slate-800 pt-2">Bank Perangkat Ajar Sekolah (Sudah Disetujui)</h4>
+                        <div id="admValidatedRepoList" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+                    </div>
+
+                    <div class="lg:col-span-6 dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Reporting &amp; One-Click Bundle</span>
+                            <h3 class="text-sm font-extrabold text-slate-900 mt-1">Laporan Akreditasi, Pengawas &amp; Unduh Bundel per Guru</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <button onclick="window.print()" class="p-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-left flex items-center gap-2.5 cursor-pointer">
+                                <i data-lucide="printer" class="w-5 h-5 shrink-0"></i>
+                                <div><p>Cetak Laporan Kepatuhan</p><p class="text-[10px] font-normal opacity-90">Format Siap PDF / Cetak Fisik</p></div>
+                            </button>
+                            <button onclick="exportAdminComplianceCsv()" class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-left flex items-center gap-2.5 cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-5 h-5 shrink-0"></i>
+                                <div><p>Ekspor Rekap Excel (CSV)</p><p class="text-[10px] font-normal opacity-90">Rekap Kelengkapan &amp; Jam Mengajar</p></div>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                            <label class="font-extrabold text-slate-800 block">Unduh Bundel Administrasi Utuh per Guru (One-Click Bundle .doc):</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="admBundleGuruSelect" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold"></select>
+                                <button onclick="downloadTeacherBundleDoc()" class="px-4 py-2 rounded-xl bg-[#0b1536] hover:bg-slate-800 text-white font-bold cursor-pointer shrink-0">Unduh Bundel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 9: PENGUMUMAN BROADCAST, HAK AKSES & BACKUP         -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-sistem" class="tab-section hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-6 dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Broadcast Notification</span>
+                            <h3 class="text-sm font-extrabold text-slate-900 mt-1">Kirim Pengumuman &amp; Pengingat ke Dashboard Guru</h3>
+                        </div>
+                        <form onsubmit="saveAdminBroadcast(event)" class="space-y-3 text-xs">
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Isi Pengumuman / Pengingat Tenggat Waktu</label>
+                                <textarea id="admBroadcastInput" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 leading-relaxed"></textarea>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold cursor-pointer">
+                                    📢 Tayangkan di Dashboard Semua Guru
+                                </button>
+                                <button type="button" onclick="openWhatsappReminderPreview()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">
+                                    💬 Kirim Pengingat via WhatsApp
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-6 dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Role Management &amp; Database</span>
+                            <h3 class="text-sm font-extrabold text-slate-900 mt-1">Manajemen Hak Akses &amp; Backup Database Sekolah</h3>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><b>Super Admin / Operator:</b> Kelola semua data master, reset akun guru, &amp; backup.</div>
+                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><b>Waka Kurikulum / Kepsek:</b> Review, catatan revisi, supervisi &amp; approve QR.</div>
+                            <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200"><b>Guru Mapel (PJOK, dll):</b> Akses penuh Kelas 1–6 untuk mapelnya.</div>
+                            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><b>Wali Kelas (Guru Kelas):</b> Terkunci khusus 1 kelas masing-masing.</div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 text-xs">
+                            <button onclick="exportTeacherBackupJson()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold cursor-pointer">⬇ Backup Database (.JSON)</button>
+                            <label class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold cursor-pointer">
+                                ⬆ Restore Database (.JSON)
+                                <input type="file" accept=".json" onchange="importTeacherBackupJson(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUAT & KELOLA JADWAL RAPAT PEMBERITAHUAN SEKOLAH (KHUSUS ADMIN -> TAMPIL DI DASHBOARD GURU) -->
+                <div id="adminMeetingScheduleCard" class="dash-card p-5 space-y-4">
+                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">Jadwal Rapat &amp; Pemberitahuan Guru</span>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Buat &amp; Kelola Pemberitahuan Jadwal Rapat Sekolah</h3>
+                            <p class="text-[11px] text-slate-500">Jadwal rapat yang dibuat Admin otomatis tampil sebagai pemberitahuan di Dashboard seluruh guru.</p>
+                        </div>
+                        <span id="admMeetingScheduleCountBadge" class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 shrink-0">0 Jadwal</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start text-xs">
+                        <form id="admMeetingScheduleForm" onsubmit="saveAdminMeetingSchedule(event)" class="lg:col-span-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                            <input type="hidden" id="admMeetEditId" value="">
+                            <div>
+                                <label for="admMeetTitle" class="font-bold text-slate-700 block mb-1">Judul / Agenda Rapat <span class="text-rose-600">*</span></label>
+                                <input type="text" id="admMeetTitle" required placeholder="Contoh: Rapat Dewan Guru Persiapan Pembagian Rapor" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:border-blue-600">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label for="admMeetDate" class="font-bold text-slate-700 block mb-1">Tanggal Rapat <span class="text-rose-600">*</span></label>
+                                    <input type="date" id="admMeetDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:border-blue-600">
+                                </div>
+                                <div>
+                                    <label for="admMeetTime" class="font-bold text-slate-700 block mb-1">Waktu / Jam</label>
+                                    <input type="text" id="admMeetTime" value="09.00 WIB" placeholder="09.00 – 11.00 WIB" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:border-blue-600">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label for="admMeetLocation" class="font-bold text-slate-700 block mb-1">Tempat / Lokasi</label>
+                                    <input type="text" id="admMeetLocation" value="Ruang Dewan Guru" placeholder="Ruang Dewan Guru" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:border-blue-600">
+                                </div>
+                                <div>
+                                    <label for="admMeetAudience" class="font-bold text-slate-700 block mb-1">Peserta / Sasaran</label>
+                                    <select id="admMeetAudience" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:outline-none focus:border-blue-600 cursor-pointer">
+                                        <option value="Semua Guru &amp; Tendik">Semua Guru &amp; Tendik</option>
+                                        <option value="Wali Kelas (Kelas 1–6)">Wali Kelas (Kelas 1–6)</option>
+                                        <option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option>
+                                        <option value="Komunitas Belajar (Kombel)">Komunitas Belajar (Kombel)</option>
+                                        <option value="Tim Kurikulum &amp; Panitia">Tim Kurikulum &amp; Panitia</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="admMeetNote" class="font-bold text-slate-700 block mb-1">Catatan / Pemberitahuan (Opsional)</label>
+                                <textarea id="admMeetNote" rows="2" placeholder="Contoh: Harap membawa daftar nilai akhir dan rekap presensi kelas." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white leading-relaxed text-slate-800 focus:outline-none focus:border-blue-600"></textarea>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="submit" id="btnAdmMeetSubmit" class="flex-1 py-2.5 px-4 rounded-xl bg-[#0B1437] hover:bg-slate-800 text-white font-bold cursor-pointer transition">
+                                    + Tayangkan Jadwal Rapat
+                                </button>
+                                <button type="button" id="btnAdmMeetCancelEdit" onclick="resetAdminMeetingScheduleForm()" class="hidden py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold cursor-pointer transition">
+                                    Batal
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="lg:col-span-7 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Daftar Pemberitahuan Jadwal Rapat</span>
+                            </div>
+                            <div id="admMeetingScheduleList" class="space-y-2.5 max-h-[380px] overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PENGATURAN BACKGROUND & ANIMASI HALAMAN LOGIN (KHUSUS ADMIN) -->
+                <div id="adminLoginBgSettingsCard" class="dash-card p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Kustomisasi Portal Masuk</span>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Pengaturan Background &amp; Animasi Halaman Login</h3>
+                            <p class="text-[11px] text-slate-500">Pilih tema latar belakang bawaan atau unggah foto sekolah sendiri, serta atur animasi ikon guru mengambang.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="previewLoginScreenFromAdmin()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition">
+                                <i data-lucide="eye" class="w-4 h-4"></i> Pratinjau Halaman Login
+                            </button>
+                            <button type="button" onclick="resetAdminLoginBgToDefault()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition">
+                                Reset Default
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start text-xs">
+                        <!-- Kolom Kiri: Live Mini Preview + Toggle Animasi + Upload -->
+                        <div class="lg:col-span-5 space-y-3">
+                            <div id="admLoginBgPreviewBox" class="relative h-44 rounded-2xl overflow-hidden border border-slate-200 shadow-inner flex items-center justify-center p-4">
+                                <div id="admLoginBgPreviewCustomImg" class="absolute inset-0 bg-cover bg-center opacity-0 pointer-events-none"></div>
+                                <div class="relative z-10 w-48 h-24 rounded-xl bg-white/95 shadow-lg grid grid-cols-2 overflow-hidden border border-white">
+                                    <div class="p-2 flex flex-col justify-center gap-1">
+                                        <span class="w-10 h-1.5 rounded bg-slate-800"></span>
+                                        <span class="w-16 h-2 rounded bg-slate-200"></span>
+                                        <span class="w-16 h-2 rounded bg-slate-200"></span>
+                                        <span class="w-12 h-2.5 rounded bg-blue-600 mt-0.5"></span>
+                                    </div>
+                                    <div class="bg-[#0d3b4c] p-2 flex flex-col justify-between">
+                                        <span class="w-12 h-1.5 rounded bg-amber-400"></span>
+                                        <span class="w-full h-3 rounded bg-amber-400"></span>
+                                    </div>
+                                </div>
+                                <span id="admLoginBgActiveLabel" class="absolute bottom-2 left-2 z-10 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-white text-[10px] font-bold">Tema: Senja Sekolah Hangat</span>
+                            </div>
+
+                            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+                                <div>
+                                    <p class="font-extrabold text-slate-800">Animasi Ikon Sekolah Mengambang</p>
+                                    <p class="text-[10.5px] text-slate-500">Buku, pensil, toga, globe, bohlam &amp; pesawat kertas</p>
+                                </div>
+                                <input type="checkbox" id="admLoginAnimToggle" checked onchange="toggleAdminLoginBgAnimations(this.checked)" class="w-4 h-4 accent-blue-600 cursor-pointer shrink-0">
+                            </label>
+
+                            <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2">
+                                <label class="block font-extrabold text-blue-950">Atau Unggah Foto Background Sendiri (Sekolah / Kelas):</label>
+                                <input type="file" id="admLoginBgFileInput" accept="image/*" onchange="handleAdminLoginBgUpload(event)" class="w-full text-[11px] font-semibold text-slate-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-700 file:text-white file:font-bold hover:file:bg-blue-800 cursor-pointer">
+                                <p class="text-[10px] text-slate-500">Otomatis dikompres agar ringan tersimpan di browser &amp; Google Drive.</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Pilihan 5 Tema Preset -->
+                        <div class="lg:col-span-7 space-y-2.5">
+                            <p class="font-extrabold text-slate-800">Pilih Preset Tema Latar Belakang Login:</p>
+                            <div id="admLoginBgPresetGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PENGATURAN APLIKASI ANDROID / iOS & SINKRONISASI CLOUD -->
+                <div id="adminMobileCloudSyncCard" class="dash-card p-5 space-y-4">
+                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">Aplikasi Mobile Android &amp; iOS</span>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Sinkronisasi Cloud &amp; Pasang Aplikasi HP (PWA / APK)</h3>
+                            <p class="text-[11px] text-slate-500">Hubungkan aplikasi Android/iPhone dengan Google Drive sekolah lewat Google Apps Script API agar data PC &amp; HP selalu sama.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <span id="admLicenseStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10.5px] font-bold text-slate-700">Belum Aktivasi</span>
+                            <span id="admCloudSafetyBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">Anti-Timpa Aktif</span>
+                            <span id="admMobileRuntimeBadge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10.5px] font-bold text-slate-700">Mode Browser Web</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start text-xs">
+                        <div class="lg:col-span-7 space-y-3">
+                            <div>
+                                <label for="admCloudApiUrlInput" class="block font-extrabold text-slate-800 mb-1">URL Web App Google Apps Script (`/exec`)</label>
+                                <input id="admCloudApiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="admApkDownloadUrlInput" class="block font-extrabold text-slate-800 mb-1">Link Unduh APK Android (GitHub Release / Google Drive — Opsional)</label>
+                                <input id="admApkDownloadUrlInput" type="url" placeholder="https://github.com/USERNAME/REPO/releases/latest/download/SI-GURU-AI-Android.apk" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <p class="text-[10px] text-slate-500 mt-1">Jika di-host di GitHub Pages, link Release APK terdeteksi otomatis. Isi manual jika memakai link Google Drive.</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="admCloudApiTokenInput" class="block font-extrabold text-slate-800 mb-1">Token Keamanan Cloud (Opsional)</label>
+                                    <input id="admCloudApiTokenInput" type="password" placeholder="Kosongkan jika tidak disetel di Code.gs" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 text-[11px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none sm:mt-5">
+                                    <span class="font-bold text-slate-700">Sinkronisasi Otomatis HP ↔ PC</span>
+                                    <input id="admCloudApiEnabledInput" type="checkbox" checked class="w-4 h-4 accent-blue-600 cursor-pointer shrink-0">
+                                </label>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="button" onclick="saveAndTestMobileCloudConfig()" class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="cloud-cog" class="w-3.5 h-3.5"></i>
+                                    <span>Simpan &amp; Uji Koneksi</span>
+                                </button>
+                                <button type="button" onclick="manualSyncCloudNow()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>Sinkronkan Sekarang</span>
+                                </button>
+                                <button type="button" onclick="copyTeacherCloudPairingLink()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                                    <span>Salin Link Pairing Guru</span>
+                                </button>
+                                <button type="button" onclick="openSchoolQrPairingModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                                    <span>QR Pairing Guru</span>
+                                </button>
+                                <button type="button" onclick="openSchoolOnboardingWizard()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    <span>Wizard Aktivasi Sekolah</span>
+                                </button>
+                            </div>
+                            <div id="admCloudApiStatusBox" class="hidden px-3 py-2 rounded-xl text-[11px] font-semibold border"></div>
+                        </div>
+
+                        <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                            <p class="font-extrabold text-slate-900">Pasang di Android &amp; iPhone (iOS)</p>
+                            <ul class="space-y-1.5 text-[11px] text-slate-600 list-disc pl-4">
+                                <li><b>iPhone / iPad (Safari):</b> Buka link aplikasi, ketuk tombol <b>Bagikan</b> lalu pilih <b>Tambah ke Layar Utama</b>.</li>
+                                <li><b>HP Android (Chrome):</b> Klik tombol <b>Pasang App</b> di kanan atas, atau jalankan <code class="px-1 py-0.5 rounded bg-slate-200/70 font-mono text-[10px]">android-app\BUILD-ANDROID-APK.bat</code> untuk membuat file <code class="px-1 py-0.5 rounded bg-slate-200/70 font-mono text-[10px]">.apk</code>.</li>
+                                <li><b>Dapodik Sekolah:</b> Tarik data tetap lewat <code class="px-1 py-0.5 rounded bg-slate-200/70 font-mono text-[10px]">BUKA-SI-GURU.bat</code> di PC sekolah lalu sinkronkan ke Cloud.</li>
+                            </ul>
+                            <button type="button" onclick="triggerMobileAppInstall()" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                                <span>Pasang Aplikasi di Perangkat Ini</span>
+                            </button>
+                            <button id="admDownloadAndroidApkBtn" type="button" onclick="downloadAndroidApkFromApp()" class="w-full px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Unduh Aplikasi Android (.apk)</span>
+                            </button>
+                            <div class="pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <button type="button" onclick="restoreCloudDriveBackupNow()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                                    <span>Pulihkan Backup Drive</span>
+                                </button>
+                                <button type="button" onclick="initializeCleanBuyerSchool()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-[11px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                    <span>Sekolah Baru (Bersih)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ADMIN TAB 8: AMBIL DATA DAPODIK (KHUSUS ADMIN ALA E-RAPOR)   -->
+            <!-- ============================================================= -->
+            <section id="tab-admin-dapodik" class="tab-section hidden space-y-5">
+                <div class="dash-card bg-white p-6 sm:p-8 space-y-5 max-w-5xl mx-auto">
+                    <div class="border-b border-slate-100 pb-4 text-center">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">Ambil Data Dapodik</h3>
+                        <p class="text-[11.5px] text-slate-500 mt-1">Sinkronisasi 1-Klik Profil Sekolah, Guru/GTK, Rombel, &amp; Biodata Lengkap <b>Buku Induk Siswa (Kelas 1–6)</b></p>
+                    </div>
+
+                    <!-- Status Bar Koneksi Terpadu (1-Klik dari dalam aplikasi) -->
+                    <div id="admDapoBridgeBar" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                            <span id="admDapoBridgeDot" class="w-2.5 h-2.5 rounded-full bg-slate-400 mt-1 shrink-0"></span>
+                            <div class="min-w-0">
+                                <p id="admDapoBridgeTitle" class="font-extrabold text-slate-800">Memeriksa koneksi lokal Dapodik terpadu...</p>
+                                <p id="admDapoBridgeSub" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Menghubungkan otomatis dengan layanan lokal SI-GURU AI agar tombol Proses langsung menarik data Dapodik tanpa file terpisah.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="probeLocalDapodikBridge(true)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-[11px] cursor-pointer shrink-0 transition">
+                            Cek Koneksi
+                        </button>
+                    </div>
+
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div>
+                            <label for="admDapoUrl" class="block font-bold text-slate-700 mb-1.5">URL Dapodik :</label>
+                            <input type="text" id="admDapoUrl" value="http://localhost:5774" oninput="loadedAdmDapodikFilePayload = null;" placeholder="http://localhost:5774 atau https://dapodik.sekolah.sch.id" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-100 border border-slate-200 focus:bg-white focus:border-teal-600 focus:outline-none text-slate-800 font-mono text-xs sm:text-sm transition">
+                        </div>
+
+                        <div>
+                            <label for="admDapoToken" class="block font-bold text-slate-700 mb-1.5">Token / Key :</label>
+                            <div class="flex items-center gap-2">
+                                <input type="password" id="admDapoToken" autocomplete="off" oninput="loadedAdmDapodikFilePayload = null;" placeholder="Masukkan Web Token Dapodik Anda" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-100 border border-slate-200 focus:bg-white focus:border-teal-600 focus:outline-none text-slate-800 font-mono text-xs sm:text-sm transition">
+                                <button type="button" id="btnAdmDapoToggleToken" onclick="toggleAdmDapoTokenVisibility()" class="px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-extrabold text-[11px] cursor-pointer shrink-0">SHOW</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="admDapoNpsn" class="block font-bold text-slate-700 mb-1.5">NPSN :</label>
+                            <input type="text" id="admDapoNpsn" oninput="loadedAdmDapodikFilePayload = null;" placeholder="Masukkan NPSN Sekolah (Contoh: 20207517)" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-100 border border-slate-200 focus:bg-white focus:border-teal-600 focus:outline-none text-slate-800 font-mono text-xs sm:text-sm transition">
+                        </div>
+
+                        <div>
+                            <label for="admDapoSemester" class="block font-bold text-slate-700 mb-1.5">Semester :</label>
+                            <select id="admDapoSemester" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-200 focus:border-teal-600 focus:outline-none text-slate-800 font-semibold text-xs sm:text-sm cursor-pointer">
+                                <option value="">Pilih Semester</option>
+                                <option value="20261">2026/2027 Ganjil (20261)</option>
+                                <option value="20262">2026/2027 Genap (20262)</option>
+                                <option value="20251">2025/2026 Ganjil (20251)</option>
+                                <option value="20252">2025/2026 Genap (20252)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="admDapoProcess" class="block font-bold text-slate-700 mb-1.5">Proses :</label>
+                            <select id="admDapoProcess" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-200 focus:border-teal-600 focus:outline-none text-slate-800 font-semibold text-xs sm:text-sm cursor-pointer">
+                                <option value="test">Tes Koneksi Dapodik</option>
+                                <option value="all">Ambil Semua Data (Sekolah, Guru &amp; Siswa Kelas 1–6)</option>
+                                <option value="school">Ambil Data Profil Sekolah</option>
+                                <option value="teachers">Ambil Data Guru / GTK</option>
+                                <option value="students_merge">Ambil Data Siswa Kelas 1–6 (Gabung / Perbarui Aman)</option>
+                                <option value="students_replace">Ambil Data Siswa Kelas 1–6 (Ganti Semua dengan Dapodik)</option>
+                            </select>
+                        </div>
+
+                        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+                            <div class="flex flex-col gap-2 text-xs">
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <label class="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-600 cursor-pointer select-none">
+                                        <input type="checkbox" id="admDapoRememberCfg" checked class="w-3.5 h-3.5 accent-teal-700 cursor-pointer">
+                                        <span>Simpan pengaturan di browser &amp; PC ini</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-600 cursor-pointer select-none">
+                                        <input type="checkbox" id="admDapoAutoMergePd" checked class="w-3.5 h-3.5 accent-teal-700 cursor-pointer">
+                                        <span>Gabungkan otomatis daftar_pd-*.xlsx di folder aplikasi (66 kolom Buku Induk)</span>
+                                    </label>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" onclick="toggleAdmDapoFileFallback()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition">
+                                        <span>Opsi Cadangan: Impor File Manual</span>
+                                    </button>
+                                    <button type="button" onclick="triggerAdmDapoPdFilePicker()" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition">
+                                        <span>Impor Excel/CSV Daftar PD Dapodik</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="button" id="btnAdmDapoProcess" onclick="runAdminDapodikProcess()" class="px-5 py-2.5 rounded-lg bg-[#1d5c55] hover:bg-[#154741] disabled:opacity-50 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm transition cursor-pointer">
+                                <i data-lucide="database" class="w-4 h-4"></i>
+                                <span>Tarik &amp; Terapkan Data</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="admDapoStatusBox" class="hidden px-4 py-3 rounded-xl text-xs font-bold leading-relaxed"></div>
+
+                    <div id="admDapoResultCards" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="text-[10px] font-bold uppercase text-slate-400">Profil Sekolah</p>
+                            <p id="admDapoResSchool" class="font-extrabold text-slate-900 mt-1 leading-snug">-</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="text-[10px] font-bold uppercase text-slate-400">Data Guru / GTK</p>
+                            <p id="admDapoResTeachers" class="font-extrabold text-blue-700 mt-1 leading-snug">-</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="text-[10px] font-bold uppercase text-slate-400">Siswa Kelas 1–6</p>
+                            <p id="admDapoResStudents" class="font-extrabold text-emerald-700 mt-1 leading-snug">-</p>
+                        </div>
+                        <div id="admDapoBiCoverageCard" class="hidden sm:col-span-3 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[10px] font-black uppercase tracking-wider text-emerald-800">Kelengkapan Biodata Buku Induk Siswa (Otomatis Terisi)</p>
+                                    <p id="admDapoBiCoverageSub" class="text-[11px] text-emerald-700 font-semibold mt-0.5">-</p>
+                                </div>
+                                <button type="button" onclick="switchTab('buku-induk')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition">
+                                    <span>Buka Buku Induk Siswa →</span>
+                                </button>
+                            </div>
+                            <div id="admDapoBiCoveragePills" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Impor File JSON & Excel/CSV Dapodik (Khusus Dapodik Lokal / LAN + Kelengkapan Buku Induk 66 Kolom) -->
+                    <div id="admDapoFileFallbackPanel" class="hidden p-4 rounded-xl bg-cyan-50/80 border border-cyan-200 space-y-4 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-200/70 pb-2">
+                            <p class="font-extrabold text-cyan-950">Impor Dapodik Lokal &amp; Biodata Lengkap Buku Induk (66 Kolom):</p>
+                            <button type="button" onclick="clearLoadedAdmDapodikFile()" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Reset File</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-white border border-cyan-200/90 space-y-2">
+                                <p class="font-extrabold text-slate-900">1. Paket Lengkap (Sekolah + Guru + Siswa 1–6)</p>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">Jalankan <b>TARIK-DAPODIK.bat</b> di komputer Dapodik (bila file <i>daftar_pd-*.xlsx</i> ditaruh di folder aplikasi, 66 kolom Buku Induk otomatis ikut tergabung!) lalu pilih <b>DATA-DAPODIK-SIGURU.json</b>:</p>
+                                <input type="file" id="admDapoJsonFileInput" accept=".json,application/json" onchange="handleAdmDapoJsonFileSelect(event)" class="w-full text-[11px] font-semibold text-slate-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#1d5c55] file:text-white file:font-bold hover:file:bg-[#154741] cursor-pointer">
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border border-emerald-200/90 space-y-2">
+                                <p class="font-extrabold text-emerald-950">2. Langsung dari Excel / CSV "Daftar Peserta Didik" Dapodik</p>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">Unggah langsung file ekspor <b>daftar_pd-*.xlsx / .csv</b> dari menu Peserta Didik Dapodik untuk mengisi otomatis <b>No. KK, Akta Lahir, Alamat+RT/RW/Desa/Kode Pos, Tinggal, Transportasi, Jarak, Layak PIP/KIP, &amp; Data Lengkap Ayah/Ibu/Wali</b> ke seluruh Buku Induk:</p>
+                                <input type="file" id="admDapoPdFileInput" accept=".xlsx,.xls,.csv" onchange="handleAdmDapoPdFileSelect(event)" class="w-full text-[11px] font-semibold text-slate-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:font-bold hover:file:bg-emerald-800 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>

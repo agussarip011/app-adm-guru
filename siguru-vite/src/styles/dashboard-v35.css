@@ -1,0 +1,338 @@
+        /* Dashboard V35 Animations & Card Styles */
+        @keyframes v35FadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .v35-animate-in {
+            animation: v35FadeSlideUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .v35-stagger-1 { animation-delay: 0.04s; }
+        .v35-stagger-2 { animation-delay: 0.10s; }
+        .v35-stagger-3 { animation-delay: 0.16s; }
+        .v35-stagger-4 { animation-delay: 0.22s; }
+        .v35-stagger-5 { animation-delay: 0.28s; }
+        .v35-hover-lift {
+            transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .v35-hover-lift:hover {
+            transform: translateY(-1px);
+            border-color: #cbd5e1;
+            box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+        }
+        /* Anti-Slop UI: matikan efek kilau/orb berlebihan agar kartu data tenang & profesional */
+        .v35-kpi-orb,
+        .v35-kpi-beam-glow,
+        .v35-kpi-line-sheen,
+        .v35-kpi-dot-halo {
+            display: none !important;
+        }
+        /* Animasi Halus Halaman Login Khas Guru & Sekolah */
+        @keyframes loginFloatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes loginFloatTilt {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-12px) rotate(4deg); }
+        }
+        @keyframes loginPlaneDrift {
+            0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+            50% { transform: translate(8px, -10px) rotate(4deg); }
+        }
+        @keyframes loginBulbGlow {
+            0%, 100% { opacity: 0.55; transform: scale(0.96); }
+            50% { opacity: 0.95; transform: scale(1.08); }
+        }
+        .login-bg-decor-item {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.25));
+            will-change: transform;
+        }
+        .login-anim-slow { animation: loginFloatSlow 6.5s ease-in-out infinite; }
+        .login-anim-tilt { animation: loginFloatTilt 7.5s ease-in-out infinite; }
+        .login-anim-plane { animation: loginPlaneDrift 8s ease-in-out infinite; }
+        .login-bulb-aura { animation: loginBulbGlow 3.2s ease-in-out infinite; transform-origin: center; }
+        .login-decor-paused .login-bg-decor-item,
+        .login-decor-paused .login-bulb-aura {
+            animation: none !important;
+        }
+        .login-feature-tile {
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .login-feature-tile:hover {
+            transform: translateY(-2px);
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .login-bg-decor-item,
+            .login-bulb-aura {
+                animation: none !important;
+            }
+        }
+        .v35-cyan-glow {
+            filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.48));
+        }
+        @keyframes v35SparklineBeamFlow {
+            0% { stroke-dashoffset: 30; opacity: 0; }
+            8% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { stroke-dashoffset: -100; opacity: 0; }
+        }
+        @keyframes v35SparklinePeakPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.35; }
+            50% { transform: scale(1.48); opacity: 0.78; }
+        }
+        .v35-sparkline-beam-glow {
+            stroke-dasharray: 30 110;
+            stroke-dashoffset: 30;
+            animation: v35SparklineBeamFlow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .v35-sparkline-beam-core {
+            stroke-dasharray: 24 116;
+            stroke-dashoffset: 30;
+            animation: v35SparklineBeamFlow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .v35-sparkline-peak-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: v35SparklinePeakPulse 2.4s ease-in-out infinite;
+        }
+        /* Kamera QR Non-Mirror Default + Opsi Balik Manual */
+        #qrFullscreenReaderBox video,
+        #qrReaderBox video {
+            transform: scaleX(1) !important;
+            -webkit-transform: scaleX(1) !important;
+        }
+        #qrFullscreenReaderBox.qr-camera-flipped video,
+        #qrReaderBox.qr-camera-flipped video {
+            transform: scaleX(-1) !important;
+            -webkit-transform: scaleX(-1) !important;
+        }
+        /* Pengumuman Admin Berjalan Otomatis dari Kiri ke Kanan */
+        .broadcast-marquee-viewport {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            container-type: inline-size;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+        }
+        .broadcast-marquee-track {
+            display: inline-block;
+            width: max-content;
+            white-space: nowrap;
+            will-change: transform;
+            animation: siguruBroadcastLeftToRight 20s linear -3s infinite;
+        }
+        .broadcast-marquee-viewport:hover .broadcast-marquee-track,
+        .broadcast-marquee-viewport:focus-within .broadcast-marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes siguruBroadcastLeftToRight {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100vw); }
+        }
+        @supports (width: 1cqw) {
+            @keyframes siguruBroadcastLeftToRight {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(100cqw); }
+            }
+        }
+        /* Animasi Elegan & Kalem untuk 4 Bagan Dashboard V35 */
+        @keyframes v35LineDrawIn {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes v35KpiSheenFlow {
+            0% { stroke-dashoffset: 28; opacity: 0; }
+            8% { opacity: 1; }
+            88% { opacity: 1; }
+            100% { stroke-dashoffset: -102; opacity: 0; }
+        }
+        @keyframes v35AreaFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes v35DotHaloPulse {
+            0%, 100% { transform: scale(0.9); opacity: 0.28; }
+            50% { transform: scale(1.65); opacity: 0.65; }
+        }
+        @keyframes v35BarGrowUp {
+            0% { transform: scaleY(0.06); opacity: 0.25; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+        @keyframes v35BarSheenRise {
+            0% { transform: translateY(145%); opacity: 0; }
+            15% { opacity: 0.95; }
+            75% { opacity: 0.95; }
+            100% { transform: translateY(-145%); opacity: 0; }
+        }
+        @keyframes v35BarLabelFadeUp {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes v35DonutBreathingGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.22)); }
+            50% { filter: drop-shadow(0 0 14px rgba(14, 165, 233, 0.42)); }
+        }
+        @keyframes v35DonutAccentSweep {
+            0% { stroke-dasharray: 0 100; opacity: 0.35; }
+            100% { stroke-dasharray: 24 100; opacity: 1; }
+        }
+        @keyframes v35DonutLightOrbit {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -100; }
+        }
+        @keyframes v35TrendDotPop {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .v35-kpi-area-fade {
+            animation: v35AreaFadeIn 0.85s ease-out both;
+        }
+        .v35-kpi-line-draw {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: v35LineDrawIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--kpi-delay, 0.12s) forwards;
+        }
+        .v35-kpi-beam-glow {
+            stroke-dasharray: 28 110;
+            stroke-dashoffset: 28;
+            animation: v35KpiSheenFlow 3.0s cubic-bezier(0.4, 0, 0.2, 1) var(--sheen-delay, 0s) infinite;
+        }
+        .v35-kpi-line-sheen {
+            stroke-dasharray: 22 116;
+            stroke-dashoffset: 28;
+            animation: v35KpiSheenFlow 3.0s cubic-bezier(0.4, 0, 0.2, 1) var(--sheen-delay, 0s) infinite;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.95));
+        }
+        .v35-kpi-dot-halo {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: v35DotHaloPulse 2.6s ease-in-out var(--sheen-delay, 0s) infinite;
+        }
+        .v35-bar-grow {
+            position: relative;
+            overflow: hidden;
+            transform-origin: bottom center;
+            animation: v35BarGrowUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0ms) both;
+        }
+        .v35-bar-grow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 62%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(186, 230, 253, 0.58) 26%, rgba(255, 255, 255, 0.94) 50%, rgba(186, 230, 253, 0.58) 74%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+            transform: translateY(145%);
+            pointer-events: none;
+            animation: v35BarSheenRise 3.0s ease-in-out var(--bar-sheen-delay, 0ms) infinite;
+        }
+        .v35-bar-label-rise {
+            animation: v35BarLabelFadeUp 0.5s ease-out var(--bar-delay, 0ms) both;
+        }
+        .v35-donut-glow-svg {
+            animation: v35DonutBreathingGlow 3.6s ease-in-out infinite;
+        }
+        .v35-donut-main-arc {
+            transition: stroke-dasharray 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .v35-donut-accent-arc {
+            animation: v35DonutAccentSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+        }
+        .v35-donut-beam-glow {
+            stroke-dasharray: 20 80;
+            animation: v35DonutLightOrbit 3.0s linear infinite;
+            filter: drop-shadow(0 0 3.5px rgba(56, 189, 248, 0.95));
+        }
+        .v35-donut-beam-core {
+            stroke-dasharray: 12 88;
+            animation: v35DonutLightOrbit 3.0s linear infinite;
+            filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95));
+        }
+        #v35AdminChecklistSummary > div {
+            padding: 3px 6px;
+            border-radius: 0.5rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        #v35AdminChecklistSummary > div:hover {
+            transform: translateX(3px);
+            background-color: rgba(241, 245, 249, 0.85);
+        }
+        .v35-trend-draw {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: v35LineDrawIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--trend-delay, 0ms) forwards;
+        }
+        .v35-trend-beam-glow {
+            stroke-dasharray: 28 110;
+            stroke-dashoffset: 28;
+            animation: v35KpiSheenFlow 2.8s cubic-bezier(0.4, 0, 0.2, 1) var(--trend-sheen-delay, 0s) infinite;
+            filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.85));
+        }
+        .v35-trend-sheen {
+            stroke-dasharray: 20 118;
+            stroke-dashoffset: 28;
+            animation: v35KpiSheenFlow 2.8s cubic-bezier(0.4, 0, 0.2, 1) var(--trend-sheen-delay, 0s) infinite;
+            filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.95));
+        }
+        .v35-trend-dot {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: v35TrendDotPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--trend-dot-delay, 500ms) both;
+        }
+        .kpi-blue {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.35);
+        }
+        .kpi-green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 55%, #065f46 100%);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.35);
+        }
+        .kpi-purple {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 55%, #4c1d95 100%);
+            box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.35);
+        }
+        .kpi-orange {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #9a3412 100%);
+            box-shadow: 0 10px 20px -5px rgba(249, 115, 22, 0.35);
+        }
+        .kpi-teal {
+            background: linear-gradient(135deg, #06b6d4 0%, #0284c7 55%, #075985 100%);
+            box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.35);
+        }
+        .dash-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            border: 1px solid rgba(226, 232, 240, 0.75);
+            box-shadow: 0 4px 20px -2px rgba(11, 20, 55, 0.04);
+        }
+        /* Barcode Visual Bars Pattern */
+        .barcode-bars {
+            background-image: repeating-linear-gradient(
+                90deg,
+                #0f172a 0px, #0f172a 2px,
+                transparent 2px, transparent 4px,
+                #0f172a 4px, #0f172a 5px,
+                transparent 5px, transparent 8px,
+                #0f172a 8px, #0f172a 11px,
+                transparent 11px, transparent 13px,
+                #0f172a 13px, #0f172a 14px,
+                transparent 14px, transparent 17px
+            );
+        }
+        .print-only {
+            display: none;
+        }

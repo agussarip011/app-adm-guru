@@ -9,6 +9,7 @@ const APP_DIR = path.resolve(__dirname, '..');
 const ROOT_DIR = path.resolve(APP_DIR, '..');
 const WWW_DIR = path.join(APP_DIR, 'www');
 const VENDOR_DIR = path.join(WWW_DIR, 'vendor');
+const VITE_DIST_DIR = path.join(ROOT_DIR, 'siguru-vite', 'dist');
 
 const VENDOR_LIBS = [
     {
@@ -87,6 +88,27 @@ function copyIfExists(src, dest) {
 }
 
 async function prepareMobileWww() {
+    const viteIndexPath = path.join(VITE_DIST_DIR, 'index.html');
+    if (fs.existsSync(viteIndexPath)) {
+        console.log('[SI-GURU Mobile] 1. Menggunakan bundle produksi Vite dari siguru-vite/dist/...');
+        fs.rmSync(WWW_DIR, { recursive: true, force: true });
+        fs.mkdirSync(WWW_DIR, { recursive: true });
+        fs.cpSync(VITE_DIST_DIR, WWW_DIR, { recursive: true, force: true });
+
+        const hasEnvConfig = copyIfExists(path.join(APP_DIR, 'env.config.js'), path.join(WWW_DIR, 'env.config.js'))
+            || copyIfExists(path.join(ROOT_DIR, 'env.config.js'), path.join(WWW_DIR, 'env.config.js'))
+            || fs.existsSync(path.join(WWW_DIR, 'env.config.js'));
+        if (!hasEnvConfig) {
+            fs.writeFileSync(
+                path.join(WWW_DIR, 'env.config.js'),
+                'window.SIGURU_ENV = window.SIGURU_ENV || {};\n',
+                'utf8'
+            );
+        }
+        console.log('[SI-GURU Mobile] Selesai! Bundle Vite tersalin bersih ke android-app/www/.');
+        return;
+    }
+
     console.log('[SI-GURU Mobile] 1. Menyiapkan ikon PNG di folder root icons/...');
     const iconsDir = path.join(ROOT_DIR, 'icons');
     generateMobileIcons(iconsDir);
@@ -114,7 +136,10 @@ async function prepareMobileWww() {
     }
 
     console.log('[SI-GURU Mobile] 3. Membundle library CDN ke android-app/www/vendor/ agar 100% offline...');
-    let html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+    const fallbackRootHtml = path.join(ROOT_DIR, 'index.html');
+    const fallbackArchiveHtml = path.join(ROOT_DIR, '_arsip_lama', 'index.monolith.backup.html');
+    const sourceHtmlPath = fs.existsSync(fallbackRootHtml) ? fallbackRootHtml : fallbackArchiveHtml;
+    let html = fs.readFileSync(sourceHtmlPath, 'utf8');
     for (const lib of VENDOR_LIBS) {
         const res = await downloadVendorIfNeeded(lib);
         if (res.ok && html.includes(lib.matchExact)) {

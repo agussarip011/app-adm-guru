@@ -1,0 +1,128 @@
+        @keyframes kaldikTodayGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.92), 0 0 12px rgba(14, 165, 233, 0.58);
+            }
+            50% {
+                box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.45), 0 0 22px rgba(37, 99, 235, 0.85);
+            }
+        }
+        @keyframes kaldikBeaconPing {
+            0% { transform: scale(1); opacity: 0.85; }
+            75%, 100% { transform: scale(2.2); opacity: 0; }
+        }
+        .kaldik-day-today {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #06b6d4 100%);
+            color: #ffffff;
+            border-color: #38bdf8;
+            font-weight: 900;
+            animation: kaldikTodayGlow 2.2s ease-in-out infinite;
+        }
+        .kaldik-day-today-colored {
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+            border-color: #2563eb !important;
+            animation: kaldikTodayGlow 2.2s ease-in-out infinite;
+        }
+        .kaldik-day-past {
+            background-color: #e2e8f0;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 5px,
+                rgba(148, 163, 184, 0.14) 5px,
+                rgba(148, 163, 184, 0.14) 6px
+            );
+            color: #94a3b8;
+            border-color: #cbd5e1;
+        }
+        .kaldik-today-dot {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: #22d3ee;
+            box-shadow: 0 0 6px rgba(34, 211, 238, 0.95);
+        }
+        .kaldik-today-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #38bdf8;
+            animation: kaldikBeaconPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sheet-enter-active,
+            #sheetTransitionBar.is-running,
+            .app-sheet-modal:not(.hidden),
+            .app-sheet-modal:not(.hidden) > div,
+            #sidebarBackdrop:not(.hidden),
+            #headerSemesterPopoverMenu:not(.hidden),
+            #toastBox:not(.hidden),
+            .v35-sparkline-beam-glow,
+            .v35-sparkline-beam-core,
+            .v35-sparkline-peak-pulse,
+            .broadcast-marquee-track,
+            .v35-kpi-area-fade,
+            .v35-kpi-line-draw,
+            .v35-kpi-beam-glow,
+            .v35-kpi-line-sheen,
+            .v35-kpi-dot-halo,
+            .v35-bar-grow,
+            .v35-bar-grow::after,
+            .v35-bar-label-rise,
+            .v35-donut-glow-svg,
+            .v35-donut-main-arc,
+            .v35-donut-accent-arc,
+            .v35-donut-beam-glow,
+            .v35-donut-beam-core,
+            .v35-trend-draw,
+            .v35-trend-beam-glow,
+            .v35-trend-sheen,
+            .v35-trend-dot,
+            .kaldik-day-today,
+            .kaldik-day-today-colored,
+            .kaldik-today-dot::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            .kaldik-day-today,
+            .kaldik-day-today-colored {
+                box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.92) !important;
+            }
+            .broadcast-marquee-track {
+                transform: none !important;
+                white-space: normal !important;
+                width: auto !important;
+            }
+            .v35-kpi-line-draw,
+            .v35-trend-draw {
+                stroke-dashoffset: 0 !important;
+            }
+            .v35-kpi-beam-glow,
+            .v35-kpi-line-sheen,
+            .v35-trend-beam-glow,
+            .v35-trend-sheen,
+            .v35-donut-beam-glow,
+            .v35-donut-beam-core,
+            .v35-bar-grow::after,
+            .v35-kpi-orb,
+            .v35-trend-orb {
+                display: none !important;
+            }
+            .v35-bar-grow,
+            .v35-bar-label-rise,
+            .v35-trend-dot {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .v35-sparkline-orb {
+                display: none !important;
+            }
+        }

@@ -1,0 +1,633 @@
+            <!-- ============================================================= -->
+            <!-- TAB 9: SUBJECTS — MODUL AJAR DEEP LEARNING (RUMUS 8-3-3-4)    -->
+            <!-- ============================================================= -->
+            <section id="tab-kurikulum" class="tab-section hidden space-y-5">
+                <div class="dash-card p-5 space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4 no-print">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">AI Curriculum Studio • Kurikulum Merdeka • Pendekatan Pembelajaran Mendalam (Deep Learning)</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Generator Modul Ajar Pintar (Rumus 8-3-3-4) & Analisis Capaian Pembelajaran (CP → TP → ATP)</h3>
+                            <p class="text-xs text-slate-500">Menyusun Modul Ajar lengkap (Bagian I s.d. Bagian V + LKPD + Bahan Bacaan + Rubrik Deep Learning + Glosarium) berdasarkan kesiapan nyata siswa di kelas dan kebutuhan spesifik guru.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">
+                                ★ Struktur Resmi Rumus 8-3-3-4
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Rumus 8-3-3-4 Banner -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs no-print">
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200/80">
+                            <p class="font-black text-indigo-700 uppercase text-[10px]">8 Dimensi Profil Lulusan</p>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Keimanan, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi</p>
+                        </div>
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200/80">
+                            <p class="font-black text-emerald-700 uppercase text-[10px]">3 Prinsip Pembelajaran</p>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Berkesadaran (<i>Mindful</i>), Bermakna (<i>Meaningful</i>), dan Menggembirakan (<i>Joyful Learning</i>)</p>
+                        </div>
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200/80">
+                            <p class="font-black text-purple-700 uppercase text-[10px]">3 Pengalaman Belajar</p>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Memahami (<i>Understanding</i>), Mengaplikasi (<i>Applying</i>), dan Merefleksi (<i>Reflecting</i>)</p>
+                        </div>
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200/80">
+                            <p class="font-black text-amber-700 uppercase text-[10px]">4 Kerangka Pembelajaran</p>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Praktik Pedagogis, Lingkungan Belajar, Teknologi Digital, dan Kemitraan Pembelajaran</p>
+                        </div>
+                    </div>
+
+                    <!-- Panel Koneksi & Pemilih Model Google Gemini AI (Modul Ajar & CP) -->
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50 to-sky-50 border border-indigo-200/80 flex flex-wrap items-center justify-between gap-3 text-xs no-print">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p class="font-extrabold text-indigo-950">Mesin AI Google Gemini (Modul Ajar &amp; Analisis CP)</p>
+                                    <span id="kurikulumGeminiStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Gemini Lokal Aktif</span>
+                                </div>
+                                <p class="text-[10.5px] text-slate-600">Pilih model Gemini &amp; masukkan API Key Google AI Studio untuk generasi langsung oleh Google Gemini.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+                            <select id="kurikulumGeminiModelSelect" onchange="saveInlineGeminiConfig('kurikulum', true)" class="px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-white font-bold text-slate-800 text-[11px]">
+                                <option value="gemini-4-hydrogen">gemini-4-hydrogen (Cepat &amp; Seimbang)</option>
+                                <option value="gemini-4-argon">gemini-4-argon (Penalaran Cepat)</option>
+                                <option value="gemini-4-carbon">gemini-4-carbon (Analisis Mendalam)</option>
+                                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Super Hemat)</option>
+                            </select>
+                            <input type="password" id="kurikulumGeminiKeyInput" placeholder="Tempel Gemini API Key (AIzaSy...)" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-white text-[11px] w-full sm:w-56 focus:outline-none focus:border-indigo-500">
+                            <button type="button" onclick="saveInlineGeminiConfig('kurikulum')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] cursor-pointer shadow-2xs">Simpan Key Gemini</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
+                        <!-- Kolom Kiri (4 Cols): Analisis Capaian Pembelajaran (CP) -->
+                        <div class="lg:col-span-4 p-4 rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 space-y-3.5 self-start">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-sm font-extrabold text-indigo-950 flex items-center gap-2">
+                                    <i data-lucide="compass" class="w-4 h-4 text-indigo-600"></i>
+                                    <span>1. Analisis CP → TP → ATP</span>
+                                </h4>
+                                <span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Fase A / B / C</span>
+                            </div>
+
+                            <div class="space-y-2.5 text-xs">
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Pilih Fase & Kelas</label>
+                                    <select id="cpFaseSelect" onchange="loadDefaultCpTemplate()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold">
+                                        <option value="Fase A (Kelas 1–2)">Fase A (Kelas 1 & Kelas 2 SD)</option>
+                                        <option value="Fase B (Kelas 3–4)" selected>Fase B (Kelas 3 & Kelas 4 SD)</option>
+                                        <option value="Fase C (Kelas 5–6)">Fase C (Kelas 5 & Kelas 6 SD)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Elemen / Lingkup Materi</label>
+                                    <input type="text" id="cpElementInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" value="Keterampilan Gerak, Permainan & Kesehatan">
+                                </div>
+                            </div>
+
+                            <div class="text-xs">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="font-bold text-slate-700">Teks Capaian Pembelajaran (CP)</label>
+                                    <button type="button" onclick="loadDefaultCpTemplate()" class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">Muat Contoh CP Resmi</button>
+                                </div>
+                                <textarea id="cpRawTextInput" rows="4" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs leading-relaxed"></textarea>
+                            </div>
+
+                            <button type="button" id="btnGenerateCpAnalysis" onclick="generateCpAnalysisWithAI()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>Bedah CP ke TP (3 Level), ATP & IKTP</span>
+                            </button>
+                        </div>
+
+                        <!-- Kolom Kanan (8 Cols): Generator Modul Ajar Pembelajaran Mendalam (Rumus 8-3-3-4) -->
+                        <div class="lg:col-span-8 p-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/70 pb-2.5">
+                                <h4 class="text-sm font-extrabold text-emerald-950 flex items-center gap-2">
+                                    <i data-lucide="book-marked" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>2. Generator Modul Ajar Pembelajaran Mendalam (Deep Learning • Rumus 8-3-3-4)</span>
+                                </h4>
+                                <span id="maAiEngineStatusBadge" class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">AI Pakar Kurikulum Aktif</span>
+                            </div>
+
+                            <!-- Row 1: Mapel, Kelas/Fase, Alokasi Waktu, Model Pedagogis -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Mata Pelajaran</label>
+                                    <input type="text" id="maSubjectInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-slate-800" value="PJOK">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Jenjang / Kelas / Fase</label>
+                                    <select id="maClassSelect" onchange="syncMaClassToCp(this.value)" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-bold text-slate-800">
+                                        <option value="SD / Kelas 1 / Fase A">SD / Kelas 1 / Fase A</option>
+                                        <option value="SD / Kelas 2 / Fase A">SD / Kelas 2 / Fase A</option>
+                                        <option value="SD / Kelas 3 / Fase B">SD / Kelas 3 / Fase B</option>
+                                        <option value="SD / Kelas 4 / Fase B" selected>SD / Kelas 4 / Fase B</option>
+                                        <option value="SD / Kelas 5 / Fase C">SD / Kelas 5 / Fase C</option>
+                                        <option value="SD / Kelas 6 / Fase C">SD / Kelas 6 / Fase C</option>
+                                        <option value="SMP / Kelas VII–IX / Fase D">SMP / Kelas VII–IX / Fase D</option>
+                                        <option value="SMA / Kelas X–XII / Fase E–F">SMA / Kelas X–XII / Fase E–F</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Alokasi Waktu</label>
+                                    <input type="text" id="maDurationInput" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-semibold" value="2 Pertemuan x 2 JP (@35 Menit)">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700 block mb-1">Model Praktik Pedagogis</label>
+                                    <select id="maModelSelect" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-semibold">
+                                        <option value="Problem-Based Learning (PBL)">Problem-Based Learning (PBL)</option>
+                                        <option value="Project-Based Learning (PjBL)">Project-Based Learning (PjBL)</option>
+                                        <option value="Pembelajaran Berdiferensiasi & Game-Based">Berdiferensiasi & Game-Based</option>
+                                        <option value="Discovery / Inquiry Learning">Discovery / Inquiry Learning</option>
+                                        <option value="Cooperative & Contextual Learning">Cooperative & Contextual</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Topik / Materi Pokok + Tombol Ide Topik Pintar -->
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
+                                <div class="lg:col-span-7">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <label class="font-bold text-slate-700">Topik / Materi Pokok Pembelajaran</label>
+                                        <button type="button" onclick="suggestSmartTopicForGuru()" class="text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer">💡 Beri Ide Topik Sesuai Kelas</button>
+                                    </div>
+                                    <input type="text" id="maTopicInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-slate-800" value="Kombinasi Gerak Dasar Lokomotor, Non-Lokomotor, dan Manipulatif dalam Permainan Bola Kasti">
+                                </div>
+                                <div class="lg:col-span-5">
+                                    <label class="font-bold text-slate-700 block mb-1">Konteks Nyata di Sekolah / Lingkungan Siswa</label>
+                                    <input type="text" id="maContextInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" placeholder="Contoh: Halaman sekolah & modifikasi alat bola aman" value="Pemanfaatan halaman sekolah & alat modifikasi untuk melatih ketangkasan, kerja sama tim, dan kebugaran">
+                                </div>
+                            </div>
+
+                            <!-- Row 3: 8 Dimensi Profil Lulusan (Compact Checkboxes) -->
+                            <div class="text-[11px] bg-white/90 px-3 py-2 rounded-xl border border-emerald-200 space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <label class="font-bold text-slate-800">Pilih Fokus 8 Dimensi Profil Lulusan (Hemat Ruang):</label>
+                                    <span class="text-[10px] text-slate-400">Centang 1–4 dimensi utama</span>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1">
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="1" checked>
+                                        <span>1. Keimanan & Takwa</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="2">
+                                        <span>2. Kewargaan</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="3" checked>
+                                        <span>3. Penalaran Kritis</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="4">
+                                        <span>4. Kreativitas</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="5" checked>
+                                        <span>5. Kolaborasi</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="6" checked>
+                                        <span>6. Kemandirian</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="7" checked>
+                                        <span>7. Kesehatan</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-slate-700 truncate">
+                                        <input type="checkbox" class="ma-dim-check w-3.5 h-3.5 accent-emerald-600" value="8">
+                                        <span>8. Komunikasi</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Row 4: Instruksi / Kebutuhan Khusus Guru -->
+                            <div class="text-xs">
+                                <label class="font-bold text-slate-700 block mb-1">Kebutuhan Khusus Guru / Kondisi Kelas (Opsional — AI akan menyesuaikan isi modul):</label>
+                                <input type="text" id="maCustomNoteInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" placeholder="Contoh: Sertakan permainan pemanasan tanpa alat yang rumit, fokuskan LKPD pada pemecahan masalah kerja sama tim...">
+                            </div>
+
+                            <button type="button" id="btnGenerateModulAjar" onclick="generateModulAjarWithAI()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+                                <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+                                <span>Generate Modul Ajar Deep Learning Lengkap (Bagian I–V + LKPD + Rubrik + Bahan Bacaan)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
+                            <h4 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                                <i data-lucide="folder-check" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Arsip & Pratinjau Dokumen Modul Ajar Deep Learning (<span id="modulArchiveCount">0</span> Dokumen)</span>
+                            </h4>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="btnToggleEditDoc" onclick="toggleEditDocumentPreview()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i> <span>Edit Langsung Isi Modul</span>
+                                </button>
+                                <button type="button" onclick="exportActiveDocToWord()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Download Word (.doc)
+                                </button>
+                                <button type="button" onclick="downloadMultiPagePdf('kurikulum')" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> Download / Cetak PDF (Multi-Halaman)
+                                </button>
+                            </div>
+                        </div>
+                        <div id="savedModulesPills" class="flex flex-wrap gap-2 no-print"></div>
+                        <div id="activeDocumentPreview" class="p-3.5 sm:p-6 lg:p-8 bg-white border-2 border-slate-300 rounded-2xl space-y-6 text-xs leading-relaxed text-slate-800 shadow-xs overflow-x-auto"></div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================================= -->
+            <!-- TAB 10: ASISTEN CHAT AI GURU (GOOGLE GEMINI INTEGRATED)       -->
+            <!-- ============================================================= -->
+            <section id="tab-aichat" class="tab-section hidden space-y-4">
+                <!-- Bar Koneksi & Status Google Gemini AI -->
+                <div class="dash-card p-3.5 bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 border-purple-200/80 flex flex-wrap items-center justify-between gap-3 text-xs no-print">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                            <i data-lucide="bot" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-extrabold text-purple-950">Koneksi Google Gemini AI Multi-Turn</h4>
+                                <span id="chatGeminiStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">Mode Cerdas Kontekstual</span>
+                            </div>
+                            <p class="text-[10.5px] text-slate-600">Terhubung otomatis ke konteks Mapel, Kelas aktif, Daftar Nilai, &amp; Kurikulum Merdeka.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+                        <select id="chatGeminiModelSelect" onchange="saveInlineGeminiConfig('chat', true)" class="px-2.5 py-1.5 rounded-xl border border-purple-200 bg-white font-bold text-slate-800 text-[11px]">
+                            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Default)</option>
+                            <option value="gemini-4-argon">gemini-4-argon (Penalaran Cepat)</option>
+                            <option value="gemini-4-carbon">gemini-4-carbon (Frontier)</option>
+                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Hemat Kuota)</option>
+                        </select>
+                        <input type="password" id="chatGeminiKeyInput" placeholder="Masukkan Gemini API Key (AIzaSy...)" class="px-3 py-1.5 rounded-xl border border-purple-200 bg-white text-[11px] w-full sm:w-56 focus:outline-none focus:border-purple-500">
+                        <button type="button" onclick="saveInlineGeminiConfig('chat')" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-[11px] cursor-pointer shadow-2xs">Simpan &amp; Hubungkan Gemini</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="dash-card p-5 space-y-3.5 no-print">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Perintah Cepat Gemini Guru</span>
+                            <h3 class="text-sm font-extrabold text-slate-800 mt-1">Bantuan Instan Administrasi &amp; Pedagogik</h3>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <button onclick="runTeacherAiQuickPrompt('modul_ajar')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-purple-400 hover:bg-purple-50/50 transition flex items-start gap-2.5 cursor-pointer">
+                                <i data-lucide="book-open" class="w-4 h-4 text-purple-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800">Susun Draf Modul Ajar &amp; LKPD</p>
+                                    <p class="text-[10.5px] text-slate-500">Lengkap tujuan, langkah kegiatan, dan asesmen</p>
+                                </div>
+                            </button>
+                            <button onclick="runTeacherAiQuickPrompt('analisis_cp')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition flex items-start gap-2.5 cursor-pointer">
+                                <i data-lucide="git-branch" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800">Bedah Analisis CP ke TP &amp; ATP</p>
+                                    <p class="text-[10.5px] text-slate-500">Pemetaan kompetensi Fase A, B, dan C</p>
+                                </div>
+                            </button>
+                            <button onclick="runTeacherAiQuickPrompt('soal_asesmen')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 transition flex items-start gap-2.5 cursor-pointer">
+                                <i data-lucide="file-question" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800">Buat Soal Sumatif + Kunci Jawaban</p>
+                                    <p class="text-[10.5px] text-slate-500">Soal pilihan ganda &amp; uraian HOTS sesuai topik</p>
+                                </div>
+                            </button>
+                            <button onclick="runTeacherAiQuickPrompt('ice_breaking')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 transition flex items-start gap-2.5 cursor-pointer">
+                                <i data-lucide="zap" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800">Ide Ice Breaking &amp; Pemanasan</p>
+                                    <p class="text-[10.5px] text-slate-500">Permainan edukatif &amp; mindful learning kelas</p>
+                                </div>
+                            </button>
+                            <button onclick="runTeacherAiQuickPrompt('analisis_kelas')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 transition flex items-start gap-2.5 cursor-pointer">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800">Analisis Data &amp; Ketuntasan Kelas Aktif</p>
+                                    <p class="text-[10.5px] text-slate-500">Rekap nilai, absensi, dan tindak lanjut kelas</p>
+                                </div>
+                            </button>
+                            <button onclick="runTeacherAiQuickPrompt('solusi_konseling')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 transition flex items-start gap-2.5 cursor-pointer">
+                                <i data-lucide="heart-handshake" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800">Strategi Konseling Siswa di Kelas</p>
+                                    <p class="text-[10.5px] text-slate-500">Pendekatan disiplin positif &amp; Segitiga Restitusi</p>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                            <p class="text-[10px] font-extrabold text-slate-500 uppercase">Contoh Pertanyaan Siap Pakai:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="fillTeacherAiPrompt('Jelaskan cara mengajarkan teknik passing bawah bola voli untuk siswa Kelas 5 SD yang menyenangkan')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-[10px] font-semibold text-slate-700 cursor-pointer text-left">Teknik Passing Voli Kls 5</button>
+                                <button type="button" onclick="fillTeacherAiPrompt('Buatkan 4 soal pecahan senilai kelas 4 beserta kunci jawabannya')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-[10px] font-semibold text-slate-700 cursor-pointer text-left">Soal Pecahan Kelas 4</button>
+                                <button type="button" onclick="fillTeacherAiPrompt('Bagaimana menangani siswa kelas 2 yang sulit fokus saat pelajaran berlangsung?')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-[10px] font-semibold text-slate-700 cursor-pointer text-left">Siswa Sulit Fokus</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 dash-card flex flex-col h-[65dvh] min-h-[400px] sm:h-[540px] overflow-hidden">
+                        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-extrabold text-slate-800">Asisten Chat Google Gemini AI (Guru)</h4>
+                                    <p id="chatHeaderSubLabel" class="text-[10px] text-slate-500">Mesin Gemini + Konteks Data Kelas 1–6 &amp; Kurikulum Merdeka</p>
+                                </div>
+                            </div>
+                            <button onclick="initTeacherAiChat()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold cursor-pointer">Bersihkan Chat</button>
+                        </div>
+
+                        <div id="teacherAiChatBox" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 text-xs"></div>
+
+                        <form onsubmit="handleTeacherAiChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                            <input type="text" id="teacherAiInput" placeholder="Tanya apa saja sesuai materi/masalah Anda (Gemini AI akan menjawab sinkron &amp; tepat sasaran)..." class="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-purple-600">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i> Kirim
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- TAB 11: MODUL PROFIL GURU LENGKAP (5 BAGIAN + SYNC ADMIN)     -->
+            <!-- ============================================================= -->
+            <section id="tab-profil-guru" class="tab-section hidden space-y-5">
+                <!-- Banner Mode Admin (Muncul saat Admin membuka/memperbaiki profil guru) -->
+                <div id="pgAdminEditBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs no-print">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-black">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <p class="font-black text-amber-950 uppercase text-[10px] tracking-wider">MODE VERIFIKASI &amp; PERBAIKAN ADMIN SEKOLAH</p>
+                            <p id="pgAdminBannerDesc" class="font-bold text-slate-800">Anda sedang memeriksa / memperbaiki Profil Guru.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="pgAdminSelectTeacher" onchange="adminSwitchEditingTeacherProfile(this.value)" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-white font-bold text-slate-800 text-xs"></select>
+                        <button type="button" onclick="switchTab('admin-master-guru')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs cursor-pointer">
+                            &lt; Kembali ke Data Guru
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Header Ringkasan Profil + Foto -->
+                <div class="dash-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-white via-blue-50/40 to-indigo-50/40">
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 min-w-0">
+                        <div class="w-20 h-20 rounded-2xl bg-slate-200 border-2 border-blue-500/40 shadow-md overflow-hidden flex items-center justify-center shrink-0">
+                            <img id="pgHeaderAvatarImg" src="" alt="Foto Profil Guru" class="hidden w-full h-full object-cover">
+                            <i id="pgHeaderAvatarIcon" data-lucide="user-round" class="w-9 h-9 text-slate-500"></i>
+                        </div>
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="pgHeaderName" class="text-base sm:text-lg font-black text-slate-900">Agus Santoso, S.Pd., Gr.</h3>
+                                <span id="pgHeaderStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">PNS</span>
+                            </div>
+                            <p id="pgHeaderSub" class="text-xs font-semibold text-slate-600">NIP. - • PJOK • Kelas 1–6</p>
+                            <p class="text-[11px] text-slate-500">Data otomatis mengisi kop surat, Modul Ajar, Prota/Promes, Jurnal, Daftar Nilai, &amp; tersinkron ke panel Admin.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="document.getElementById('profilGuruForm').requestSubmit()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-md cursor-pointer shrink-0">
+                        <i data-lucide="save" class="w-4 h-4"></i> Simpan Profil Guru &amp; Sinkronkan
+                    </button>
+                </div>
+
+                <form id="profilGuruForm" onsubmit="saveProfilGuruComplete(event)" class="space-y-5 text-xs">
+                    <!-- BAGIAN 1: IDENTITAS PRIBADI & KEPEGAWAIAN (WAJIB) -->
+                    <div class="dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">Bagian 1 • Wajib (users_guru)</span>
+                            <h4 class="text-sm font-extrabold text-slate-900 mt-1">1. Identitas Pribadi &amp; Kepegawaian</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            <div class="lg:col-span-2">
+                                <label class="font-bold text-slate-700 block mb-1">Nama Lengkap &amp; Gelar <span class="text-rose-600">*</span></label>
+                                <input type="text" id="pgName" required placeholder="Contoh: Agus Santoso, S.Pd., Gr." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">NIP / NI PPPK / NUPTK <span class="text-slate-400 font-normal">(isi - jika belum)</span></label>
+                                <input type="text" id="pgNip" placeholder="19880512 201903 1 005 atau -" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Status Kepegawaian</label>
+                                <select id="pgEmpStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                                    <option value="PNS">PNS</option>
+                                    <option value="PPPK">PPPK</option>
+                                    <option value="GTY">GTY (Guru Tetap Yayasan)</option>
+                                    <option value="Honorer">Guru Honorer / GTT</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Pangkat / Golongan</label>
+                                <select id="pgPangkatGol" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                                    <option value="-">- (Non-ASN / Honorer)</option>
+                                    <option value="Penata Muda / III-a">Penata Muda / III-a</option>
+                                    <option value="Penata Muda Tk. I / III-b">Penata Muda Tk. I / III-b</option>
+                                    <option value="Penata / III-c">Penata / III-c</option>
+                                    <option value="Penata Tk. I / III-d">Penata Tk. I / III-d</option>
+                                    <option value="Pembina / IV-a">Pembina / IV-a</option>
+                                    <option value="Pembina Tk. I / IV-b">Pembina Tk. I / IV-b</option>
+                                    <option value="Ahli Pertama / IX (PPPK)">Ahli Pertama / IX (PPPK)</option>
+                                    <option value="Ahli Muda / X (PPPK)">Ahli Muda / X (PPPK)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Jabatan Fungsional</label>
+                                <select id="pgJabatan" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                                    <option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option>
+                                    <option value="Guru Kelas">Guru Kelas</option>
+                                    <option value="Guru BK">Guru BK</option>
+                                    <option value="Kepala Sekolah">Kepala Sekolah</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Tempat Lahir</label>
+                                <input type="text" id="pgBirthPlace" placeholder="Contoh: Bandung Barat" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Tanggal Lahir</label>
+                                <input type="date" id="pgBirthDate" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Jenis Kelamin</label>
+                                <div class="flex items-center gap-4 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50">
+                                    <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer"><input type="radio" name="pgGenderRadio" value="L" checked class="accent-blue-600"> Laki-laki (L)</label>
+                                    <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer"><input type="radio" name="pgGenderRadio" value="P" class="accent-pink-600"> Perempuan (P)</label>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="font-bold text-slate-700 block mb-1">Pendidikan Terakhir &amp; Jurusan</label>
+                                <input type="text" id="pgEducation" placeholder="Contoh: S1 Pendidikan Jasmani, Kesehatan, dan Rekreasi (PJKR)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 2: DATA PENUGASAN & AKADEMIK -->
+                    <div class="dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Bagian 2 • Auto-Fill Perangkat</span>
+                            <h4 class="text-sm font-extrabold text-slate-900 mt-1">2. Data Penugasan &amp; Akademik</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Mata Pelajaran yang Diampu</label>
+                                <input type="text" id="pgSubject" required placeholder="Contoh: PJOK / Guru Kelas" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Kelas / Fase yang Diampu</label>
+                                <input type="text" id="pgFaseKelas" placeholder="Contoh: Kelas 1–6 (Fase A, B, C)" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Tahun Pelajaran &amp; Semester Aktif</label>
+                                <input type="text" id="pgAcademicYear" placeholder="2026/2027 • Semester Ganjil" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Beban Kerja (Jam Tatap Muka / Minggu)</label>
+                                <input type="number" id="pgWorkloadJp" min="0" max="60" placeholder="24" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="font-bold text-slate-700 block mb-1">Tugas Tambahan (Opsional)</label>
+                                <input type="text" id="pgExtraTask" placeholder="Contoh: Wali Kelas, Pembina Ekstrakurikuler, Koordinator P5" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 3: DATA SATUAN PENDIDIKAN & PEJABAT PENGESAH -->
+                    <div class="dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Bagian 3 • Sinkron profil_sekolah</span>
+                            <h4 class="text-sm font-extrabold text-slate-900 mt-1">3. Data Satuan Pendidikan &amp; Pejabat Pengesah</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            <div class="lg:col-span-2">
+                                <label class="font-bold text-slate-700 block mb-1">Nama Sekolah</label>
+                                <input type="text" id="pgSchoolName" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">NPSN</label>
+                                <input type="text" id="pgNpsn" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="font-bold text-slate-700 block mb-1">Alamat Lengkap Sekolah (Jalan, Desa/Kel, Kec, Kab/Kota, Provinsi, Kode Pos)</label>
+                                <input type="text" id="pgSchoolAddress" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Nama Kepala Sekolah &amp; Gelar</label>
+                                <input type="text" id="pgPrincipalName" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">NIP Kepala Sekolah</label>
+                                <input type="text" id="pgPrincipalNip" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Tempat Tanda Tangan Default (Kota/Kecamatan)</label>
+                                <input type="text" id="pgSignCity" placeholder="Contoh: Cikalongwetan atau Bandung Barat" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 4: ASET DIGITAL & VISUAL -->
+                    <div class="dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Bagian 4 • Otomatisasi Cetak &amp; UI</span>
+                            <h4 class="text-sm font-extrabold text-slate-900 mt-1">4. Aset Digital &amp; Visual (Foto Profil, TTD Digital &amp; Logo)</h4>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <!-- Upload Foto Profil Guru -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <p class="font-extrabold text-slate-800">Foto Profil Guru (JPG/PNG)</p>
+                                <div class="w-28 h-28 mx-auto rounded-2xl bg-white border border-slate-300 overflow-hidden flex items-center justify-center">
+                                    <img id="pgPhotoPreview" src="" alt="Foto Profil" class="hidden w-full h-full object-cover">
+                                    <span id="pgPhotoPlaceholder" class="text-[11px] text-slate-400 font-bold">Belum Ada Foto</span>
+                                </div>
+                                <div class="flex flex-wrap justify-center gap-2">
+                                    <label class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer">
+                                        Upload Foto
+                                        <input type="file" id="pgPhotoInput" accept="image/*" onchange="handlePgImageUpload('photo', event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="clearPgDigitalAsset('photo')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold cursor-pointer">Hapus</button>
+                                </div>
+                            </div>
+
+                            <!-- Scan / Gambar Tanda Tangan Digital Guru -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-extrabold text-slate-800">Tanda Tangan Digital Guru</p>
+                                    <button type="button" onclick="clearPgDigitalAsset('sig')" class="text-[10.5px] font-bold text-rose-600 hover:underline cursor-pointer">Hapus TTD</button>
+                                </div>
+                                <div class="h-20 rounded-xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden p-1">
+                                    <img id="pgSigPreview" src="" alt="TTD Guru" class="hidden max-h-16 object-contain">
+                                    <span id="pgSigPlaceholder" class="text-[10.5px] text-slate-400">Belum ada TTD Digital</span>
+                                </div>
+                                <label class="block text-center py-1.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer">
+                                    Upload Scan TTD (PNG/JPG)
+                                    <input type="file" id="pgSigInput" accept="image/*" onchange="handlePgImageUpload('sig', event)" class="hidden">
+                                </label>
+                                <div class="pt-1 border-t border-slate-200 space-y-1.5">
+                                    <p class="text-[10px] font-bold text-slate-500">Atau gambar langsung tanda tangan di kotak:</p>
+                                    <canvas id="pgSigCanvas" width="260" height="85" class="w-full h-20 bg-white border border-dashed border-slate-400 rounded-xl cursor-crosshair touch-none"></canvas>
+                                    <div class="flex gap-1.5">
+                                        <button type="button" onclick="applyCanvasSignatureToProfile()" class="flex-1 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10.5px] cursor-pointer">Pakai Goresan Ini</button>
+                                        <button type="button" onclick="clearSignaturePadCanvas()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-[10.5px] cursor-pointer">Bersihkan</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TTD & Stempel Kepala Sekolah + Link Logo Sekolah -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-extrabold text-slate-800">TTD &amp; Stempel Kepsek (Opsional)</p>
+                                    <button type="button" onclick="clearPgDigitalAsset('prinSig')" class="text-[10.5px] font-bold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                                </div>
+                                <div class="h-20 rounded-xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden p-1">
+                                    <img id="pgPrinSigPreview" src="" alt="TTD Kepsek" class="hidden max-h-16 object-contain">
+                                    <span id="pgPrinSigPlaceholder" class="text-[10.5px] text-slate-400">Belum diunggah</span>
+                                </div>
+                                <label class="block text-center py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold cursor-pointer">
+                                    Upload TTD / Stempel Kepsek
+                                    <input type="file" id="pgPrinSigInput" accept="image/*" onchange="handlePgImageUpload('prinSig', event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="openBrandSchoolModal()" class="w-full py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-[11px] cursor-pointer">
+                                    🏫 Atur Logo Sekolah &amp; Kop Surat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 5: KONTAK & INTEGRASI AKUN -->
+                    <div class="dash-card p-5 space-y-4">
+                        <div class="border-b border-slate-100 pb-2.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Bagian 5 • Kontak &amp; Integrasi</span>
+                            <h4 class="text-sm font-extrabold text-slate-900 mt-1">5. Kontak &amp; Integrasi Akun</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Nomor HP / WhatsApp Aktif</label>
+                                <input type="tel" id="pgPhoneWa" placeholder="Contoh: 081234567890" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">Email Aktif / Akun belajar.id</label>
+                                <input type="email" id="pgEmailBelajar" placeholder="Contoh: agus.santoso@guru.sd.belajar.id" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2">
+                            <button type="button" onclick="openAccountSecurityModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold inline-flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="key-round" class="w-4 h-4 text-amber-300"></i> Ganti Password Akun
+                            </button>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-2 shadow-md cursor-pointer">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Simpan Semua Perubahan Profil Guru
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>

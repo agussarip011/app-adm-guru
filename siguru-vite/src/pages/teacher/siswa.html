@@ -1,0 +1,99 @@
+            <!-- ============================================================= -->
+            <!-- TAB 2: STUDENTS (DATA NAMA SISWA KELAS 1–6 + QR CODE ID)      -->
+            <!-- ============================================================= -->
+            <section id="tab-siswa" class="tab-section hidden space-y-5">
+                <div class="dash-card p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">Database Siswa Kelas 1–6</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Daftar Nama Siswa & Kode QR Absensi</h3>
+                            <p class="text-xs text-slate-500">Pilih kelas melalui menu pilihan <b>Kelas</b> di bawah. Setiap siswa otomatis mendapatkan <b>QR Code Absensi</b> unik yang siap di-download atau di-scan kamera HP guru.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button onclick="openNaikKelasModal(activeClass)" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Naik Kelas Siswa
+                            </button>
+                            <button onclick="downloadStudentImportTemplate()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Template Excel Siswa
+                            </button>
+                            <button onclick="openImportExcelStudentModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Impor Excel / CSV
+                            </button>
+                            <button onclick="exportStudentsExcel()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Data Siswa (.xlsx)
+                            </button>
+                            <button onclick="openBulkStudentModal()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i> + Copy-Paste Nama
+                            </button>
+                            <button onclick="clearStudentsByClass()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Kosongkan Kelas
+                            </button>
+                            <button onclick="clearAllClassesStudents()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Kosongkan Semua Kelas
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 no-print">
+                        <div class="flex items-center gap-2.5">
+                            <label class="text-xs font-extrabold text-slate-700">Pilih Kelas:</label>
+                            <select id="siswaClassSelect" onchange="setActiveClass(this.value)" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-extrabold text-slate-800 focus:outline-none focus:border-blue-600 cursor-pointer shadow-2xs">
+                                <option value="1">Kelas 1</option>
+                                <option value="2">Kelas 2</option>
+                                <option value="3">Kelas 3</option>
+                                <option value="4">Kelas 4</option>
+                                <option value="5">Kelas 5</option>
+                                <option value="6">Kelas 6</option>
+                            </select>
+                        </div>
+                        <div class="relative w-full sm:w-64">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="searchSiswaInput" oninput="renderSiswaModule()" placeholder="Cari nama atau kode QR..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Quick Single Add Student Form -->
+                    <form onsubmit="handleQuickAddStudent(event)" class="bg-blue-50/60 border border-blue-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 no-print">
+                        <div class="flex items-center gap-2 text-xs font-bold text-blue-950 shrink-0">
+                            <i data-lucide="user-plus" class="w-4 h-4 text-blue-600"></i>
+                            <span>Tambah Siswa Cepat:</span>
+                        </div>
+                        <select id="quickAddClass" class="px-3 py-2 rounded-lg border border-blue-300 bg-white text-xs font-bold text-slate-800">
+                            <option value="1">Kelas 1</option>
+                            <option value="2">Kelas 2</option>
+                            <option value="3">Kelas 3</option>
+                            <option value="4">Kelas 4</option>
+                            <option value="5">Kelas 5</option>
+                            <option value="6">Kelas 6</option>
+                        </select>
+                        <select id="quickAddGender" class="px-3 py-2 rounded-lg border border-blue-300 bg-white text-xs font-bold text-slate-800" title="Jenis Kelamin">
+                            <option value="L">L (Laki-laki)</option>
+                            <option value="P">P (Perempuan)</option>
+                        </select>
+                        <input type="text" id="quickAddName" required placeholder="Ketik Nama Lengkap Siswa lalu tekan Enter (QR Code otomatis dibuat)..." class="flex-1 px-3.5 py-2 rounded-lg border border-blue-300 bg-white text-xs text-slate-800 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shrink-0 cursor-pointer">
+                            + Tambah Siswa
+                        </button>
+                    </form>
+
+                    <!-- Student List Table -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-[#0b1536] text-white uppercase text-[10px] font-bold tracking-wider">
+                                <tr>
+                                    <th class="py-3 px-3 w-10 text-center">No</th>
+                                    <th class="py-3 px-3 min-w-[180px]">Nama Siswa &amp; NIS / NISN</th>
+                                    <th class="py-3 px-2 w-14 text-center">L / P</th>
+                                    <th class="py-3 px-3 min-w-[170px]">TTL &amp; Nama Orang Tua (Ibu/Ayah)</th>
+                                    <th class="py-3 px-3 w-28 text-center">TB / BB</th>
+                                    <th class="py-3 px-3 w-28 text-center">Kelas &amp; QR</th>
+                                    <th class="py-3 px-3 w-24 text-center">Status Absen</th>
+                                    <th class="py-3 px-3 w-20 text-center">Nilai Akhir</th>
+                                    <th class="py-3 px-3 w-48 text-center no-print">Aksi &amp; QR</th>
+                                </tr>
+                            </thead>
+                            <tbody id="siswaTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>

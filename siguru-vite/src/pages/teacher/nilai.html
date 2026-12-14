@@ -1,0 +1,213 @@
+            <!-- ============================================================= -->
+            <!-- TAB 3: RESULTS — INPUT NILAI PER HARI / PER ULANGAN HARIAN    -->
+            <!-- ============================================================= -->
+            <section id="tab-nilai" class="tab-section hidden space-y-5">
+                <div class="dash-card p-5 space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Daily Assessment &amp; Gradebook (Kosong Awalnya)</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">Input Daftar Nilai Per Hari / Per Kegiatan — <span id="nilaiActiveClassLabel" class="text-blue-700">Kelas 2</span></h3>
+                            <p class="text-xs text-slate-500">Isi nilai mulai dari kolom kosong per tanggal &amp; kegiatan, dibedakan antara <b>Penilaian Harian (Ulangan)</b>, <b>Praktik Harian</b>, <b>STS</b>, dan <b>SAS</b>.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button onclick="switchNilaiSubMode('harian')" id="btnModeNilaiHarian" class="px-3.5 py-2 rounded-xl bg-[#3b36e0] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                <i data-lucide="calendar-check-2" class="w-3.5 h-3.5"></i> 1. Input Nilai Per Hari / Kegiatan
+                            </button>
+                            <button onclick="switchNilaiSubMode('rekap')" id="btnModeNilaiRekap" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+                                <i data-lucide="table-2" class="w-3.5 h-3.5"></i> 2. Rekap PH, Praktik, STS, SAS &amp; Rapor
+                            </button>
+                            <button onclick="exportGradesToExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Unduh Excel Rapi (.xlsx)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW A: INPUT NILAI PER HARI / PER KEGIATAN (PENILAIAN HARIAN, PRAKTIK, STS, SAS) -->
+                    <div id="nilaiSubViewHarian" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Left 5 Cols: Form Pemilihan / Pembuatan Kegiatan Penilaian Harian -->
+                        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-2xs self-start">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="file-pen" class="w-5 h-5 text-[#3b36e0]"></i>
+                                    <h4 class="text-sm font-extrabold text-slate-800">Buat / Pilih Kegiatan Penilaian</h4>
+                                </div>
+                                <button type="button" onclick="resetNewAssessmentSessionForm()" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold cursor-pointer">+ Sesi Baru</button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="col-span-2">
+                                    <label class="block font-bold text-slate-700 mb-1">Jenis / Kategori Penilaian</label>
+                                    <select id="dailyNilaiCategory" onchange="handleDailyCategoryChange()" class="w-full rounded-xl border border-indigo-300 bg-indigo-50/40 px-3 py-2.5 font-extrabold text-indigo-950 focus:border-[#3b36e0] focus:outline-none">
+                                        <option value="ULANGAN_HARIAN">📘 Penilaian Harian (Ulangan Harian)</option>
+                                        <option value="PRAKTIK_HARIAN">🏃 Praktik Harian (Unjuk Kerja)</option>
+                                        <option value="STS">📝 Sumatif Tengah Semester (STS)</option>
+                                        <option value="SAS">🎓 Sumatif Akhir Semester (SAS)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Mapel</label>
+                                    <select id="dailyNilaiMapel" onchange="updateActiveSubject(this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-semibold text-slate-800 focus:border-[#3b36e0] focus:outline-none">
+                                        <option value="PJOK">PJOK</option>
+                                        <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                                        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                        <option value="Matematika">Matematika</option>
+                                        <option value="IPAS">IPAS</option>
+                                        <option value="Seni Budaya">Seni Budaya</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Kelas</label>
+                                    <select id="dailyNilaiKelas" onchange="setActiveClass(this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-bold text-slate-800 focus:border-[#3b36e0] focus:outline-none">
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Tanggal Penilaian</label>
+                                    <input type="date" id="dailyNilaiDate" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-semibold text-slate-800 focus:border-[#3b36e0] focus:outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Nama Kegiatan</label>
+                                    <input type="text" id="dailyNilaiActivityName" value="Ulangan ke 1" placeholder="Misal: Ulangan ke 1 / Praktik ke 1" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-bold text-slate-800 focus:border-[#3b36e0] focus:outline-none">
+                                </div>
+
+                                <div class="col-span-2">
+                                    <label class="block font-bold text-slate-700 mb-1">Materi Penilaian Hari Ini</label>
+                                    <input type="text" id="dailyNilaiTopic" value="" placeholder="Contoh: Kebugaran Jasmani / Passing Bola Voli" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:border-[#3b36e0] focus:outline-none">
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="loadOrCreateDailyAssessmentSession()" class="w-full py-3 rounded-xl bg-[#3b36e0] hover:bg-[#312cb8] text-white font-bold text-xs shadow-sm transition cursor-pointer">
+                                Muat / Buat Form Nilai Kosong untuk Kegiatan Ini
+                            </button>
+
+                            <div class="pt-3 border-t border-slate-100 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Riwayat Kegiatan Kelas <span id="histClassSpan">2</span>:</p>
+                                    <select id="dailyHistoryFilterCat" onchange="renderNilaiModule()" class="text-[10.5px] font-bold border border-slate-200 rounded-lg px-2 py-1 bg-slate-50">
+                                        <option value="ALL">Semua Kategori</option>
+                                        <option value="ULANGAN_HARIAN">Penilaian Harian</option>
+                                        <option value="PRAKTIK_HARIAN">Praktik Harian</option>
+                                        <option value="STS">STS</option>
+                                        <option value="SAS">SAS</option>
+                                    </select>
+                                </div>
+                                <div id="dailyAssessmentHistoryBox" class="space-y-2 max-h-52 overflow-y-auto text-xs"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right 7 Cols: Tabel Input Nilai Khusus Hari/Kegiatan Itu Saja -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-2xs">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                                <div>
+                                    <span id="dailyAssessmentCatBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 mb-1">PENILAIAN HARIAN</span>
+                                    <h4 id="dailyAssessmentTableTitle" class="text-sm font-extrabold text-slate-800">Ulangan ke 1 • Materi: -</h4>
+                                    <p id="dailyAssessmentTableSub" class="text-[11px] text-slate-500">Semua kolom nilai dimulai kosong agar Anda langsung mengetik nilai tanpa menghapus.</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="clearCurrentSessionGrades()" class="px-3 py-1.5 rounded-full border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold transition cursor-pointer">
+                                        Kosongkan Nilai
+                                    </button>
+                                    <div class="inline-flex items-center gap-1 bg-indigo-50/70 border border-indigo-200 rounded-full px-2.5 py-1 text-xs">
+                                        <span class="font-bold text-indigo-900 mr-0.5">Isi Cepat:</span>
+                                        <button type="button" onclick="setAllDailyScorePreset(68)" class="px-2 py-0.5 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-amber-800 font-extrabold transition cursor-pointer">68</button>
+                                        <button type="button" onclick="setAllDailyScorePreset(70)" class="px-2 py-0.5 rounded-full bg-white hover:bg-blue-100 border border-blue-300 text-blue-800 font-extrabold transition cursor-pointer">70</button>
+                                        <button type="button" onclick="setAllDailyScorePreset(75)" class="px-2 py-0.5 rounded-full bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold transition cursor-pointer">75</button>
+                                        <button type="button" onclick="setAllDailyScorePreset(85)" class="px-2 py-0.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition cursor-pointer">85</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                <div class="grid grid-cols-12 bg-slate-50 px-4 py-3 border-b border-slate-200 text-xs font-extrabold text-slate-800">
+                                    <div class="col-span-8">Nama Siswa</div>
+                                    <div class="col-span-4 text-center">Nilai (Kosong / 0–100)</div>
+                                </div>
+                                <div id="dailyNilaiStudentRows" class="divide-y divide-slate-200/80 max-h-[420px] overflow-y-auto"></div>
+                            </div>
+
+                            <button type="button" onclick="saveDailyAssessmentScores()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                <span>Simpan Nilai Kegiatan Ini</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW B: REKAP GABUNGAN NILAI RAPOR -->
+                    <div id="nilaiSubViewRekap" class="hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 no-print">
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-bold text-slate-700">Pilih Kelas:</label>
+                                <select id="rekapNilaiKelasSelect" onchange="setActiveClass(this.value)" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-extrabold text-slate-800">
+                                    <option value="1">Kelas 1</option>
+                                    <option value="2">Kelas 2</option>
+                                    <option value="3">Kelas 3</option>
+                                    <option value="4">Kelas 4</option>
+                                    <option value="5">Kelas 5</option>
+                                    <option value="6">Kelas 6</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="text-xs font-semibold text-slate-600">Mata Pelajaran:</label>
+                                <input type="text" id="nilaiSubjectInput" onchange="updateActiveSubject(this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 w-36" value="PJOK">
+                                <label class="text-xs font-semibold text-slate-600">KKTP:</label>
+                                <input type="number" id="nilaiKktpInput" onchange="updateKktp(this.value)" min="50" max="95" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 w-16 text-center" value="75">
+                                <button onclick="clearClassGrades()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
+                                    Kosongkan Semua Nilai
+                                </button>
+                                <button onclick="generateClassDescriptionsWithAI()" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Deskripsi AI
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Grade Summary Strip -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+                            <div>
+                                <p class="text-slate-500">Jumlah Siswa</p>
+                                <p id="gradeStatCount" class="text-base font-extrabold text-slate-800">0 Siswa</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500">Rata-Rata Nilai Akhir</p>
+                                <p id="gradeStatAvg" class="text-base font-extrabold text-blue-700">0.0</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500">Tertinggi / Terendah</p>
+                                <p id="gradeStatMinMax" class="text-base font-extrabold text-emerald-700">0 / 0</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500">Ketuntasan (≥ KKTP)</p>
+                                <p id="gradeStatPass" class="text-base font-extrabold text-purple-700">0%</p>
+                            </div>
+                        </div>
+
+                        <!-- Combined Grades Table -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead class="bg-[#0b1536] text-white uppercase text-[10px] font-bold">
+                                    <tr>
+                                        <th class="py-3 px-3 w-10 text-center border-r border-slate-700">No</th>
+                                        <th class="py-3 px-3 min-w-[180px] border-r border-slate-700">Nama Siswa</th>
+                                        <th class="py-3 px-2 w-28 text-center bg-slate-800 border-r border-slate-700">Rata2 Penilaian Harian (Ulangan)</th>
+                                        <th class="py-3 px-2 w-28 text-center bg-emerald-900 border-r border-slate-700">Rata2 Praktik Harian</th>
+                                        <th class="py-3 px-2 w-20 text-center bg-blue-900">STS</th>
+                                        <th class="py-3 px-2 w-20 text-center bg-blue-900 border-r border-slate-700">SAS</th>
+                                        <th class="py-3 px-3 w-20 text-center bg-purple-900">Nilai Akhir</th>
+                                        <th class="py-3 px-2 w-16 text-center bg-purple-950">Predikat</th>
+                                        <th class="py-3 px-3 min-w-[230px]">Deskripsi Capaian Rapor</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="nilaiTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
